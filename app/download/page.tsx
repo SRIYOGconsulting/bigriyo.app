@@ -13,7 +13,7 @@ const Download = () => {
     <>
       <Ribbon name="Download" showFontSize={false} />
       <div className="overflow-x-auto max-w-7xl mx-auto px-4 lg:px-0 my-8 rounded-xl">
-        <table className="border-collapse text-sm md:text-base rounded-xl w-full">
+        <table className="border-collapse text-sm md:text-base md:border-2 border-secondary rounded-xl w-full">
           <thead className="hidden bg-secondary text-primary-foreground md:table-header-group">
             <tr className="font-bold text-xl">
               <th className="whitespace-nowrap px-4 py-3 text-left">Title</th>
