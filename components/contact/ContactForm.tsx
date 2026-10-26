@@ -1,10 +1,11 @@
 "use client";
 
 import { isEmailInvalid, isNameInvalid, isPhoneNumberInvalid } from "@/utils/validate";
-import { countries } from "@/constants";
+import { countries, ENV } from "@/constants";
 import { useState } from "react";
 import useStatus from "@/context/Status";
 import Image from "next/image";
+import ReCAPTCHA from "react-google-recaptcha";
 
 const initialFormData = {
   firstName: "",
@@ -19,6 +20,7 @@ const initialFormData = {
 
 const ContactForm = () => {
   const [loading, setLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [formData, setFormData] = useState(initialFormData);
 
   const { showStatus } = useStatus();
@@ -71,9 +73,7 @@ const ContactForm = () => {
   return (
     <div className="rounded-lg p-8 border border-border">
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-8 h-8">
-          <img src="/icons/email.svg" alt="email" className="w-full h-full" />
-        </div>
+        <Image width={56} height={56} src="/icons/email.svg" alt="email" className="w-8 h-8" />
         <h2 className="text-2xl font-bold">Send Your Queries</h2>
       </div>
       <form onSubmit={handleSubmit} className="space-y-4 md:space-y-7">
@@ -194,7 +194,15 @@ const ContactForm = () => {
             className="w-full px-4 py-2.5 border rounded text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none"
           />
         </div>
-        <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-4">
+        <div className="flex items-center justify-center scale-75">
+          <ReCAPTCHA
+            sitekey={ENV.captcha.key}
+            onChange={(token: string | null) => setCaptchaToken(token)}
+            size="normal"
+            badge="inline"
+          />
+        </div>
+        <div className="flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={handleClearForm}
@@ -204,7 +212,7 @@ const ContactForm = () => {
           </button>
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || !captchaToken}
             className="px-6 py-2.5 bg-primary text-primary-foreground font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary disabled:cursor-not-allowed disabled:bg-muted">
             Submit
           </button>

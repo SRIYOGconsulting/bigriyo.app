@@ -6,6 +6,8 @@ import { serviceList } from "@/data";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import ReCAPTCHA from "react-google-recaptcha";
+import { ENV } from "@/constants";
 
 const initialFormData = {
   fullName: "",
@@ -28,6 +30,7 @@ const BookForm = () => {
   const repairParam = searchParams.get("repair");
 
   const [loading, setLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>(serviceList[0]?.slug || "");
   const [formData, setFormData] = useState(initialFormData);
 
@@ -376,8 +379,17 @@ const BookForm = () => {
         </div>
       </div>
 
+      <div className="flex items-center justify-center scale-75">
+        <ReCAPTCHA
+          sitekey={ENV.captcha.key}
+          onChange={(token: string | null) => setCaptchaToken(token)}
+          size="normal"
+          badge="inline"
+        />
+      </div>
+
       {/* Action Footer */}
-      <div className="pt-6 border-t border-border flex flex-col-reverse md:flex-row items-center justify-between gap-4">
+      <div className="pt-6 border-t border-border flex items-center justify-between gap-4">
         <button
           type="button"
           onClick={handleClearForm}
@@ -388,7 +400,7 @@ const BookForm = () => {
 
         <button
           type="submit"
-          disabled={loading}
+          disabled={loading || !captchaToken}
           className="px-6 py-2.5 bg-primary text-primary-foreground font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary disabled:cursor-not-allowed disabled:bg-muted">
           Submit
         </button>
