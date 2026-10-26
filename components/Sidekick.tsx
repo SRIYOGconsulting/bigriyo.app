@@ -20,7 +20,8 @@ const Sidekick = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <div className={`fixed right-2 z-20 flex flex-col items-center ${visible ? "bottom-48" : "bottom-12"}`}>
+    <div
+      className={`fixed right-2 z-20 flex flex-col items-center ${visible ? "bottom-32 md:bottom-48" : "bottom-12"}`}>
       {/* Phone Icon */}
       <Link href="tel:+9779852024365" className="relative group cursor-pointer bg-secondary p-3 rounded-full">
         <div className="absolute inset-0 rounded-full bg-secondary opacity-0 group-hover:opacity-75 transition pointer-events-none" />

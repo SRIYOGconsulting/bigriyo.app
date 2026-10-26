@@ -1,3 +1,5 @@
+"use client";
+
 const NewsLetter = () => {
   return (
     <section className="bg-secondary text-secondary-foreground py-10">
@@ -12,11 +14,11 @@ const NewsLetter = () => {
             type="email"
             placeholder="Your email address"
             required
-            className="w-full h-12 px-4 border-none outline-none bg-transparent placeholder:text-muted-foreground text-base focus:ring-0"
+            className="w-full h-10 md:h-12 px-2 md:px-4 border-none outline-none bg-transparent placeholder:text-muted-foreground text-sm md:text-base focus:ring-0"
           />
           <button
             type="submit"
-            className="h-12 px-6 rounded-md bg-secondary text-secondary-foreground font-medium hover:bg-primary hover:text-primary-foreground transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer">
+            className="h-10 md:h-12 px-4 md:px-6 rounded-md bg-secondary text-secondary-foreground font-medium hover:bg-primary hover:text-primary-foreground transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer">
             Subscribe
           </button>
         </form>

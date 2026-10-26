@@ -4,6 +4,7 @@ import { navLinks, socialLinks } from "@/constants";
 import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import AppLogo from "../ui/AppLogo";
 
 type MobileDrawerProps = {
   isOpen: boolean;
@@ -51,10 +52,9 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
         <div className="flex flex-col h-full p-6 min-h-0">
           {/* Header - Fixed Top */}
           <div className="flex justify-between items-center pb-4 mb-4 border-b border-border shrink-0">
-            <Link href="/" onClick={closeDrawer} className="flex gap-2 items-center">
-              <Image src="/home/logo.png" alt="logo" width={96} height={96} className="w-12" />
-              <div className="text-xl font-bold text-foreground">BIGRIYO</div>
-            </Link>
+            <div onClick={closeDrawer}>
+              <AppLogo className="text-lg md:text-xl" />
+            </div>
             <button
               onClick={closeDrawer}
               className="p-1 bg-secondary rounded-full text-muted-foreground"
@@ -81,7 +81,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
             <button
               type="button"
               onClick={toggleTheme}
-              className="flex items-center justify-between w-full p-3 my-8 rounded-lg  transition-colors hover:bg-muted text-foreground cursor-pointer">
+              className="flex items-center justify-between w-full p-3 my-4 md:my-8 rounded-lg  transition-colors hover:bg-muted text-foreground cursor-pointer">
               <span className="font-medium">{isDark ? "Light Mode" : "Dark Mode"}</span>
               <div className="bg-secondary p-2 rounded-full">
                 {isDark ? (
@@ -96,7 +96,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
               <Link
                 href="/book"
                 onClick={closeDrawer}
-                className="flex items-center justify-center w-full bg-secondary text-secondary-foreground font-medium px-4 py-2.5 rounded-lg hover:opacity-90 transition-opacity">
+                className="flex items-center justify-center border-2 border-secondary w-full bg-secondary text-secondary-foreground font-medium px-4 py-2.5 rounded-lg hover:opacity-90 transition-opacity">
                 Book a Service
               </Link>
               <Link
@@ -118,7 +118,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative flex items-center justify-center w-9 h-9 p-2 rounded-full bg-muted hover:bg-accent transition-colors shrink-0"
+                  className="relative flex items-center justify-center w-8 h-8 p-4 rounded-full bg-muted hover:bg-accent transition-colors shrink-0"
                   aria-label={social.label}>
                   <Image
                     fill

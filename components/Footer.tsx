@@ -1,7 +1,6 @@
-"use client";
-
 import { contactBoxLinks, footerColumns, footSocialLinks } from "@/constants";
-import NewsLetter from "@/components/ui/NewsLetter";
+import NewsLetter from "@/components/footer/NewsLetter";
+import AppLogo from "@/components/ui/AppLogo";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -91,12 +90,7 @@ const Footer = () => {
         {/* TOP SECTION */}
         <div className="max-w-7xl mx-auto px-4 lg:px-0 flex flex-col lg:flex-row lg:justify-between gap-10">
           <div className="w-full lg:w-[45%]">
-            <div className="flex items-center gap-2 mb-6 text-2xl">
-              <Image src="/home/logo.png" alt="BIGRIYO Logo" width={144} height={144} className="w-12 object-contain" />
-              <Link href="/" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-                BIGRIYO
-              </Link>
-            </div>
+            <AppLogo className="mb-6 text-xl md:text-2xl" />
             <p className="text-[15px] leading-relaxed mb-4">
               BIGRIYO is a repairing service aggregator digital platform based in Kamalpokhari, Kathmandu, Nepal,
               connecting customers with professional, reliable, genuine, insured, and vetted repair service providers

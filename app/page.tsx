@@ -14,10 +14,10 @@ const Home = () => {
         <HeroBackground />
         <div className="max-w-7xl mx-auto w-full h-full flex-1 flex flex-col justify-center items-start px-4 lg:px-0 py-20 z-10">
           <div className="flex flex-col justify-start text-white w-full lg:w-4/5 leading-relaxed opacity-95">
-            <div className="lg:hidden">
-              <p className="text-xl font-semibold mb-2 opacity-90">Welcome to</p>
+            <div className="lg:hidden text-lg">
+              <p className="font-semibold mb-2 opacity-90">Welcome to</p>
               <h1 className="font-bold text-4xl mb-4">BIGRIYO!</h1>
-              <h3 className="text-xl">Professional repairing services in Kathmandu, Nepal.</h3>
+              <h3 className="tracking-wide">Professional repairing services in Kathmandu, Nepal.</h3>
             </div>
             <div className="hidden lg:block">
               <h1 className="font-bold text-4xl mb-4 tracking-widest">BIGRIYO Repairing Services</h1>
@@ -31,12 +31,12 @@ const Home = () => {
             <div className="mt-8 flex flex-wrap gap-4 font-semibold">
               <Link
                 href="/about"
-                className="cursor-pointer border-2 py-2 px-6 rounded-md text-secondary-foreground bg-secondary border-secondary hover:bg-transparent hover:border-secondary-foreground transition-all duration-250">
+                className="cursor-pointer border-2 py-2 px-4 md:px-6 text-sm md:text-base rounded-md text-secondary-foreground bg-secondary border-secondary hover:bg-transparent hover:border-secondary-foreground transition-all duration-250">
                 About Us
               </Link>
               <Link
                 href="/book"
-                className="cursor-pointer border-2 py-2 px-6 rounded-md text-secondary-foreground bg-secondary border-secondary hover:bg-transparent hover:border-secondary-foreground transition-all duration-250">
+                className="cursor-pointer border-2 py-2 px-4 md:px-6 text-sm md:text-base rounded-md text-secondary-foreground bg-secondary border-secondary hover:bg-transparent hover:border-secondary-foreground transition-all duration-250">
                 Book a Service
               </Link>
             </div>

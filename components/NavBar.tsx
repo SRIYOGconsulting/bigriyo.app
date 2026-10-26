@@ -6,6 +6,7 @@ import MobileDrawer from "@/components/navbar/MobileDrawer";
 import PromoBar from "@/components/navbar/PromoBar";
 import Image from "next/image";
 import Link from "next/link";
+import AppLogo from "./ui/AppLogo";
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,13 +41,8 @@ const NavBar = () => {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background transition-colors">
       <PromoBar />
-      <div className="max-w-7xl mx-auto px-4 lg:px-0 flex items-center justify-between py-4">
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-lg md:text-xl font-bold text-foreground hover:opacity-90 transition-opacity">
-          <Image src="/home/logo.png" alt="logo" width={144} height={144} className="w-12" />
-          BIGRIYO
-        </Link>
+      <div className="max-w-7xl mx-auto px-4 lg:px-0 flex items-center justify-between py-2 md:py-4">
+        <AppLogo className="text-lg md:text-xl" />
         <div className="hidden lg:flex items-center space-x-6">
           {navLinks.map((link) => (
             <Link
@@ -84,7 +80,7 @@ const NavBar = () => {
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
-          className="p-2 rounded-lg bg-secondary flex lg:hidden items-center justify-center w-9 h-9 shrink-0 cursor-pointer">
+          className="p-1 rounded md:rounded-lg bg-secondary flex lg:hidden items-center justify-center w-7 h-7 md:w-9 md:h-9 shrink-0 cursor-pointer">
           {isOpen ? (
             <Image width={24} height={24} src="/icons/cross.svg" alt="cross" />
           ) : (

@@ -163,7 +163,8 @@ const BookForm = () => {
                   className={`text-xs font-medium px-3 py-1.5 rounded-full transition-colors ${
                     isSelected ? "bg-primary text-primary-foreground" : "bg-muted text-foreground hover:bg-border"
                   }`}>
-                  {isSelected ? `✓ ${service.name}` : `+ ${service.name}`}
+                  {isSelected ? "✓ " : "+ "}
+                  {service.name}
                 </button>
               );
             })}
