@@ -35,44 +35,44 @@ const FeedbackForm = () => {
 
   const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
-
-    if (!captchaToken) {
-      showStatus("info", "Please verify you're not a robot!");
-      return;
-    }
-
-    const errFirstName = isNameInvalid(formData.firstname);
-    if (errFirstName) {
-      showStatus("error", "Invalid First Name!");
-      return;
-    }
-
-    const errMiddleName = isNameInvalid(formData.middlename);
-    if (errMiddleName) {
-      showStatus("error", "Invalid Middle Name!");
-      return;
-    }
-
-    const errLastName = isNameInvalid(formData.lastname);
-    if (errLastName) {
-      showStatus("error", "Invalid Last Name!");
-      return;
-    }
-
-    const errEmail = isEmailInvalid(formData.email);
-    if (errEmail) {
-      showStatus("error", errEmail);
-      return;
-    }
-
-    const errPassword = isPhoneNumberInvalid("Nepal (+977)", formData.phone);
-    if (errPassword) {
-      showStatus("error", errPassword);
-      return;
-    }
-
     setLoading(true);
+
     try {
+      if (!captchaToken) {
+        showStatus("info", "Please verify you're not a robot!");
+        return;
+      }
+
+      const errFirstName = isNameInvalid(formData.firstname);
+      if (errFirstName) {
+        showStatus("error", "Invalid First Name!");
+        return;
+      }
+
+      const errMiddleName = isNameInvalid(formData.middlename);
+      if (errMiddleName) {
+        showStatus("error", "Invalid Middle Name!");
+        return;
+      }
+
+      const errLastName = isNameInvalid(formData.lastname);
+      if (errLastName) {
+        showStatus("error", "Invalid Last Name!");
+        return;
+      }
+
+      const errEmail = isEmailInvalid(formData.email);
+      if (errEmail) {
+        showStatus("error", errEmail);
+        return;
+      }
+
+      const errPassword = isPhoneNumberInvalid("Nepal (+977)", formData.phone);
+      if (errPassword) {
+        showStatus("error", errPassword);
+        return;
+      }
+
       showStatus("info", "Thank you for your feedback!");
       handleClearForm();
     } catch (err) {

@@ -11,8 +11,12 @@ export const metadata: Metadata = {
 const Download = () => {
   return (
     <>
-      <Ribbon name="Download" showFontSize={false} />
+      <Ribbon name="Downloads" showFontSize={false} />
       <div className="overflow-x-auto max-w-7xl mx-auto px-4 lg:px-0 my-8 rounded-xl">
+        <div className="mb-4 md:mb-8 font-semibold text-center">
+          <p className="text-xl text-muted-foreground">Discover & Download Our Products</p>
+          <p className="hidden md:block text-3xl">Specialized Templates & Products By SRIYOG</p>
+        </div>
         <table className="border-collapse text-sm md:text-base md:border-2 border-secondary rounded-xl w-full">
           <thead className="hidden bg-secondary text-primary-foreground md:table-header-group">
             <tr className="font-bold text-xl">
@@ -30,22 +34,20 @@ const Download = () => {
                 className={`mb-4 block p-4 shadow-sm md:table-row md:p-0 ${
                   index % 2 === 0 ? "bg-muted rounded-xl" : "bg-secondary/80 rounded-md text-secondary-foreground"
                 }`}>
-                <td className="mt-2 block text-xl md:text-base font-bold px-4 py-3 md:table-cell md:mt-0">
-                  {item.title}
-                </td>
-                <td className="mt-2 block px-4 py-2 md:table-cell md:mt-0">
-                  <span className="mr-4 font-semibold md:hidden">File Size:</span>
+                <td className="block text-xl md:text-base font-bold px-4 py-3 md:table-cell">{item.title}</td>
+                <td className="block px-4 py-2 md:table-cell">
+                  <span className="font-semibold md:hidden">File Size: </span>
                   {item.size}
                 </td>
-                <td className="mt-2 block px-4 py-2 md:table-cell md:mt-0">
-                  <span className="mr-4 font-semibold md:hidden">File Type:</span>
+                <td className="block px-4 py-2 md:table-cell">
+                  <span className="font-semibold md:hidden">File Type: </span>
                   {item.type}
                 </td>
-                <td className="mt-2 block px-4 py-2 md:table-cell md:align-middle md:mt-0">
-                  <span className="mr-4 font-semibold md:hidden">Published Date:</span>
+                <td className="block px-4 py-2 md:table-cell md:align-middle">
+                  <span className="font-semibold md:hidden">Published Date: </span>
                   {item.publishedDate}
                 </td>
-                <td className="mt-2 block px-4 py-2 md:table-cell md:align-middle md:mt-0">
+                <td className="block px-4 py-2 md:table-cell md:align-middle">
                   <DownloadBtn item={item} />
                 </td>
               </tr>

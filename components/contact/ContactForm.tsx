@@ -36,31 +36,31 @@ const ContactForm = () => {
 
   const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
-
-    if (isNameInvalid(formData.firstName)) {
-      showStatus("error", "Invalid First Name!");
-      return;
-    }
-
-    if (isNameInvalid(formData.lastName)) {
-      showStatus("error", "Invalid Last Name!");
-      return;
-    }
-
-    const errEmail = isEmailInvalid(formData.email);
-    if (errEmail) {
-      showStatus("error", errEmail);
-      return;
-    }
-
-    const errPhoneNumber = isPhoneNumberInvalid(formData.countryCode, formData.phone);
-    if (errPhoneNumber) {
-      showStatus("error", errPhoneNumber);
-      return;
-    }
-
     setLoading(true);
+
     try {
+      if (isNameInvalid(formData.firstName)) {
+        showStatus("error", "Invalid First Name!");
+        return;
+      }
+
+      if (isNameInvalid(formData.lastName)) {
+        showStatus("error", "Invalid Last Name!");
+        return;
+      }
+
+      const errEmail = isEmailInvalid(formData.email);
+      if (errEmail) {
+        showStatus("error", errEmail);
+        return;
+      }
+
+      const errPhoneNumber = isPhoneNumberInvalid(formData.countryCode, formData.phone);
+      if (errPhoneNumber) {
+        showStatus("error", errPhoneNumber);
+        return;
+      }
+
       showStatus("info", "Coming Soon!");
     } catch (err) {
       console.error("Error submitting form:", err);

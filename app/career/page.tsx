@@ -55,7 +55,7 @@ const Career = () => {
             <p>Are you a skilled technician or service provider?</p>
             <Link
               href="/register/professional"
-              className="bg-secondary text-primary font-bold text-sm md:text-base tracking-wide text-secondary-foreground p-4 rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors">
+              className="bg-secondary text-primary text-sm text-secondary-foreground px-4 py-2 rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors">
               Join BIGRIYO as a professional -&gt;
             </Link>
           </div>

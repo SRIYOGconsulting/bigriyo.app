@@ -13,7 +13,7 @@ const FaqList = ({ faqs }: FaqListProps) => {
   const toggleFaq = (index: number) => setOpenIndex(openIndex === index ? null : index);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 lg:px-0 py-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="max-w-7xl mx-auto px-4 lg:px-0 mb-8 grid grid-cols-1 md:grid-cols-2 gap-4">
       {faqs.map((faq) => (
         <div key={faq.id} className="rounded-md overflow-hidden group border border-border">
           <button onClick={() => toggleFaq(faq.id)} className="w-full flex justify-between items-center p-4 transition">

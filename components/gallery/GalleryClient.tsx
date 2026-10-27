@@ -15,7 +15,7 @@ interface GallerySectionProps {
 const GallerySection: React.FC<GallerySectionProps> = ({ heading, items, className = "", onSelectItem }) => {
   return (
     <>
-      <h2 className={`${className} mb-4 font-bold text-2xl text-center`}>{heading}</h2>
+      <h2 className={`${className} mb-4 font-bold text-2xl`}>{heading}</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {items.map((item, index) => (
           <div
@@ -94,7 +94,7 @@ const GalleryClient = () => {
   return (
     <>
       {/* Grid Section */}
-      <section className="py-12 px-4 lg:px-0 max-w-7xl mx-auto">
+      <section className="max-w-7xl mx-auto px-4 lg:px-0 mb-8">
         <GallerySection heading="Featured Services" items={galleryItems.slice(0, 6)} onSelectItem={handleSelectItem} />
         <GallerySection
           heading="All-time Favorite Services"

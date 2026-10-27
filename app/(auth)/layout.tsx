@@ -1,3 +1,4 @@
+import AppLogo from "@/components/ui/AppLogo";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -19,14 +20,14 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
         {/* Brand & Informational Content */}
         <div className="hidden lg:flex flex-col justify-between gap-6 shadow-xl rounded-bl-2xl rounded-tl-2xl p-12 lg:p-16 border border-border">
           <div className="flex items-center gap-4">
-            <Image src="/home/logo.png" alt="BIGRIYO Logo" width={196} height={196} className="w-16 object-contain" />
+            <AppLogo className="hidden" />
             <div className="font-bold">
               <p className="text-sm text-muted-foreground uppercase tracking-wider">Welcome to</p>
-              <h3 className="text-2xl lg:text-3xl tracking-wide">BIGRIYO Repairing Services</h3>
+              <h3 className="text-2xl tracking-wide">BIGRIYO Repairing Services</h3>
             </div>
           </div>
 
-          <p className="font-semibold leading-relaxed">
+          <p className="font-semibold leading-relaxed mt-4">
             Connecting you with reliable, vetted, and skilled repair professionals across Nepal.
           </p>
 
@@ -40,13 +41,13 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
             />
           </div>
 
-          <div className="space-y-4 text-sm leading-relaxed">
+          <div className="space-y-6 text-sm leading-relaxed">
             <p className="font-medium">
               Based in Kamalpokhari, Kathmandu, BIGRIYO is a smart, tech-driven platform designed to make hiring repair
               services transparent, efficient, and hassle-free.
             </p>
 
-            <ul className="space-y-2 text-muted-foreground list-disc list-inside text-xs">
+            <ul className="space-y-3 text-muted-foreground list-disc list-inside text-xs">
               <li>Comprehensive home, office, and commercial solutions.</li>
               <li>Intelligent AI-driven matching for your repair needs.</li>
               <li>Verified and insured service professionals.</li>

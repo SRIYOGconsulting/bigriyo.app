@@ -64,14 +64,14 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
           </div>
 
           {/* Scrollable Nav Items */}
-          <nav className="flex-1 min-h-0 overflow-y-auto">
+          <nav className="flex-1 overflow-y-auto">
             {navLinks.map((item) => {
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={closeDrawer}
-                  className="group flex items-center justify-between p-3 border-b border-border transition-colors hover:bg-muted text-foreground">
+                  className="group flex items-center justify-between pt-4 pb-2 px-2 border-b border-border transition-colors hover:bg-muted text-foreground">
                   <span className="font-medium">{item.title}</span>
                 </Link>
               );
@@ -81,7 +81,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
             <button
               type="button"
               onClick={toggleTheme}
-              className="flex items-center justify-between w-full p-3 my-4 md:my-8 rounded-lg  transition-colors hover:bg-muted text-foreground cursor-pointer">
+              className="flex items-center justify-between w-full px-2 my-8 rounded-lg transition-colors hover:bg-muted text-foreground cursor-pointer">
               <span className="font-medium">{isDark ? "Light Mode" : "Dark Mode"}</span>
               <div className="bg-secondary p-2 rounded-full">
                 {isDark ? (
@@ -92,7 +92,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
               </div>
             </button>
 
-            <div className="space-y-2">
+            <div className="space-y-2 px-2">
               <Link
                 href="/book"
                 onClick={closeDrawer}
@@ -111,7 +111,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
           {/* Social Links - Fixed Bottom */}
           <div className="pt-4 mt-4 border-t border-border shrink-0">
             <p className="text-xs font-medium text-muted-foreground mb-3 text-center">Connect With Us</p>
-            <div className="flex items-center justify-center gap-3">
+            <div className="flex items-center justify-center gap-3 px-2">
               {socialLinks.map((social) => (
                 <Link
                   key={social.href}

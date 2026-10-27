@@ -75,32 +75,32 @@ const BookForm = () => {
 
   const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
-
-    if (formData.services.length === 0) {
-      showStatus("error", "Please select at least one service.");
-      return;
-    }
-
-    const errName = isNameInvalid(formData.fullName);
-    if (errName) {
-      showStatus("error", errName);
-      return;
-    }
-
-    const errEmail = isEmailInvalid(formData.email);
-    if (errEmail) {
-      showStatus("error", errEmail);
-      return;
-    }
-
-    const errPhoneNumber = isPhoneNumberInvalid("Nepal (+977)", formData.phone);
-    if (errPhoneNumber) {
-      showStatus("error", errPhoneNumber);
-      return;
-    }
-
     setLoading(true);
+
     try {
+      if (formData.services.length === 0) {
+        showStatus("error", "Please select at least one service.");
+        return;
+      }
+
+      const errName = isNameInvalid(formData.fullName);
+      if (errName) {
+        showStatus("error", errName);
+        return;
+      }
+
+      const errEmail = isEmailInvalid(formData.email);
+      if (errEmail) {
+        showStatus("error", errEmail);
+        return;
+      }
+
+      const errPhoneNumber = isPhoneNumberInvalid("Nepal (+977)", formData.phone);
+      if (errPhoneNumber) {
+        showStatus("error", errPhoneNumber);
+        return;
+      }
+
       showStatus("info", "Coming Soon!");
     } catch (err) {
       console.error("Error submitting form:", err);

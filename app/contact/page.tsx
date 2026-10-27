@@ -17,7 +17,7 @@ const Contact = () => {
       <Ribbon name="Contact" showFontSize={false} />
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-16">
         <div className="mb-4 md:mb-8 font-semibold text-center">
-          <p className="text-xl text-muted-foreground">Contact Us & Relay Your Queries</p>
+          <p className="text-lg md:text-xl text-muted-foreground">Contact Us & Relay Your Queries</p>
           <p className="hidden md:block text-3xl">BIGRIYO Repairing Services & Team</p>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -56,7 +56,7 @@ const Contact = () => {
           <ContactForm />
         </div>
 
-        <div className="text-center mt-12">
+        <div className="text-center my-12">
           <h2 className="text-3xl mb-2">Quick Contact</h2>
           <p className="mb-12">Quick contact the relevant people.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12 max-w-6xl mx-auto">
@@ -79,6 +79,11 @@ const Contact = () => {
               </div>
             ))}
           </div>
+        </div>
+        <div className="text-center">
+          <Link href="/faq" className="text-primary md:text-muted-foreground hover:text-primary">
+            Try Browsing Our FAQs Instead -&gt;
+          </Link>
         </div>
       </div>
     </>

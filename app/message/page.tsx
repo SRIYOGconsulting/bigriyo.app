@@ -1,10 +1,11 @@
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Our Message | BIGRIYO",
-  description: "Get to know the message from the mind behind BIGRIYO."
+  description: "Read the message from the mind behind BIGRIYO."
 };
 
 const Message = () => {
@@ -57,13 +58,17 @@ const Message = () => {
             {/* Contact Info */}
             <footer className="mt-10 text-left">
               <p className="text-xl font-bold">Prakash Upreti [ PRACAS ]</p>
-              <p className=" text-sm mb-2">Chief Technology Officer</p>
-              <p className=" font-medium mb-4">p@sriyog.com</p>
+              <p className="text-sm mb-2">Chief Technology Officer</p>
+              <p className="font-medium mb-4">pracas@sriyog.com</p>
 
               {/* Social Icons */}
               <div className="flex gap-4 mt-3">
-                <Image height={600} width={800} src="/icons/x.svg" alt="Twitter" className="w-5 h-5" />
-                <Image height={600} width={800} src="/icons/linkedin.svg" alt="LinkedIn" className="w-5 h-5" />
+                <Link href="https://x.com" target="_blank" rel="noopener noreferrer">
+                  <Image height={600} width={800} src="/icons/x.svg" alt="Twitter" className="w-5 h-5" />
+                </Link>
+                <Link href="https://linkedin.com/in/pracas" target="_blank" rel="noopener noreferrer">
+                  <Image height={600} width={800} src="/icons/linkedin.svg" alt="LinkedIn" className="w-5 h-5" />
+                </Link>
               </div>
             </footer>
           </div>
