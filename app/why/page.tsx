@@ -20,10 +20,10 @@ const WhyUs = () => {
             <h1 className="text-3xl md:text-4xl font-semibold leading-snug">
               We Make Finding Reliable Repair Professionals Simple
             </h1>
-            <p className="">
+            <p>
               At BIGRIYO, we’ve built a modern repair aggregator platform that connects customers in Kamalpokhari,
               Kathmandu, and beyond with skilled, verified service professionals. No more searching through unverified
-              listings—get the right expert for home, office, or commercial repair needs seamlessly.
+              listings; get the right expert for home, office, or commercial repair needs seamlessly.
             </p>
           </div>
 
@@ -40,7 +40,7 @@ const WhyUs = () => {
         <div className="grid md:grid-cols-2 gap-10 place-items-center md:[direction:rtl]">
           <div className="space-y-6 max-w-xl text-left">
             <h1 className="text-3xl md:text-4xl font-semibold leading-snug">Vetted, Insured & Genuine Experts</h1>
-            <p className="">
+            <p>
               Your safety and service quality are our top priorities. Every professional on BIGRIYO is thoroughly
               vetted, insured, and evaluated for their specific expertise. Whether it's plumbing, electrical work,
               appliance repair, or specialized maintenance, you receive trustworthy and high-quality service every time.
@@ -59,8 +59,8 @@ const WhyUs = () => {
         {/* SECTION 3 */}
         <div className="grid md:grid-cols-2 gap-10 place-items-center">
           <div className="space-y-6 max-w-xl">
-            <h1 className="text-3xl md:text-4xl font-semibold leading-snug">Smart AI Matching — Effortless Hiring</h1>
-            <p className="">
+            <h1 className="text-3xl md:text-4xl font-semibold leading-snug">Smart AI Matching; Effortless Hiring</h1>
+            <p>
               Our technology-driven platform utilizes Artificial Intelligence (AI) to intelligently match your specific
               repair requirements with service providers based on location, availability, and domain expertise. Finding
               and booking the right help has never been quicker or more transparent.
@@ -82,8 +82,8 @@ const WhyUs = () => {
             <h1 className="text-3xl md:text-4xl font-semibold leading-snug">
               Empowering Professionals, Serving Communities
             </h1>
-            <p className="">
-              BIGRIYO isn't just about fixing things—it's about creating sustainable opportunities for skilled
+            <p>
+              BIGRIYO isn't just about fixing things; it's about creating sustainable opportunities for skilled
               technicians by connecting them directly with genuine customer demand. We continue to innovate and expand
               across Kathmandu to deliver trusted, efficient, and professional repair experiences.
             </p>

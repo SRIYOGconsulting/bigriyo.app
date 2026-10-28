@@ -4,13 +4,16 @@ import { useEffect, useState } from "react";
 import { navLinks } from "@/constants";
 import MobileDrawer from "@/components/navbar/MobileDrawer";
 import PromoBar from "@/components/navbar/PromoBar";
+import { usePathname } from "next/navigation";
+import AppLogo from "@/components/ui/AppLogo";
 import Image from "next/image";
 import Link from "next/link";
-import AppLogo from "./ui/AppLogo";
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+
+  const pathname = usePathname();
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
@@ -48,7 +51,7 @@ const NavBar = () => {
             <Link
               key={link.href}
               href={link.href}
-              className="font-medium text-foreground hover:text-primary transition-colors">
+              className={`${pathname === link.href ? "text-secondary font-semibold" : "font-medium text-foreground"} hover:text-primary transition-colors`}>
               {link.title}
             </Link>
           ))}
