@@ -55,6 +55,16 @@ const NavBar = () => {
               {link.title}
             </Link>
           ))}
+          <Link
+            href="/book"
+            className="border-2 border-secondary bg-secondary text-secondary-foreground font-medium px-4 py-2 rounded-lg hover:bg-transparent dark:hover:text-foreground hover:text-secondary transition-all">
+            Book a Service
+          </Link>
+          <Link
+            href="/login"
+            className="border-2 text-secondary border-secondary px-4 py-2 rounded-md hover:text-secondary-foreground dark:text-foreground hover:bg-secondary transition-all duration-300 cursor-pointer">
+            Vendor Login
+          </Link>
           <button
             type="button"
             onClick={toggleTheme}
@@ -66,17 +76,6 @@ const NavBar = () => {
               <Image width={24} height={24} src="/icons/moon.svg" alt="moon" />
             )}
           </button>
-
-          <Link
-            href="/book"
-            className="border-2 border-secondary bg-secondary text-secondary-foreground font-medium px-4 py-2 rounded-lg hover:bg-transparent dark:hover:text-foreground hover:text-secondary transition-all">
-            Book a Service
-          </Link>
-          <Link
-            href="/login"
-            className="border-2 text-secondary border-secondary px-4 py-2 rounded-md hover:text-secondary-foreground dark:text-foreground hover:bg-secondary transition-all duration-300 cursor-pointer">
-            Vendor Login
-          </Link>
         </div>
 
         <button

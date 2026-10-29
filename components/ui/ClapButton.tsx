@@ -20,11 +20,11 @@ const ClapButton = () => {
   };
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-col items-center shrink-0">
       <button
         onClick={handleClap}
         disabled={clapCount === MAX_CLAPS}
-        className={`flex items-center justify-center rounded-full cursor-pointer p-2 transition-transform shrink-0 bg-primary-foreground shadow-md disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`rounded-full cursor-pointer p-2 transition-transform shrink-0 bg-primary-foreground shadow-md disabled:cursor-not-allowed disabled:opacity-50 ${
           isClicked ? "scale-[1.15]" : "scale-100"
         }`}>
         <Image

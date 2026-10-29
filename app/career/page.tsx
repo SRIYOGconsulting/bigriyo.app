@@ -60,6 +60,20 @@ const Career = () => {
             </Link>
           </div>
         </div>
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 mt-8 rounded-lg bg-secondary text-secondary-foreground">
+          <div className="space-y-2 text-center md:text-left">
+            <h3 className="text-xl md:text-2xl font-semibold">Seeking an Internship?</h3>
+            <p className="text-sm md:text-base leading-relaxed">
+              SRIYOG Consulting also provides internship opportunities on various fields. Check it out and see what
+              fits.
+            </p>
+          </div>
+          <Link
+            href="/internship"
+            className="shrink-0 border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
+            View Internship
+          </Link>
+        </div>
       </div>
     </>
   );

@@ -14,7 +14,7 @@ export const team = [
   {
     name: "Bijay",
     designation: " Business Manager",
-    image: "/contact/1.png",
+    image: "/contact/3.png",
     email: "bijay@sriyog.com"
   }
 ];

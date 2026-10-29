@@ -65,6 +65,21 @@ export const contactBoxLinks = [
 
 export const footSocialLinks = [
   {
+    href: "https://facebook.com",
+    src: "/icons/facebook.svg",
+    alt: "Facebook"
+  },
+  {
+    href: "https://messenger.com",
+    src: "/icons/messenger.svg",
+    alt: "Messenger"
+  },
+  {
+    href: "https://tiktok.com",
+    src: "/icons/tiktok.svg",
+    alt: "Tiktok"
+  },
+  {
     href: "https://x.com",
     src: "/icons/x.svg",
     alt: "X"

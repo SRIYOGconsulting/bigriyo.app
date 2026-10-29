@@ -57,8 +57,7 @@ const Contact = () => {
         </div>
 
         <div className="text-center my-12">
-          <h2 className="text-3xl mb-2">Quick Contact</h2>
-          <p className="mb-12">Quick contact the relevant people.</p>
+          <h2 className="text-3xl mb-12">Quick Contact</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12 max-w-6xl mx-auto">
             {team.map((member, index) => (
               <div key={index} className="rounded-lg text-center">
@@ -74,15 +73,23 @@ const Contact = () => {
                 <Link
                   href={`mailto:${member.email}`}
                   className="px-5 cursor-pointer py-2 border border-secondary rounded hover:bg-secondary hover:text-secondary-foreground transition-colors font-semibold">
-                  Email
+                  eMail
                 </Link>
               </div>
             ))}
           </div>
         </div>
-        <div className="text-center">
-          <Link href="/faq" className="text-primary md:text-muted-foreground hover:text-primary">
-            Try Browsing Our FAQs Instead -&gt;
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 mt-8 rounded-lg bg-secondary text-secondary-foreground shadow-md">
+          <div className="space-y-2 text-center md:text-left">
+            <h3 className="text-xl md:text-2xl font-semibold">Check the FAQ Page?</h3>
+            <p className="text-sm md:text-base leading-relaxed">
+              The FAQ page has a list of commonly asked questions. Maybe your query has already been answered.
+            </p>
+          </div>
+          <Link
+            href="/faq"
+            className="shrink-0 border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
+            View FAQ
           </Link>
         </div>
       </div>
