@@ -1,5 +1,6 @@
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Disclaimer | BIGRIYO",
@@ -20,14 +21,17 @@ const Disclaimer = () => {
           </p>
 
           <p className="leading-relaxed">
-            SRIYOG Consulting Pvt. Ltd. (also referred to as “us”, “we” or “our”) operates the www.sriyog.com website
-            and mobile application (the “Service”). This Privacy Policy describes our policies regarding the collection,
-            use, and disclosure of personal data while using the Service.
+            BIGRIYO (also referred to as “us”, “we” or “our”) operates the{" "}
+            <Link href="https://www.sriyog.com" className="text-primary underline">
+              sriyog.com
+            </Link>{" "}
+            website and mobile application (the “Service”). This Privacy Policy describes our policies regarding the
+            collection, use, and disclosure of personal data while using the Service.
           </p>
 
           <p className="leading-relaxed">
-            By using Sriyog.com, you agree to the collection and use of information as described in this Privacy Policy.
-            Terms defined here have the same meaning as in our Terms & Conditions unless otherwise redefined.
+            By using bigriyo.app, you agree to the collection and use of information as described in this Privacy
+            Policy. Terms defined here have the same meaning as in our Terms & Conditions unless otherwise redefined.
           </p>
 
           {/* Section: Uses and Collection of Information */}
@@ -106,10 +110,10 @@ const Disclaimer = () => {
           {/* Section: Disclosure of Data */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Disclosure of Data</h2>
-            <p className="leading-relaxed">SRIYOG Consulting may disclose your data in good faith to:</p>
+            <p className="leading-relaxed">BIGRIYO may disclose your data in good faith to:</p>
             <ul className="list-disc list-inside space-y-1">
               <li>Comply with legal obligations</li>
-              <li>Protect and defend the rights or property of SRIYOG Consulting</li>
+              <li>Protect and defend the rights or property of BIGRIYO</li>
               <li>Prevent or investigate possible wrongdoing in connection with the Service</li>
               <li>Protect the personal safety of users or the public</li>
               <li>Protect against legal liability</li>

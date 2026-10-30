@@ -33,7 +33,7 @@ export const footerColumns = [
     heading: "Explore",
     links: [
       { label: "Videos", href: "/videos" },
-      { label: "Trello Board", href: "https://trello.com", isExternal: true },
+      { label: "AI Policy", href: "/ai" },
       { label: "Location", href: "/location" },
       { label: "Refund Policy", href: "/refund" },
       { label: "Cookie Policy", href: "/cookie" }

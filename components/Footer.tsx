@@ -49,15 +49,9 @@ const Footer = () => {
               <ul className="space-y-2 lg:space-y-4 text-sm">
                 {col.links.map((link, index) => (
                   <li key={index} className="cursor-pointer">
-                    {link.isExternal ? (
-                      <Link href={link.href} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
-                        {link.label}
-                      </Link>
-                    ) : (
-                      <Link href={link.href} className="hover:text-primary">
-                        {link.label}
-                      </Link>
-                    )}
+                    <Link href={link.href} className="hover:text-primary">
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -68,18 +62,18 @@ const Footer = () => {
         <section className="my-12 space-y-6 lg:space-y-2">
           <h3 className="text-xl md:tetx-2xl font-semibold md:text-center lg:text-left">Follow Us</h3>
           <div className="flex flex-col lg:flex-row md:items-center justify-between gap-8 md:gap-4">
-            <div className="flex md:items-center gap-4">
+            <div className="flex items-center gap-2">
               {footSocialLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative flex items-center justify-center w-8 h-8 p-4 rounded-full bg-muted hover:bg-accent transition-colors shrink-0"
+                  className="relative flex items-center justify-center rounded-full bg-muted hover:bg-accent transition-colors shrink-0"
                   aria-label={link.alt}>
                   <Image
-                    fill
-                    sizes="36px"
+                    width={32}
+                    height={32}
                     src={link.src}
                     alt={link.alt}
                     className="object-contain p-2 dark:invert"
@@ -115,7 +109,7 @@ const Footer = () => {
         </section>
 
         {/* Legal Section */}
-        <section className="my-6 pt-6 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-2 border-t text-xs md:text-sm text-center md:text-left md:font-semibold">
+        <section className="flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-2 py-6 border-t text-xs md:text-sm text-center md:text-left md:font-semibold">
           <p className="flex flex-col md:flex-row items-center gap-2 md:gap-1">
             <span>All Rights Reserved. &copy; 2018-{new Date().getFullYear()}</span>
             <span>BIGRIYO ( A SRIYOG Consulting Initiative )</span>

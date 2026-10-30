@@ -1,5 +1,6 @@
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Cookie Usage Policy | BIGRIYO",
@@ -16,17 +17,23 @@ const CookiePolicy = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-12">
         <section className="rounded-xl p-6 shadow-md border border-border space-y-6">
           <p className="leading-relaxed">
-            At <span className="font-medium">SRIYOG Consulting Pvt. Ltd.</span>, At SRIYOG Consulting Pvt. Ltd., we
-            value your privacy and are committed to ensuring a transparent and secure browsing experience. This Cookie
-            Policy explains how and why cookies are used on our website, what types of cookies we employ, and the
-            choices you have to manage or disable them.
+            <span className="font-medium">Effective Date:</span> 1st June, 2025
+          </p>
+          <p className="leading-relaxed">
+            At <span className="font-medium">BIGRIYO</span>, we value your privacy and are committed to ensuring a
+            transparent and secure browsing experience. This Cookie Policy explains how and why cookies are used on our
+            website, what types of cookies we employ, and the choices you have to manage or disable them.
           </p>
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Introduction</h2>
             <p className="leading-relaxed mb-2">
-              SRIYOG Consulting uses cookies and similar tracking technologies on https://www.SRIYOG.com to improve your
-              experience and to operate our services effectively. This Cookie Policy explains what cookies are, how we
-              use them, the types of cookies we use, and how you can manage or disable them if you prefer.
+              BIGRIYO uses cookies and similar tracking technologies on{" "}
+              <Link href="https://www.sriyog.com" className="text-primary underline">
+                www.sriyog.com
+              </Link>{" "}
+              to improve your experience and to operate our services effectively. This Cookie Policy explains what
+              cookies are, how we use them, the types of cookies we use, and how you can manage or disable them if you
+              prefer.
             </p>
           </div>
           <div>
@@ -80,8 +87,8 @@ const CookiePolicy = () => {
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Third-Party Services & Cookies</h2>
             <p className="leading-relaxed">
-              We may use third-party services — such as analytics tools, marketing/advertising services, or integrations
-              — which may set cookies on your device. These cookies are not under our direct control and are governed by
+              We may use third-party services; such as analytics tools, marketing/advertising services, or integrations
+              which may set cookies on your device. These cookies are not under our direct control and are governed by
               each provider’s policy.
             </p>
           </div>
@@ -95,8 +102,8 @@ const CookiePolicy = () => {
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Contact Us</h2>
             <p className="leading-relaxed mb-1">Email: support@sriyog.com</p>
-            <p className="leading-relaxed mb-1">Phone: +977-XXXXXXXXXX</p>
-            <p className="leading-relaxed">Address: [SRIYOG Consulting Address], Kathmandu, Nepal</p>
+            <p className="leading-relaxed mb-1">Phone: +977 9852024365</p>
+            <p className="leading-relaxed">Address: Kamalpokhari, Kathmandu, Nepal</p>
           </div>
         </section>
       </div>

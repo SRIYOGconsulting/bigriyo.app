@@ -15,7 +15,7 @@ const Contact = () => {
   return (
     <>
       <Ribbon name="Contact" showFontSize={false} />
-      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-16">
+      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 md:my-12">
         <div className="mb-4 md:mb-8 font-semibold text-center">
           <p className="text-lg md:text-xl text-muted-foreground">Contact Us & Relay Your Queries</p>
           <p className="hidden md:block text-3xl">BIGRIYO Repairing Services & Team</p>

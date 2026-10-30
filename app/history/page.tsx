@@ -25,7 +25,7 @@ const History = () => {
             connecting customers with verified experts.
           </p>
 
-          <div className="relative h-80 md:h-196 mt-6 rounded-lg overflow-hidden shadow-md">
+          <div className="relative h-80 md:h-104 mt-6 rounded-lg overflow-hidden shadow-md">
             <Image
               fill
               src="/history/head.jpg"

@@ -1,5 +1,6 @@
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | BIGRIYO",
@@ -20,15 +21,17 @@ const PrivacyPolicy = () => {
           </p>
 
           <p className="leading-relaxed">
-            SRIYOG Consulting Pvt. Ltd. (also referred to as "SRIYOG", "SRIYOG Consulting", "us", "we" or "our")
-            operates the www.SRIYOG.com website and mobile application (the “Service”). This Privacy Policy explains how
-            we collect, use, and disclose personal data when you use our Service.
+            BIGRIYO (also referred to as "us", "we" or "our") operates the{" "}
+            <Link href="https://www.sriyog.com" className="text-primary underline">
+              www.sriyog.com
+            </Link>{" "}
+            website and mobile application (the “Service”). This Privacy Policy explains how we collect, use, and
+            disclose personal data when you use our Service.
           </p>
 
           <p className="leading-relaxed">
-            By using SRIYOG Consulting, you agree to the collection and use of information in accordance with this
-            Privacy Policy. Any terms used here have the same meaning as in our Terms & Conditions unless specified
-            otherwise.
+            By using bigriyo.app, you agree to the collection and use of information in accordance with this Privacy
+            Policy. Any terms used here have the same meaning as in our Terms & Conditions unless specified otherwise.
           </p>
 
           {/* SECTION 1 */}
@@ -107,7 +110,7 @@ const PrivacyPolicy = () => {
             <p className="leading-relaxed">We may disclose your data in good faith to:</p>
             <ul className="list-disc list-inside space-y-1">
               <li>Comply with legal obligations</li>
-              <li>Protect SRIYOG’s rights or property</li>
+              <li>Protect BIGRIYO’s rights or property</li>
               <li>Investigate wrongdoing</li>
               <li>Protect user safety</li>
               <li>Prevent legal liability</li>
@@ -160,7 +163,7 @@ const PrivacyPolicy = () => {
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Contact Us</h2>
             <p className="leading-relaxed mb-1">Email: privacy@sriyog.com</p>
-            <p className="leading-relaxed">Address: SRIYOG Consulting Pvt. Ltd., Kathmandu, Nepal</p>
+            <p className="leading-relaxed">Address: Kamalpokhari, Kathmandu, Nepal</p>
           </div>
         </section>
       </div>

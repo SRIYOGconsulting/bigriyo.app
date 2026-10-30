@@ -16,13 +16,13 @@ const TermsOfServices = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-12">
         <section className="rounded-xl p-6 shadow-md border border-border space-y-6">
           <p className="leading-relaxed">
-            <span className="font-medium">Last updated:</span> 1st June, 2025
+            <span className="font-medium">Effective Date:</span> 1st June, 2025
           </p>
 
           <p className="leading-relaxed">
-            Welcome to SRIYOG Consulting. Please read these Terms and Conditions (“Terms”, “Terms and Conditions”)
-            carefully before using the website, mobile application, or social media platforms (the “Service”) operated
-            by SRIYOG Consulting Pvt. Ltd. (“us”, “we”, or “our”).
+            Welcome to BIGRIYO. Please read these Terms and Conditions (“Terms”, “Terms and Conditions”) carefully
+            before using the website, mobile application, or social media platforms (the “Service”) operated by BIGRIYO
+            (“us”, “we”, or “our”).
           </p>
 
           <p className="leading-relaxed">
@@ -34,7 +34,7 @@ const TermsOfServices = () => {
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Eligibility / Age</h2>
             <p className="leading-relaxed">
-              Anyone under the age of 18 is not authorized to provide or receive services on SRIYOG Consulting.
+              Anyone under the age of 18 is not authorized to provide or receive services on BIGRIYO.
             </p>
           </div>
 
@@ -55,13 +55,11 @@ const TermsOfServices = () => {
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Understanding of Our Platform</h2>
             <p className="leading-relaxed">
-              Established on June 14, 2018, SRIYOG Consulting Pvt. Ltd. is a premier Managed IT Services provider based
-              in Kathmandu, Nepal. We specialize in innovative IT solutions but do not endorse or guarantee the services
-              provided by users.
-            </p>
-            <p className="leading-relaxed">
-              You agree not to hold us responsible for any issues or defaults arising from the services provided by
-              independent providers. Complaints can be submitted to terminate providers violating our guidelines.
+              Established on June 14, 2018, BIGRIYO is a repairing service aggregator digital platform based in
+              Kathmandu, Nepal. We specialize in innovative IT solutions but do not endorse or guarantee the services
+              provided by users. You agree not to hold us responsible for any issues or defaults arising from the
+              services provided by independent providers. Complaints can be submitted to terminate providers violating
+              our guidelines.
             </p>
           </div>
 
@@ -78,8 +76,8 @@ const TermsOfServices = () => {
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Delivery / Payment</h2>
             <p className="leading-relaxed">
-              SRIYOG Consulting does not deliver services or accept fees on behalf of users. Providers and service
-              seekers are responsible for their own agreements, payments, and documents.
+              BIGRIYO does not deliver services or accept fees on behalf of users. Providers and service seekers are
+              responsible for their own agreements, payments, and documents.
             </p>
           </div>
 
@@ -114,8 +112,8 @@ const TermsOfServices = () => {
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Amendments</h2>
             <p className="leading-relaxed">
-              SRIYOG Consulting reserves the right to amend Terms at its discretion. Changes will be notified at least
-              15 days in advance. Continued use constitutes acceptance of revised Terms.
+              BIGRIYO reserves the right to amend Terms at its discretion. Changes will be notified at least 15 days in
+              advance. Continued use constitutes acceptance of revised Terms.
             </p>
           </div>
         </section>

@@ -22,7 +22,7 @@ const Career = () => {
             impact-driven solutions, we would love to have you on our team.
           </p>
 
-          <div className="relative h-80 md:h-196 mt-6 rounded-lg overflow-hidden shadow-md">
+          <div className="relative h-80 mt-6 rounded-lg overflow-hidden shadow-md">
             <Image
               fill
               src="/career/head.jpg"

@@ -16,9 +16,12 @@ const RefundPolicy = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-12">
         <section className="rounded-xl p-6 shadow-md border border-border space-y-6">
           <p className="leading-relaxed">
-            At <span className="font-medium">SRIYOG Consulting Pvt. Ltd.</span>, we are committed to delivering
-            high-quality products and services. This Refund Policy describes the situations in which refunds may be
-            granted and the process to request them.
+            <span className="font-medium">Effective Date:</span> 1st June, 2025
+          </p>
+          <p className="leading-relaxed">
+            At <span className="font-medium">BIGRIYO</span>, we are committed to delivering high-quality products and
+            services. This Refund Policy describes the situations in which refunds may be granted and the process to
+            request them.
           </p>
 
           <div>
@@ -57,8 +60,8 @@ const RefundPolicy = () => {
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Contact Us</h2>
             <p className="leading-relaxed mb-1">Email: support@sriyog.com</p>
-            <p className="leading-relaxed mb-1">Phone: +977-XXXXXXXXXX</p>
-            <p className="leading-relaxed">Address: [SRIYOG Consulting Address], Kathmandu, Nepal</p>
+            <p className="leading-relaxed mb-1">Phone: +977 9852024365</p>
+            <p className="leading-relaxed">Address: Kamalpokhari, Kathmandu, Nepal</p>
           </div>
         </section>
       </div>
