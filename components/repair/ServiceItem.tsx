@@ -30,7 +30,7 @@ const ServiceItem = ({ service }: ServiceItemProps) => {
           Book Service
         </Link>
         <Link
-          href={`/repair/${service.slug}`}
+          href={`/bigriyo/${service.slug}`}
           className="w-full border-2 font-medium text-secondary border-secondary px-6 py-2.5 text-sm rounded-lg hover:text-secondary-foreground hover:bg-secondary transition-all duration-300 cursor-pointer">
           Browse More
         </Link>

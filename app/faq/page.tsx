@@ -2,6 +2,7 @@ import { faqs } from "@/data";
 import Ribbon from "@/components/ui/Ribbon";
 import FaqList from "@/components/faq/FaqList";
 import { Metadata } from "next";
+import Heading from "@/components/ui/Heading";
 
 export const metadata: Metadata = {
   title: "FAQs | BIGRIYO",
@@ -12,9 +13,8 @@ const Faq = () => {
   return (
     <>
       <Ribbon name="FAQ" showFontSize={true} />
-      <div className="max-w-7xl mx-auto my-4 md:my-12 font-semibold text-center">
-        <p className="text-lg md:text-xl text-muted-foreground">Browse Frequently Asked Questions</p>
-        <p className="hidden md:block text-3xl">Your Query Might Have Already Been Answered</p>
+      <div className="max-w-7xl mx-auto my-4 lg:my-12 font-semibold text-center">
+        <Heading heading="Browse Frequently Asked Questions" subHeading="Your Query Might Have Already Been Answered" />
       </div>
       <FaqList faqs={faqs} />
     </>

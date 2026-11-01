@@ -11,7 +11,7 @@ const Timeline = () => {
   return (
     <>
       <Ribbon name="Timeline" showFontSize={false} />
-      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-8">
+      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
         <div className="mb-6 md:mb-12 font-semibold text-center">
           <p className="text-lg md:text-xl text-muted-foreground">Our Origin & Journey</p>
           <p className="hidden md:block text-3xl">Know How BIGRIYO Repairing Services Came To Be</p>

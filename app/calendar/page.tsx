@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Get to know important days for the world and BIGRIYO."
 };
 
-export default function CalendarPage() {
+const Calendar = () => {
   return (
     <>
       <Ribbon name="Calendar" showFontSize={false} />
@@ -16,4 +16,6 @@ export default function CalendarPage() {
       </div>
     </>
   );
-}
+};
+
+export default Calendar;

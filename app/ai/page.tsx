@@ -13,7 +13,7 @@ const AIUsagePolicy = () => {
       <Ribbon name="AI Usage Policy" showFontSize={true} />
 
       {/* Content Section */}
-      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-12">
+      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
         <section className="rounded-xl p-6 shadow-md border border-border space-y-6">
           <p className="leading-relaxed">
             <span className="font-medium">Version:</span> 1.2

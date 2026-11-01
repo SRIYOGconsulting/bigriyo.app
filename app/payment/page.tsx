@@ -1,3 +1,4 @@
+import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -12,13 +13,11 @@ const Payment = () => {
   return (
     <div>
       <Ribbon name="Payment" showFontSize={false} />
-      <div className="max-w-7xl mx-auto px-4 lg:px-0 mt-4 mb-8 md:my-12">
-        <div className="mb-4 md:mb-8 font-semibold text-center">
-          <p className="text-lg md:text-xl text-muted-foreground">Our Payment Gateway</p>
-          <p className="hidden md:block text-3xl">
-            Transfer the payment to our bank account or use the QR code directly.
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
+        <Heading
+          heading="Our Payment Gateway"
+          subHeading="Transfer the payment to our bank account or use the QR code directly."
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8">
           <div className="flex flex-col items-center justify-between gap-4 p-6 border-2 border-border rounded-xl shadow-md">

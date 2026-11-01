@@ -12,42 +12,31 @@ const Download = () => {
   return (
     <>
       <Ribbon name="Downloads" showFontSize={false} />
-      <div className="overflow-x-auto max-w-7xl mx-auto px-4 lg:px-0 my-8 rounded-xl">
-        <div className="mb-4 md:mb-8 font-semibold text-center">
-          <p className="text-xl text-muted-foreground">Discover & Download Our Products</p>
-          <p className="hidden md:block text-3xl">Specialized Templates & Products By SRIYOG</p>
+      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 md:my-12">
+        <div className="space-y-2 text-center mb-4 md:mb-8">
+          <h3 className="text-xl md:text-3xl font-bold">Discover Our Products</h3>
+          <p className="hidden md:block text-muted-foreground">
+            Download specialized templates & products offered by SRIYOG
+          </p>
         </div>
-        <table className="border-collapse text-sm md:text-base md:border-2 border-secondary rounded-xl w-full">
-          <thead className="hidden bg-secondary text-primary-foreground md:table-header-group">
+        <table className="border-collapse w-full">
+          <thead className="bg-secondary text-primary-foreground">
             <tr className="font-bold text-xl">
-              <th className="whitespace-nowrap px-4 py-3 text-left">Title</th>
-              <th className="whitespace-nowrap px-4 py-3 text-left">Size</th>
-              <th className="whitespace-nowrap px-4 py-3 text-left">Type</th>
-              <th className="whitespace-nowrap px-4 py-3 text-left">Last Updated</th>
-              <th className="whitespace-nowrap px-4 py-3 text-left">Download</th>
+              <th className="px-4 py-3 text-left">Title</th>
+              <th className="px-4 py-3 text-left hidden md:table-cell">Size</th>
+              <th className="px-4 py-3 text-left hidden md:table-cell">Type</th>
+              <th className="px-4 py-3 text-left hidden md:table-cell">Last Updated</th>
+              <th className="px-4 py-3 text-left">Download</th>
             </tr>
           </thead>
           <tbody>
             {downloadsData.map((item, index) => (
-              <tr
-                key={item.id}
-                className={`mb-4 block p-4 shadow-sm md:table-row md:p-0 ${
-                  index % 2 === 0 ? "bg-muted rounded-xl" : "bg-secondary/80 rounded-md text-secondary-foreground"
-                }`}>
-                <td className="block text-xl md:text-base font-bold px-4 py-3 md:table-cell">{item.title}</td>
-                <td className="block px-4 py-2 md:table-cell">
-                  <span className="font-semibold md:hidden">File Size: </span>
-                  {item.size}
-                </td>
-                <td className="block px-4 py-2 md:table-cell">
-                  <span className="font-semibold md:hidden">File Type: </span>
-                  {item.type}
-                </td>
-                <td className="block px-4 py-2 md:table-cell md:align-middle">
-                  <span className="font-semibold md:hidden">Published Date: </span>
-                  {item.publishedDate}
-                </td>
-                <td className="block px-4 py-2 md:table-cell md:align-middle">
+              <tr key={item.id} className={`transition-colors ${index % 2 === 0 ? "bg-muted" : "bg-card"}`}>
+                <td className="font-bold px-4 py-3">{item.title}</td>
+                <td className="px-4 py-2 hidden md:table-cell">{item.size}</td>
+                <td className="px-4 py-2 hidden md:table-cell">{item.type}</td>
+                <td className="px-4 py-2 hidden md:table-cell align-middle">{item.publishedDate}</td>
+                <td className="px-4 py-2 align-middle">
                   <DownloadBtn item={item} />
                 </td>
               </tr>

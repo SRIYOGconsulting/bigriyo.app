@@ -26,7 +26,7 @@ const Footer = () => {
             <Link
               href="/register/professional"
               className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
-              Join as a Professional
+              Join as Professional
             </Link>
           </div>
         </div>
@@ -62,7 +62,7 @@ const Footer = () => {
         <section className="my-12 space-y-6 lg:space-y-2">
           <h3 className="text-xl md:tetx-2xl font-semibold md:text-center lg:text-left">Follow Us</h3>
           <div className="flex flex-col lg:flex-row md:items-center justify-between gap-8 md:gap-4">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center flex-wrap gap-2">
               {footSocialLinks.map((link) => (
                 <Link
                   key={link.href}

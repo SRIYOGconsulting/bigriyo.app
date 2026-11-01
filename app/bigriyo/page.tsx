@@ -36,13 +36,15 @@ const Services = async ({ searchParams }: ServicesProps) => {
   });
 
   return (
-    <div className="py-8">
+    <div className="my-4 lg:my-12">
       <ServiceSearchBar initialQuery={query} />
       {!query ? (
         <>
-          <div className="mb-4 mt-8 md:mb-8 md:mt-12 font-semibold text-center">
-            <p className="text-xl text-muted-foreground">Browse Our Curated Service Catalog</p>
-            <p className="hidden md:block text-3xl">Specialized Repair and Maintenance Solutions</p>
+          <div className="space-y-2 text-center my-4 lg:my-12">
+            <h3 className="text-xl md:text-3xl font-bold">Browse Our Service Catalog</h3>
+            <p className="hidden md:block text-muted-foreground">
+              Browse our collection of specialized repair and maintenance solutions
+            </p>
           </div>
           <div className="space-y-16">
             {serviceList.map((category) => (

@@ -1,4 +1,5 @@
 import BookingForm from "@/components/book/BookingForm";
+import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
 
@@ -12,10 +13,7 @@ const Book = () => {
     <>
       <Ribbon name="Booking" showFontSize={false} />
       <div className="max-w-7xl mx-auto min-h-screen py-4 md:py-12 px-4 lg:px-0">
-        <div className="mb-4 md:mb-8 font-semibold text-center">
-          <p className="text-xl text-muted-foreground">Discover & Specify Your Needs</p>
-          <p className="hidden md:block text-3xl">Specialized Repair and Maintenance Solutions</p>
-        </div>
+        <Heading heading="Discover & Specify Your Needs" subHeading="Specialized Repair and Maintenance Solutions" />
         <div className="rounded-2xl p-4 md:p-8 lg:p-16 border-2 border-border shadow-md">
           <div className="mb-6 pb-6 border-b border-border">
             <h1 className="text-xl md:text-3xl font-bold tracking-tight text-foreground">BIGRIYO Repairing Services</h1>

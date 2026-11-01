@@ -14,7 +14,7 @@ const History = () => {
       {/* Header */}
       <Ribbon name="History" showFontSize={false} />
 
-      <div className="max-w-7xl mx-auto px-4 lg:px-0 space-y-16">
+      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12 space-y-16">
         {/* Introduction Section */}
         <section className="my-4">
           <h2 className="text-3xl font-bold mt-8 mb-4">Our Beginning</h2>

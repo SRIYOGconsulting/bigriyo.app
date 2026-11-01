@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import { ENV } from "@/constants";
+import Heading from "@/components/ui/Heading";
 
 export const metadata: Metadata = {
   title: "Quick Contact | BIGRIYO",
@@ -16,10 +17,7 @@ const Contact = () => {
     <>
       <Ribbon name="Contact" showFontSize={false} />
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 md:my-12">
-        <div className="mb-4 md:mb-8 font-semibold text-center">
-          <p className="text-lg md:text-xl text-muted-foreground">Contact Us & Relay Your Queries</p>
-          <p className="hidden md:block text-3xl">BIGRIYO Repairing Services & Team</p>
-        </div>
+        <Heading heading="Contact Us & Relay Your Queries" subHeading="BIGRIYO Repairing Services & Team" />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="space-y-6">
             <div className="border border-border rounded-lg p-6">

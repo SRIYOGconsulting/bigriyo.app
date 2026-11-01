@@ -83,7 +83,7 @@ const ServiceDetails = async ({ params }: ServiceDetailProps) => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/30" />
         <div className="container relative z-10 mx-auto max-w-7xl px-4 pb-12 lg:px-0">
           <nav className="mb-4 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <Link href="/repair" className="transition-colors hover:text-primary-foreground">
+            <Link href="/bigriyo" className="transition-colors hover:text-primary-foreground">
               Services
             </Link>
             <span>/</span>

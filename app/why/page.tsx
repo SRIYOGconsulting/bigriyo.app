@@ -9,11 +9,11 @@ export const metadata: Metadata = {
 
 const WhyUs = () => {
   return (
-    <div>
+    <>
       {/* Header */}
       <Ribbon name="Why Us" showFontSize={false} />
 
-      <div className="max-w-7xl mx-auto py-8 mb-6 flex flex-col gap-20 items-center justify-center px-4 lg:px-0">
+      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12 flex flex-col items-center justify-center gap-12">
         {/* SECTION 1 */}
         <div className="grid md:grid-cols-2 gap-10 place-items-center">
           <div className="space-y-6 max-w-xl">
@@ -98,7 +98,7 @@ const WhyUs = () => {
           />
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

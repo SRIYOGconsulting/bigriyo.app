@@ -11,7 +11,7 @@ const Videos = () => {
   return (
     <>
       <Ribbon name="Videos" showFontSize={false} />
-      <section className="max-w-7xl mx-auto px-4 lg:px-0 transition-colors duration-200">
+      <section className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12 transition-colors duration-200">
         {/* Featured Video Hero Banner */}
         <div className="my-8 text-center">
           <h1 className="mb-8 inline-block text-center text-[32px] font-semibold md:text-[34px]">

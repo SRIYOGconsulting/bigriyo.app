@@ -76,7 +76,7 @@ const Home = () => {
         </div>
         <div className="mt-12 flex justify-center">
           <Link
-            href="/repair"
+            href="/bigriyo"
             className="rounded-lg bg-secondary border-2 border-border px-6 py-3 text-sm font-semibold text-secondary-foreground shadow-md transition-colors hover:bg-secondary/90">
             View All Repair Services
           </Link>

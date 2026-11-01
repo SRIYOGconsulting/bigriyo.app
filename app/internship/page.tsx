@@ -1,3 +1,4 @@
+import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
 
@@ -10,11 +11,11 @@ const Internship = () => {
   return (
     <>
       <Ribbon name="Internship" showFontSize={false} />
-      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-12">
-        <h3 className="mb-2 text-3xl font-bold text-center">Join Our Internship Program</h3>
-        <p className="text-center mb-8 text-muted-foreground">
-          Looking for an internship? We provide internship opportunities on various tech stacks.
-        </p>
+      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
+        <Heading
+          heading="Join Our Internship Program"
+          subHeading="Looking for an internship? We provide internship opportunities on various tech stacks."
+        />
         <iframe
           className="airtable-embed rounded-xl"
           src="https://airtable.com/embed/appcRLi3R3qIFyPIU/pagBvKYaiRmZLtsSn/form"

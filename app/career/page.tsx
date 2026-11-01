@@ -12,7 +12,7 @@ const Career = () => {
   return (
     <>
       <Ribbon name="Career" showFontSize={false} />
-      <div className="max-w-7xl mx-auto my-12 px-4 lg:px-0">
+      <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
         <section className="my-4">
           <h2 className="text-3xl font-bold mt-8 mb-4">BIGRIYO is hiring!</h2>
           <p className="leading-relaxed">
@@ -41,22 +41,21 @@ const Career = () => {
             redefine service reliability.
           </p>
         </section>
-        <div className="flex flex-col gap-8 items-center justify-between">
-          <div className="flex flex-col gap-2 items-center justify-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="flex flex-col items-center justify-center gap-4 bg-card text-card-foreground p-4 rounded-lg">
             <p>Are you looking for job opportunities? You may contact:</p>
             <Link
               href="mailto:jobs@sriyog.com"
-              className="text-xl font-bold text-primary md:text-foreground hover:text-primary">
+              className="font-bold text-primary md:text-xl md:text-foreground hover:text-primary">
               jobs@sriyog.com
             </Link>
           </div>
-          <p>OR</p>
-          <div className="flex flex-col items-center justify-center gap-2">
+          <div className="flex flex-col items-center justify-center gap-4 bg-card text-card-foreground p-4 rounded-lg">
             <p>Are you a skilled technician or service provider?</p>
             <Link
               href="/register/professional"
-              className="bg-secondary text-primary text-sm text-secondary-foreground px-4 py-2 rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors">
-              Join BIGRIYO as a professional -&gt;
+              className="font-bold text-primary md:text-xl md:text-foreground hover:text-primary">
+              Join as professional -&gt;
             </Link>
           </div>
         </div>
