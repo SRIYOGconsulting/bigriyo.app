@@ -16,7 +16,7 @@ const Qr = () => {
       <Ribbon name="QR Codes" showFontSize={false} />
 
       {/* Cards */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-0 py-10">
+      <section className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
         <div className="mb-4 md:mb-8 font-semibold text-center">
           <p className="text-xl text-muted-foreground">Use QR Codes For Quick Actions</p>
           <p className="hidden md:block text-3xl">BIGRIYO Repairing Services Important QR Codes</p>

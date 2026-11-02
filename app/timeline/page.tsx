@@ -1,6 +1,7 @@
 import { events } from "@/data";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
+import Heading from "@/components/ui/Heading";
 
 export const metadata: Metadata = {
   title: "Our Timeline | BIGRIYO",
@@ -12,10 +13,7 @@ const Timeline = () => {
     <>
       <Ribbon name="Timeline" showFontSize={false} />
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
-        <div className="mb-6 md:mb-12 font-semibold text-center">
-          <p className="text-lg md:text-xl text-muted-foreground">Our Origin & Journey</p>
-          <p className="hidden md:block text-3xl">Know How BIGRIYO Repairing Services Came To Be</p>
-        </div>
+        <Heading heading="Our Origin & Journey" subHeading="Know How BIGRIYO Repairing Services Came To Be" />
 
         <div className="relative space-y-8">
           {/* Vertical Center Line */}

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const Blogs = () => {
   return (
-    <>
+    <section className="my-4 lg:my-12">
       <Heading
         heading="Tech Insights & Repair Guides"
         subHeading="Expert maintenance tips, hardware advice, and news from Kathmandu’s trusted repair service center."
@@ -22,7 +22,7 @@ const Blogs = () => {
           <BlogItem key={blog.id} blog={blog} />
         ))}
       </div>
-    </>
+    </section>
   );
 };
 

@@ -2,6 +2,7 @@ import { downloadsData } from "@/data";
 import DownloadBtn from "@/components/download/DownloadBtn";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
+import Heading from "@/components/ui/Heading";
 
 export const metadata: Metadata = {
   title: "Downloads | BIGRIYO",
@@ -12,13 +13,11 @@ const Download = () => {
   return (
     <>
       <Ribbon name="Downloads" showFontSize={false} />
-      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 md:my-12">
-        <div className="space-y-2 text-center mb-4 md:mb-8">
-          <h3 className="text-xl md:text-3xl font-bold">Discover Our Products</h3>
-          <p className="hidden md:block text-muted-foreground">
-            Download specialized templates & products offered by SRIYOG
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
+        <Heading
+          heading="Discover Our Products"
+          subHeading="Download specialized templates & products offered by SRIYOG"
+        />
         <table className="border-collapse w-full">
           <thead className="bg-secondary text-primary-foreground">
             <tr className="font-bold text-xl">

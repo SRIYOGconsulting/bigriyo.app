@@ -10,9 +10,7 @@ export const metadata: Metadata = {
 const WhyUs = () => {
   return (
     <>
-      {/* Header */}
       <Ribbon name="Why Us" showFontSize={false} />
-
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12 flex flex-col items-center justify-center gap-12">
         {/* SECTION 1 */}
         <div className="grid md:grid-cols-2 gap-10 place-items-center">

@@ -94,7 +94,7 @@ const GalleryClient = () => {
   return (
     <>
       {/* Grid Section */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-0 mb-8">
+      <section className="space-y-8">
         <GallerySection heading="Featured Services" items={galleryItems.slice(0, 6)} onSelectItem={handleSelectItem} />
         <GallerySection
           heading="All-time Favorite Services"

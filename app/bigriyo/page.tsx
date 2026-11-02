@@ -3,6 +3,7 @@ import { serviceList } from "@/data";
 import ServiceSearchBar from "@/components/repair/SerachBar";
 import ServiceItem from "@/components/repair/ServiceItem";
 import Image from "next/image";
+import Heading from "@/components/ui/Heading";
 
 export const metadata: Metadata = {
   title: "Our Services | Service Catalog",
@@ -40,12 +41,11 @@ const Services = async ({ searchParams }: ServicesProps) => {
       <ServiceSearchBar initialQuery={query} />
       {!query ? (
         <>
-          <div className="space-y-2 text-center my-4 lg:my-12">
-            <h3 className="text-xl md:text-3xl font-bold">Browse Our Service Catalog</h3>
-            <p className="hidden md:block text-muted-foreground">
-              Browse our collection of specialized repair and maintenance solutions
-            </p>
-          </div>
+          <Heading
+            heading="Our Service Catalog"
+            subHeading="Browse our curated collection of specialized repair and maintenance solutions. Try filtering the services above."
+            className="mt-4 lg:mt-12"
+          />
           <div className="space-y-16">
             {serviceList.map((category) => (
               <section key={category.slug} className="flex flex-col gap-6">

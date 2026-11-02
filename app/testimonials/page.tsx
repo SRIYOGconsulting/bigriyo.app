@@ -1,4 +1,5 @@
 import TestimonialItem from "@/components/testimonial/TestimonialItem";
+import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
 import { testimonials } from "@/data";
 import { Metadata } from "next";
@@ -13,6 +14,10 @@ const Testimonials = () => {
     <>
       <Ribbon name="Testimonials" showFontSize={true} />
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
+        <Heading
+          heading="What Our Community Says"
+          subHeading="Read the individual experience of our clients with BIGRIYO."
+        />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonials.map((item) => (
             <TestimonialItem key={item.id} testimonial={item} />

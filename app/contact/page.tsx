@@ -1,4 +1,4 @@
-import { services, team } from "@/data";
+import { contactCards, quickContacts } from "@/data";
 import ContactForm from "@/components/contact/ContactForm";
 import Ribbon from "@/components/ui/Ribbon";
 import Image from "next/image";
@@ -16,8 +16,11 @@ const Contact = () => {
   return (
     <>
       <Ribbon name="Contact" showFontSize={false} />
-      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 md:my-12">
-        <Heading heading="Contact Us & Relay Your Queries" subHeading="BIGRIYO Repairing Services & Team" />
+      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
+        <Heading
+          heading="Contact BIGRIYO & Team"
+          subHeading="Contact Us & Relay Your Queries via the form or quick contacts below. Please check the FAQ page as well."
+        />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="space-y-6">
             <div className="border border-border rounded-lg p-6">
@@ -38,14 +41,14 @@ const Contact = () => {
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {services.map((service, index) => (
+              {contactCards.map((card, index) => (
                 <div key={index} className="flex items-center gap-4 rounded-lg p-6 border border-border">
                   <div className="bg-secondary rounded-lg p-4 shrink-0">
-                    <Image width={36} height={36} src={service.icon} alt={service.title} />
+                    <Image width={36} height={36} src={card.icon} alt={card.title} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold">{service.title}</h3>
-                    <p className="text-sm">{service.desc}</p>
+                    <h3 className="text-lg font-bold">{card.title}</h3>
+                    <p className="text-sm">{card.desc}</p>
                   </div>
                 </div>
               ))}
@@ -57,19 +60,19 @@ const Contact = () => {
         <div className="text-center my-12">
           <h2 className="text-3xl mb-12">Quick Contact</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12 max-w-6xl mx-auto">
-            {team.map((member, index) => (
+            {quickContacts.map((contact, index) => (
               <div key={index} className="rounded-lg text-center">
                 <Image
                   width={144}
                   height={144}
-                  src={member.image}
-                  alt={member.name}
+                  src={contact.image}
+                  alt={contact.name}
                   className="w-48 md:w-56 h-48 md:h-56 mx-auto rounded-full object-cover"
                 />
-                <h3 className="text-2xl mt-2">{member.name}</h3>
-                <p className=" text-base mb-6">{member.designation}</p>
+                <h3 className="text-2xl mt-2">{contact.name}</h3>
+                <p className=" text-base mb-6">{contact.designation}</p>
                 <Link
-                  href={`mailto:${member.email}`}
+                  href={`mailto:${contact.email}`}
                   className="px-5 cursor-pointer py-2 border border-secondary rounded hover:bg-secondary hover:text-secondary-foreground transition-colors font-semibold">
                   eMail
                 </Link>

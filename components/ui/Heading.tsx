@@ -6,8 +6,8 @@ interface HeadingProps {
 
 const Heading: React.FC<HeadingProps> = ({ heading, subHeading, className = "" }) => {
   return (
-    <header className={`${className} space-y-2 text-center mb-4 md:mb-8`}>
-      <h1 className="text-xl md:text-3xl font-bold">{heading}</h1>
+    <header className={`${className} text-center mb-4 lg:mb-12`}>
+      <h1 className="text-xl md:text-3xl font-bold mb-2">{heading}</h1>
       <p className="hidden md:block text-muted-foreground">{subHeading}</p>
     </header>
   );

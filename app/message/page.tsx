@@ -15,7 +15,7 @@ const Message = () => {
       <Ribbon name="Message" showFontSize={true} />
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto py-8 px-4 lg:px-0">
+      <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
         {/* Message Paragraphs */}
         <section className="space-y-6 text-justify leading-relaxed mb-10">
           <p>

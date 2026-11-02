@@ -13,10 +13,13 @@ const Faq = () => {
   return (
     <>
       <Ribbon name="FAQ" showFontSize={true} />
-      <div className="max-w-7xl mx-auto my-4 lg:my-12 font-semibold text-center">
-        <Heading heading="Browse Frequently Asked Questions" subHeading="Your Query Might Have Already Been Answered" />
+      <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0 font-semibold text-center">
+        <Heading
+          heading="Frequently Asked Questions"
+          subHeading="Browse the frequently asked questions. Your query might have already been answered."
+        />
+        <FaqList faqs={faqs} />
       </div>
-      <FaqList faqs={faqs} />
     </>
   );
 };

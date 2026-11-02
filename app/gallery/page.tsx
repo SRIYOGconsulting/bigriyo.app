@@ -11,8 +11,13 @@ const Gallery = () => {
   return (
     <>
       <Ribbon name="Gallery" showFontSize={false} />
-      <Heading heading="Discover Our Highlights & Services" subHeading="Specialized Repair and Maintenance Solutions" />
-      <GalleryClient />
+      <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
+        <Heading
+          heading="Discover Our Highlights & Services"
+          subHeading="Specialized Repair and Maintenance Solutions"
+        />
+        <GalleryClient />
+      </div>
     </>
   );
 };

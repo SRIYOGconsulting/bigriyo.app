@@ -16,7 +16,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
   return (
     <>
       <Ribbon name="Getting Started" showFontSize={false} />
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 my-12 md:my-24 px-4 md:px-24 lg:px-0">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 my-4 md:my-24 lg:my-12 px-4 md:px-24 lg:px-0">
         {/* Brand & Informational Content */}
         <div className="hidden lg:flex flex-col justify-between gap-6 shadow-xl rounded-bl-2xl rounded-tl-2xl p-12 lg:p-16 border border-border">
           <div className="flex items-center gap-4">

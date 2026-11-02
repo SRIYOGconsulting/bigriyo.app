@@ -1,3 +1,4 @@
+import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
 import { ENV } from "@/constants";
 import { Metadata } from "next";
@@ -10,11 +11,12 @@ export const metadata: Metadata = {
 const Location = () => {
   return (
     <div>
-      {/* Header / Ribbon */}
       <Ribbon name="Location" showFontSize={false} />
-
-      {/* Map Section */}
-      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-12">
+      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
+        <Heading
+          heading="Find Us Here"
+          subHeading="The image below displays the central location of BIGRIYO and its parent company SRIYOG Consulting."
+        />
         <div className="w-full h-96 md:h-[600px] rounded-sm overflow-hidden shadow-md">
           <iframe
             src={ENV.site.location.url}
