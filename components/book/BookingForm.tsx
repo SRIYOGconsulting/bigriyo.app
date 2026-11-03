@@ -79,7 +79,7 @@ const BookForm = () => {
 
     try {
       if (formData.services.length === 0) {
-        showStatus("error", "Please select at least one service.");
+        showStatus("info", "Please select at least one service.");
         return;
       }
 
@@ -113,8 +113,8 @@ const BookForm = () => {
   const currentCategoryData = serviceList.find((cat) => cat.slug === activeCategory);
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl p-4 md:p-8 lg:p-16 border-2 border-border shadow-md">
+      <div className="grid grid-cols-1 gap-y-6 gap-x-4 md:grid-cols-2">
         {/* Full Name */}
         <div className="sm:col-span-2">
           <label htmlFor="fullName" className="block text-sm font-semibold mb-1">
@@ -138,21 +138,26 @@ const BookForm = () => {
           </label>
 
           {/* Category Navigation Tabs */}
-          <div className="flex flex-wrap gap-2 mb-3 border-b border-border pb-2">
-            {serviceList.map((cat) => (
+          <div className="flex flex-wrap gap-2 border-b border-border pb-2">
+            {serviceList.map((category) => (
               <button
-                key={cat.slug}
+                key={category.slug}
                 type="button"
-                onClick={() => setActiveCategory(cat.slug)}
+                onClick={() => setActiveCategory(category.slug)}
                 className={`text-xs md:text-sm font-medium px-3 py-1.5 rounded-lg transition-colors ${
-                  activeCategory === cat.slug
+                  activeCategory === category.slug
                     ? "bg-primary text-primary-foreground font-semibold"
                     : "bg-muted text-muted-foreground hover:bg-border"
                 }`}>
-                {cat.name}
+                <span className="hidden md:block">{category.name}</span>
+                <span className="md:hidden">{category.name.replace(/\s+\S+$/, "")}</span>
               </button>
             ))}
           </div>
+
+          <p className="text-xs text-muted-foreground my-2">
+            Filter services by category above. You may select multiple services below.
+          </p>
 
           {/* Service Pills for Selected Category */}
           <div className="flex flex-wrap gap-2 p-3 rounded-lg bg-background border border-border min-h-[50px] items-center">
@@ -163,11 +168,12 @@ const BookForm = () => {
                   key={service.slug}
                   type="button"
                   onClick={() => handleServiceToggle(service.name)}
-                  className={`text-xs font-medium px-3 py-1.5 rounded-full transition-colors ${
+                  className={`flex gap-1 items-center text-xs font-medium px-3 py-1.5 rounded-full transition-colors ${
                     isSelected ? "bg-primary text-primary-foreground" : "bg-muted text-foreground hover:bg-border"
                   }`}>
-                  {isSelected ? "✓ " : "+ "}
-                  {service.name}
+                  {isSelected ? "✓" : "+"}
+                  <span className="hidden md:block">{service.name}</span>
+                  <span className="md:hidden">{service.name.replace(/\s+\S+$/, "")}</span>
                 </button>
               );
             })}
@@ -269,7 +275,7 @@ const BookForm = () => {
         {/* Email */}
         <div>
           <label htmlFor="email" className="block text-sm font-semibold mb-1">
-            Email
+            Email <span className="text-failure">*</span>
           </label>
           <input
             type="email"
@@ -302,7 +308,7 @@ const BookForm = () => {
         {/* Select Date */}
         <div>
           <label htmlFor="selectDate" className="block text-sm font-semibold mb-1">
-            Select Date
+            Select Date <span className="text-failure">*</span>
           </label>
           <input
             type="date"
@@ -333,7 +339,7 @@ const BookForm = () => {
         {/* Referral Source */}
         <div>
           <label htmlFor="referralSource" className="block text-sm font-semibold mb-1">
-            How did you know about us? <span className="text-failure">*</span>
+            How did you know about us?
           </label>
           <select
             name="referralSource"

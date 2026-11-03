@@ -1,3 +1,4 @@
+import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
 
@@ -9,11 +10,12 @@ export const metadata: Metadata = {
 const RefundPolicy = () => {
   return (
     <>
-      {/* Header / Ribbon */}
       <Ribbon name="Refund Policy" showFontSize={true} />
-
-      {/* Content Section */}
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
+        <Heading
+          heading="Our Refund Policy"
+          subHeading="Please read our Refund Policy carefully before using BIGRIYO or any of our services or anything operated by us."
+        />
         <section className="rounded-xl p-6 shadow-md border border-border space-y-6">
           <p className="leading-relaxed">
             <span className="font-medium">Effective Date:</span> 1st June, 2025

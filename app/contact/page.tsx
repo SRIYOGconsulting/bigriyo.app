@@ -57,9 +57,9 @@ const Contact = () => {
           <ContactForm />
         </div>
 
-        <div className="text-center my-12">
-          <h2 className="text-3xl mb-12">Quick Contact</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-12 max-w-6xl mx-auto">
+        <div className="text-center mt-8 mb-4 lg:my-12">
+          <h2 className="text-3xl mb-4 lg:mb-12">Quick Contact</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
             {quickContacts.map((contact, index) => (
               <div key={index} className="rounded-lg text-center">
                 <Image
@@ -67,14 +67,14 @@ const Contact = () => {
                   height={144}
                   src={contact.image}
                   alt={contact.name}
-                  className="w-48 md:w-56 h-48 md:h-56 mx-auto rounded-full object-cover"
+                  className="w-48 lg:w-56 h-48 lg:h-56 mx-auto rounded-full object-cover"
                 />
                 <h3 className="text-2xl mt-2">{contact.name}</h3>
                 <p className=" text-base mb-6">{contact.designation}</p>
                 <Link
                   href={`mailto:${contact.email}`}
-                  className="px-5 cursor-pointer py-2 border border-secondary rounded hover:bg-secondary hover:text-secondary-foreground transition-colors font-semibold">
-                  eMail
+                  className="rounded-lg bg-secondary border-2 border-border px-6 py-3 text-sm font-semibold text-secondary-foreground shadow-md transition-colors hover:bg-secondary/90">
+                  Email
                 </Link>
               </div>
             ))}

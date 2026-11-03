@@ -13,14 +13,11 @@ const Book = () => {
     <>
       <Ribbon name="Booking" showFontSize={false} />
       <div className="max-w-7xl mx-auto my-4 md:my-12 px-4 lg:px-0">
-        <Heading heading="Discover & Specify Your Needs" subHeading="Specialized Repair and Maintenance Solutions" />
-        <div className="rounded-2xl p-4 md:p-8 lg:p-16 border-2 border-border shadow-md">
-          <div className="mb-6 pb-6 border-b border-border">
-            <h1 className="text-xl md:text-3xl font-bold tracking-tight text-foreground">BIGRIYO Repairing Services</h1>
-            <p className="mt-2 text-sm text-muted-foreground">Service Booking Form</p>
-          </div>
-          <BookingForm />
-        </div>
+        <Heading
+          heading="BIGRIYO Service Booking"
+          subHeading="Book any specialized repair and maintenance solutions via the booking form below."
+        />
+        <BookingForm />
       </div>
     </>
   );

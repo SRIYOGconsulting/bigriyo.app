@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Ribbon from "@/components/ui/Ribbon";
+import Heading from "@/components/ui/Heading";
 
 export const metadata: Metadata = {
   title: "AI Usage Policy | BIGRIYO",
@@ -9,11 +10,12 @@ export const metadata: Metadata = {
 const AIUsagePolicy = () => {
   return (
     <>
-      {/* Header / Ribbon */}
       <Ribbon name="AI Usage Policy" showFontSize={true} />
-
-      {/* Content Section */}
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
+        <Heading
+          heading="AI Usage Policy"
+          subHeading="Please read our AI Usage Policy carefully before using BIGRIYO or any of our services or anything operated by us."
+        />
         <section className="rounded-xl p-6 shadow-md border border-border space-y-6">
           <p className="leading-relaxed">
             <span className="font-medium">Version:</span> 1.2

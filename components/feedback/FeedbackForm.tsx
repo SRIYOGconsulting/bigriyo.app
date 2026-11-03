@@ -4,18 +4,16 @@ import { isEmailInvalid, isNameInvalid, isPhoneNumberInvalid } from "@/utils/val
 import { useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import useStatus from "@/context/Status";
-import { ENV } from "@/constants";
+import { countries, ENV } from "@/constants";
 import Image from "next/image";
 
 const initialFormData = {
-  firstname: "",
-  middlename: "",
-  lastname: "",
+  fullname: "",
   organization: "",
   designation: "",
   phone: "",
   email: "",
-  country: "",
+  country: "Nepal (+977)",
   headshot: null as File | null,
   service: "Website Development",
   message: ""
@@ -43,21 +41,9 @@ const FeedbackForm = () => {
         return;
       }
 
-      const errFirstName = isNameInvalid(formData.firstname);
+      const errFirstName = isNameInvalid(formData.fullname);
       if (errFirstName) {
         showStatus("error", "Invalid First Name!");
-        return;
-      }
-
-      const errMiddleName = isNameInvalid(formData.middlename);
-      if (errMiddleName) {
-        showStatus("error", "Invalid Middle Name!");
-        return;
-      }
-
-      const errLastName = isNameInvalid(formData.lastname);
-      if (errLastName) {
-        showStatus("error", "Invalid Last Name!");
         return;
       }
 
@@ -67,9 +53,14 @@ const FeedbackForm = () => {
         return;
       }
 
-      const errPassword = isPhoneNumberInvalid("Nepal (+977)", formData.phone);
-      if (errPassword) {
-        showStatus("error", errPassword);
+      const errPhoneNumber = isPhoneNumberInvalid(formData.country, formData.phone);
+      if (errPhoneNumber) {
+        showStatus("error", errPhoneNumber);
+        return;
+      }
+
+      if (formData.message.trim().length < 1) {
+        showStatus("info", "Please enter your feedback.");
         return;
       }
 
@@ -84,16 +75,18 @@ const FeedbackForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 md:space-y-0 md:grid sm:grid-cols-2 gap-4">
-      {/* Name */}
+    <form
+      onSubmit={handleSubmit}
+      className="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-2xl p-4 md:p-8 lg:p-16 border-2 border-border shadow-md">
+      {/* Full Name */}
       <div className="flex flex-col">
         <label className="mb-2 font-medium">
-          First Name <span className="text-failure">*</span>
+          Full Name <span className="text-failure">*</span>
         </label>
         <input
           type="text"
           name="firstname"
-          value={formData.firstname}
+          value={formData.fullname}
           onChange={handleChange}
           placeholder="Madan"
           required
@@ -101,46 +94,18 @@ const FeedbackForm = () => {
         />
       </div>
 
-      {/* Middle Name */}
-      <div className="flex flex-col">
-        <label className="mb-2 font-medium">Middle Name</label>
-        <input
-          type="text"
-          name="middlename"
-          value={formData.middlename}
-          onChange={handleChange}
-          placeholder="Laal"
-          className="px-4 py-2 border border-border rounded-md focus:ring-2 focus:ring-secondary focus:outline-none"
-        />
-      </div>
-
-      {/* Last Name */}
+      {/* Email */}
       <div className="flex flex-col">
         <label className="mb-2 font-medium">
-          Last Name <span className="text-failure">*</span>
+          Email <span className="text-failure">*</span>
         </label>
         <input
-          type="text"
-          name="lastname"
-          value={formData.lastname}
+          type="email"
+          id="email"
+          name="email"
+          value={formData.email}
           onChange={handleChange}
-          placeholder="Tamang"
-          required
-          className="px-4 py-2 border border-border rounded-md focus:ring-2 focus:ring-secondary focus:outline-none"
-        />
-      </div>
-
-      {/* Country */}
-      <div className="flex flex-col">
-        <label className="mb-2 font-medium">
-          Country <span className="text-failure">*</span>
-        </label>
-        <input
-          type="text"
-          name="country"
-          value={formData.country}
-          onChange={handleChange}
-          placeholder="Nepal"
+          placeholder="madan@sriyog.com"
           required
           className="px-4 py-2 border border-border rounded-md focus:ring-2 focus:ring-secondary focus:outline-none"
         />
@@ -178,6 +143,29 @@ const FeedbackForm = () => {
         />
       </div>
 
+      {/* Country */}
+      <div className="flex flex-col">
+        <label className="mb-2 font-medium">
+          Country <span className="text-failure">*</span>
+        </label>
+        <div className="relative">
+          <select
+            name="country"
+            value={formData.country}
+            onChange={handleChange}
+            className="px-4 py-2 border border-border rounded-md focus:ring-2 focus:ring-secondary focus:outline-none w-full appearance-none">
+            {countries.map((country, index) => (
+              <option key={index} value={country}>
+                {country}
+              </option>
+            ))}
+          </select>
+          <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+            <Image width={24} height={24} src="/icons/dropdown.svg" alt="dropdown" />
+          </span>
+        </div>
+      </div>
+
       {/* Phone */}
       <div className="flex flex-col">
         <label className="mb-2 font-medium">
@@ -188,24 +176,7 @@ const FeedbackForm = () => {
           name="phone"
           value={formData.phone}
           onChange={handleChange}
-          placeholder="98XXXXXXXX"
-          required
-          className="px-4 py-2 border border-border rounded-md focus:ring-2 focus:ring-secondary focus:outline-none"
-        />
-      </div>
-
-      {/* Email */}
-      <div className="flex flex-col">
-        <label className="mb-2 font-medium">
-          Email <span className="text-failure">*</span>
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          value={formData.email}
-          onChange={handleChange}
-          placeholder="madan@sriyog.com"
+          placeholder={formData.country}
           required
           className="px-4 py-2 border border-border rounded-md focus:ring-2 focus:ring-secondary focus:outline-none"
         />
@@ -221,7 +192,7 @@ const FeedbackForm = () => {
           name="headshot"
           onChange={(e) => setFormData({ ...formData, headshot: e.target.files ? e.target.files[0] : null })}
           required
-          className="w-full px-3 py-2 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-primary text-foreground"
+          className="w-full px-4 py-2 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-primary text-foreground"
         />
       </div>
 
@@ -230,27 +201,27 @@ const FeedbackForm = () => {
         <label htmlFor="service" className="mb-2 font-medium">
           Service <span className="text-failure">*</span>
         </label>
-        <div className="relative h-10.5">
+        <div className="relative">
           <select
             name="service"
             value={formData.service}
             onChange={handleChange}
             required
-            className="absolute inset-0 appearance-none w-full px-3 py-2 border border-border rounded-md focus:ring-2 focus:ring-secondary focus:outline-none">
+            className="px-4 py-2 border border-border rounded-md focus:ring-2 focus:ring-secondary focus:outline-none w-full appearance-none">
             <option value="Website Development">Website Development</option>
             <option value="Mobile App Development">Mobile App Development</option>
             <option value="Social Media Marketing">Social Media Marketing</option>
             <option value="SEO & Digital Marketing">SEO & Digital Marketing</option>
             <option value="IT Consultation">IT Consultation</option>
           </select>
-          <span className="absolute right-3.5 pointer-events-none top-1/2 -translate-y-1/2 cursor-pointer">
+          <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
             <Image width={24} height={24} src="/icons/dropdown.svg" alt="dropdown" />
           </span>
         </div>
       </div>
 
       {/* Feedback Message */}
-      <div className="flex flex-col col-span-2">
+      <div className="flex flex-col md:col-span-2">
         <label htmlFor="message" className="mb-2 font-medium">
           Feedback <span className="text-failure">*</span>
         </label>
@@ -266,7 +237,7 @@ const FeedbackForm = () => {
         />
       </div>
 
-      <div className="flex items-center justify-center col-span-2 scale-75">
+      <div className="flex items-center justify-center md:col-span-2 scale-75">
         <ReCAPTCHA
           sitekey={ENV.captcha.key}
           onChange={(token: string | null) => setCaptchaToken(token)}
@@ -276,7 +247,7 @@ const FeedbackForm = () => {
       </div>
 
       {/* Submit Button */}
-      <div className="col-span-2 pt-6 border-t border-border flex items-center justify-between gap-4">
+      <div className="md:col-span-2 pt-6 border-t border-border flex items-center justify-between gap-4">
         <button
           type="button"
           onClick={handleClearForm}
