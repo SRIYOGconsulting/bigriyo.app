@@ -10,3 +10,5 @@ export * from "@/types/status";
 export * from "@/types/video";
 export * from "@/types/blog";
 export * from "@/types/faq";
+
+export type ThemeType = "dark" | "light";

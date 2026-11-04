@@ -1,11 +1,11 @@
 "use client";
 
 import { isEmailInvalid, isNameInvalid, isPhoneNumberInvalid } from "@/utils/validate";
-import { countries, ENV } from "@/constants";
+import { countries } from "@/constants";
 import { useState } from "react";
 import useStatus from "@/context/Status";
 import Image from "next/image";
-import ReCAPTCHA from "react-google-recaptcha";
+import FormFooter from "@/components/ui/FormFooter";
 
 const initialFormData = {
   firstName: "",
@@ -70,103 +70,121 @@ const ContactForm = () => {
     }
   };
 
+  const inputStyles = "w-full px-4 py-2 border border-border rounded focus:ring-1 focus:ring-secondary outline-none";
+
   return (
-    <div className="rounded-lg p-8 border border-border">
-      <div className="flex items-center gap-3 mb-6">
-        <Image width={56} height={56} src="/icons/email.svg" alt="email" className="w-8 h-8" />
-        <h2 className="text-2xl font-bold">Send Your Queries</h2>
-      </div>
-      <form onSubmit={handleSubmit} className="space-y-4 md:space-y-7">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-semibold mb-2">First Name</label>
+    <div className="rounded-lg p-8 border border-border space-y-6">
+      <h3 className="text-xl md:text-2xl font-semibold text-center">Send Us Your Queries</h3>
+      <form onSubmit={handleSubmit} className="space-y-4 text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="firstName" className="font-medium">
+              First Name <span className="text-failure">*</span>
+            </label>
             <input
               type="text"
               name="firstName"
+              required
               placeholder="Madan"
               value={formData.firstName}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 border rounded text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none"
+              className={inputStyles}
             />
           </div>
-          <div>
-            <label className="block text-sm font-semibold mb-2">Last Name</label>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="lastName" className="font-medium">
+              Last Name <span className="text-failure">*</span>
+            </label>
             <input
               type="text"
               name="lastName"
+              required
               placeholder="Tamang"
               value={formData.lastName}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 border rounded text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none"
+              className={inputStyles}
             />
           </div>
         </div>
 
-        <div>
-          <label className="block text-sm font-semibold mb-2">Email</label>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="email" className="font-medium">
+            Email <span className="text-failure">*</span>
+          </label>
           <input
             type="email"
             name="email"
+            required
             placeholder="madan@sriyog.com"
             value={formData.email}
             onChange={handleChange}
-            className="w-full px-4 py-2.5 border rounded text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none"
+            className={inputStyles}
           />
-          <p className="text-xs text-gray-500 mt-1.5">We'll never share your email with anyone else.</p>
+          <p className="text-xs text-muted-foreground mt-2">We'll never share your email with anyone else.</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label className="block text-sm font-semibold mb-2">Country Code</label>
+        <div className="grid md:grid-cols-3 gap-4">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="countryCode" className="font-medium">
+              Country Code <span className="text-failure">*</span>
+            </label>
             <div className="relative">
               <select
                 name="countryCode"
+                required
                 value={formData.countryCode}
                 onChange={handleChange}
-                className="w-full px-4 py-2.5 border rounded text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none appearance-none pr-10">
+                className={`${inputStyles} appearance-none pr-8`}>
                 {countries.map((country, index) => (
                   <option key={index} value={country}>
                     {country}
                   </option>
                 ))}
               </select>
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+              <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">
                 <Image width={24} height={24} src="/icons/dropdown.svg" alt="dropdown" />
               </span>
             </div>
           </div>
-          <div>
-            <label className="block text-sm font-semibold mb-2">Phone</label>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="phone" className="font-medium">
+              Phone <span className="text-failure">*</span>
+            </label>
             <input
               type="tel"
               name="phone"
+              required
               placeholder="Phone"
               value={formData.phone}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 border rounded text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none"
+              className={inputStyles}
             />
           </div>
-          <div>
-            <label className="block text-sm font-semibold mb-2">Extension</label>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="extension" className="font-medium">
+              Extension
+            </label>
             <input
               type="text"
               name="extension"
               placeholder="Extension"
               value={formData.extension}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 border rounded text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none"
+              className={inputStyles}
             />
           </div>
         </div>
 
-        <div>
-          <label className="block text-sm font-semibold mb-2">What do you need help with?</label>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="topic" className="font-medium">
+            What do you need help with? <span className="text-failure">*</span>
+          </label>
           <div className="relative">
             <select
               name="topic"
               value={formData.topic}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 border rounded text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none appearance-none pr-10">
+              className={`${inputStyles} appearance-none pr-8`}>
               <option value="Sales">Sales</option>
               <option value="Support">Support</option>
               <option value="Billing">Billing</option>
@@ -177,46 +195,30 @@ const ContactForm = () => {
               <option value="Meeting">Meeting</option>
               <option value="Others">Others</option>
             </select>
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+            <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">
               <Image width={24} height={24} src="/icons/dropdown.svg" alt="dropdown" />
             </span>
           </div>
         </div>
 
-        <div>
-          <label className="block text-sm font-semibold mb-2">Message</label>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="message" className="font-medium">
+            Message
+          </label>
           <textarea
             name="message"
             placeholder="Message"
             value={formData.message}
             onChange={handleChange}
             rows={4}
-            className="w-full px-4 py-2.5 border rounded text-sm focus:ring-2 focus:ring-secondary focus:border-transparent outline-none"
+            className={inputStyles}
           />
         </div>
-        <div className="flex items-center justify-center scale-75">
-          <ReCAPTCHA
-            sitekey={ENV.captcha.key}
-            onChange={(token: string | null) => setCaptchaToken(token)}
-            size="normal"
-            badge="inline"
-          />
-        </div>
-        <div className="flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={handleClearForm}
-            className="inline-flex items-center text-sm font-medium text-foreground hover:text-primary transition-colors">
-            <Image width={32} height={32} src="/icons/sync.svg" alt="clear" className="w-4 h-4 mr-2" />
-            Clear form
-          </button>
-          <button
-            type="submit"
-            disabled={loading || !captchaToken}
-            className="px-6 py-2.5 bg-primary text-primary-foreground font-semibold rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary disabled:cursor-not-allowed disabled:bg-muted">
-            Submit
-          </button>
-        </div>
+        <FormFooter
+          disabled={loading || !captchaToken}
+          handleClearForm={handleClearForm}
+          setCaptchaToken={setCaptchaToken}
+        />
       </form>
     </div>
   );

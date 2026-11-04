@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { navLinks } from "@/constants";
 import MobileDrawer from "@/components/navbar/MobileDrawer";
 import PromoBar from "@/components/navbar/PromoBar";
@@ -8,38 +8,13 @@ import { usePathname } from "next/navigation";
 import AppLogo from "@/components/ui/AppLogo";
 import Image from "next/image";
 import Link from "next/link";
+import useTheme from "@/hooks/theme";
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
-
+  const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
-      document.documentElement.classList.add("dark");
-      setIsDark(true);
-    } else {
-      document.documentElement.classList.remove("dark");
-      setIsDark(false);
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    const root = document.documentElement;
-    if (root.classList.contains("dark")) {
-      root.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      setIsDark(false);
-    } else {
-      root.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      setIsDark(true);
-    }
-  };
+  const isDark = theme === "dark";
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background transition-colors">
@@ -51,18 +26,18 @@ const NavBar = () => {
             <Link
               key={link.href}
               href={link.href}
-              className={`${pathname === link.href ? "text-secondary font-semibold" : "font-medium text-foreground"} hover:text-primary transition-colors`}>
+              className={`${pathname === link.href ? "text-secondary font-semibold border-b-2 border-secondary" : "font-medium text-foreground"} hover:text-primary transition-colors`}>
               {link.title}
             </Link>
           ))}
           <Link
             href="/book"
-            className="border-2 border-secondary bg-secondary text-secondary-foreground font-medium px-4 py-2 rounded-lg hover:bg-transparent dark:hover:text-foreground hover:text-secondary transition-all">
+            className={`border-2 px-4 py-2 rounded-md font-medium transition-colors ${pathname === "/book" ? "border-border" : "border-secondary"} text-secondary-foreground bg-secondary hover:bg-transparent dark:hover:text-foreground hover:text-secondary`}>
             Book a Service
           </Link>
           <Link
             href="/login"
-            className="border-2 text-secondary border-secondary px-4 py-2 rounded-md hover:text-secondary-foreground dark:text-foreground hover:bg-secondary transition-all duration-300 cursor-pointer">
+            className={`border-2 px-4 py-2 rounded-md font-medium transition-colors ${pathname === "/login" ? "border-border" : "border-secondary"} text-secondary hover:text-secondary-foreground dark:text-foreground hover:bg-secondary`}>
             Vendor Login
           </Link>
           <button
