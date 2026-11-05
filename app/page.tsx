@@ -1,9 +1,9 @@
 import { testimonials } from "@/data/testimonial";
 import { blogs, features, partners, serviceList } from "@/data";
-import TestimonialItem from "@/components/testimonial/TestimonialItem";
-import ServiceItem from "@/components/repair/ServiceItem";
+import TestimonialItem from "@/components/testimonials/TestimonialItem";
+import ServiceItem from "@/components/bigriyo/ServiceItem";
 import HeroBackground from "@/components/home/Background";
-import BlogItem from "@/components/blog/BlogItem";
+import BlogItem from "@/components/blogs/BlogItem";
 import Image from "next/image";
 import Link from "next/link";
 

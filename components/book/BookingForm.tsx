@@ -25,15 +25,13 @@ const initialFormData = {
 };
 
 const BookForm = () => {
-  const searchParams = useSearchParams();
-  const repairParam = searchParams.get("repair");
-
   const [loading, setLoading] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>(serviceList[0]?.slug || "");
   const [formData, setFormData] = useState(initialFormData);
-
   const { showStatus } = useStatus();
+  const searchParams = useSearchParams();
+  const repairParam = searchParams.get("repair");
 
   useEffect(() => {
     if (!repairParam) return;
@@ -104,7 +102,7 @@ const BookForm = () => {
   };
 
   const currentCategoryData = serviceList.find((cat) => cat.slug === activeCategory);
-  const inputStyles = "w-full px-4 py-2 border border-border rounded focus:ring-1 focus:ring-secondary outline-none";
+  const inputStyles = "w-full px-4 py-2 border border-border rounded outline-none focus:ring-1 focus:ring-secondary";
 
   return (
     <form

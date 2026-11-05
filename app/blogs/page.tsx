@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { blogs } from "@/data";
-import BlogItem from "@/components/blog/BlogItem";
+import BlogItem from "@/components/blogs/BlogItem";
 import Heading from "@/components/ui/Heading";
 
 export const metadata: Metadata = {

@@ -8,7 +8,7 @@ export * from "@/types/service";
 export * from "@/types/gallery";
 export * from "@/types/status";
 export * from "@/types/video";
+export * from "@/types/theme";
 export * from "@/types/blog";
+export * from "@/types/auth";
 export * from "@/types/faq";
-
-export type ThemeType = "dark" | "light";

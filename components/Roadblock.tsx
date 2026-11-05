@@ -5,8 +5,8 @@ import { AVAILABLE } from "@/constants";
 import Image from "next/image";
 import Link from "next/link";
 
-const DEFAULT_IMAGE = "/roadblock/default/default.jpg";
-const SEEN_KEY = "roadblock_seen_v3";
+const DEFAULT_IMAGE = "/roadblock/1.webp";
+const SEEN_KEY = "roadblock_seen";
 
 const getCookie = (name: string): string | null => {
   if (typeof document === "undefined") return null;
@@ -49,7 +49,7 @@ const RoadBlock = () => {
     const day = today.getDate();
     const month = today.toLocaleString("en-US", { month: "long" }).toLowerCase();
     const hasAd = AVAILABLE[month]?.includes(day) ?? false;
-    const image = hasAd ? `/roadblock/${month}/${day}.jpg` : DEFAULT_IMAGE;
+    const image = hasAd ? `/roadblock/${month}/${day}.webp` : DEFAULT_IMAGE;
 
     setIsAdDay(hasAd);
     setImgSrc(image);

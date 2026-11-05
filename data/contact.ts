@@ -2,19 +2,19 @@ export const quickContacts = [
   {
     name: "Pracas",
     designation: "CTO",
-    image: "/contact/1.png",
+    image: "/contact/1.webp",
     email: "pracas@sriyog.com"
   },
   {
     name: "Prekshya",
     designation: "Field Supervisor",
-    image: "/contact/2.png",
+    image: "/contact/2.webp",
     email: "prekshya@sriyog.com"
   },
   {
     name: "Bijay",
     designation: " Business Manager",
-    image: "/contact/3.png",
+    image: "/contact/3.webp",
     email: "bijay@sriyog.com"
   }
 ];

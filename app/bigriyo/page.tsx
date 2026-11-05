@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { serviceList } from "@/data";
-import ServiceSearchBar from "@/components/repair/SerachBar";
-import ServiceItem from "@/components/repair/ServiceItem";
+import ServiceSearchBar from "@/components/bigriyo/SerachBar";
+import ServiceItem from "@/components/bigriyo/ServiceItem";
 import Image from "next/image";
 import Heading from "@/components/ui/Heading";
 

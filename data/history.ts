@@ -3,7 +3,7 @@ export const keyFigures = [
     id: 1,
     name: "Pracas Upreti",
     designation: "CTO",
-    image: "/history/1.png",
+    image: "/history/1.webp",
     description:
       "Played a pivotal role in designing our technician vetting frameworks and operational strategies, ensuring high standards of safety, quality, and service integrity across every project."
   },
@@ -11,7 +11,7 @@ export const keyFigures = [
     id: 2,
     name: "Prekshya",
     designation: "Field Supervisor",
-    image: "/history/2.png",
+    image: "/history/2.webp",
     description:
       "Spearheaded our AI matching system and technology roadmap, transforming standard repair requests into a seamless, automated, and transparent digital process."
   }

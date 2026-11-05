@@ -1,7 +1,7 @@
 export const sectionsData = [
   {
     title: "Vision",
-    imageSrc: "/vmgo/vision.png",
+    imageSrc: "/vmgo/1.webp",
     imageAlt: "Vision",
     imageOnLeft: true,
     items: [
@@ -13,7 +13,7 @@ export const sectionsData = [
   },
   {
     title: "Mission",
-    imageSrc: "/vmgo/mission.png",
+    imageSrc: "/vmgo/2.webp",
     imageAlt: "Mission",
     imageOnLeft: false,
     items: [
@@ -25,7 +25,7 @@ export const sectionsData = [
   },
   {
     title: "Our Goals",
-    imageSrc: "/vmgo/goal.png",
+    imageSrc: "/vmgo/3.webp",
     imageAlt: "Goals",
     imageOnLeft: true,
     items: [
@@ -37,7 +37,7 @@ export const sectionsData = [
   },
   {
     title: "Objectives",
-    imageSrc: "/vmgo/objective.png",
+    imageSrc: "/vmgo/4.webp",
     imageAlt: "Objectives",
     imageOnLeft: false,
     items: [

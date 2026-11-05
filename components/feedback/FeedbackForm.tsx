@@ -75,7 +75,7 @@ const FeedbackForm = () => {
     }
   };
 
-  const inputStyles = "w-full px-4 py-2 border border-border rounded focus:ring-1 focus:ring-secondary outline-none";
+  const inputStyles = "w-full px-4 py-2 border border-border rounded outline-none focus:ring-1 focus:ring-secondary";
 
   return (
     <form

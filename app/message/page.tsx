@@ -24,7 +24,7 @@ const Message = () => {
               <Image
                 height={600}
                 width={800}
-                src="/message/1.png"
+                src="/message/1.webp"
                 alt="CTO"
                 className="mx-auto w-56 h-56 object-contain"
               />

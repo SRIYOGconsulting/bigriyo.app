@@ -25,14 +25,14 @@ const FormFooter: React.FC<FormFooterProps> = ({ disabled, className = "", handl
         <button
           type="button"
           onClick={handleClearForm}
-          className="inline-flex items-center gap-2 font-medium text-foreground hover:text-failure transition-colors">
+          className="inline-flex items-center gap-2 font-medium text-foreground transition-colors hover:text-failure">
           <Image width={32} height={32} src="/icons/sync.svg" alt="clear" className="w-4 h-4" />
           Clear form
         </button>
         <button
           type="submit"
           disabled={disabled}
-          className="px-6 py-2 bg-primary text-primary-foreground font-semibold rounded-lg disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground transition-colors">
+          className="px-6 py-2 bg-primary text-primary-foreground font-semibold rounded-lg transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
           Submit
         </button>
       </div>

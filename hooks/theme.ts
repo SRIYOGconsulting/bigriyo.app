@@ -1,10 +1,10 @@
 "use client";
 
-import { ThemeType } from "@/types";
+import { Theme } from "@/types";
 import { useEffect, useState } from "react";
 
 const useTheme = () => {
-  const [theme, setTheme] = useState<ThemeType>("light");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const root = document.documentElement;

@@ -22,7 +22,7 @@ const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="w-1/2 mx-auto rounded-lg md:order-2">
               <Image
-                src="/about/1.png"
+                src="/about/1.webp"
                 alt="Repair Center Workshop"
                 width={800}
                 height={600}
@@ -42,7 +42,7 @@ const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="w-1/2 mx-auto rounded-lg">
               <Image
-                src="/about/2.png"
+                src="/about/2.webp"
                 alt="Smart Repair Technology"
                 width={800}
                 height={600}
@@ -68,7 +68,7 @@ const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="w-1/2 mx-auto rounded-lg md:order-2">
               <Image
-                src="/about/3.png"
+                src="/about/3.webp"
                 alt="Connecting Professionals"
                 width={800}
                 height={600}

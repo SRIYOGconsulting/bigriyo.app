@@ -28,7 +28,7 @@ const History = () => {
           <div className="relative h-80 md:h-104 mt-6 rounded-lg overflow-hidden shadow-md">
             <Image
               fill
-              src="/history/head.jpg"
+              src="/history/head.webp"
               alt="BIGRIYO Beginning"
               sizes="100vw"
               className="object-cover"

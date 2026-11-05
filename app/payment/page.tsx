@@ -27,7 +27,7 @@ const Payment = () => {
             <Image
               width={600}
               height={800}
-              src="/payment/1.png"
+              src="/payment/1.webp"
               alt="Sriyog Consulting Logo"
               className="w-48 lg:w-64 object-contain"
             />
@@ -73,7 +73,7 @@ const Payment = () => {
             <Image
               width={400}
               height={700}
-              src="/payment/1.webp"
+              src="/payment/2.webp"
               alt="Payment QR"
               className="border border-border object-contain rounded-lg"
             />

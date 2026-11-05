@@ -24,7 +24,7 @@ const WhyUs = () => {
             <Image
               height={800}
               width={800}
-              src="/why/1.jpg"
+              src="/why/1.webp"
               alt="Skilled Repair Professionals"
               className="w-full h-auto object-cover rounded-xl aspect-square md:order-2"
             />
@@ -45,7 +45,7 @@ const WhyUs = () => {
             <Image
               height={800}
               width={800}
-              src="/why/2.jpg"
+              src="/why/2.webp"
               alt="Vetted Repair Experts"
               className="w-full h-auto object-cover rounded-xl aspect-square"
             />
@@ -65,7 +65,7 @@ const WhyUs = () => {
             <Image
               height={800}
               width={800}
-              src="/why/3.jpg"
+              src="/why/3.webp"
               alt="Smart Matching Platform"
               className="w-full h-auto object-cover rounded-xl aspect-square md:order-2"
             />
@@ -84,7 +84,7 @@ const WhyUs = () => {
             <Image
               height={800}
               width={800}
-              src="/why/4.jpg"
+              src="/why/4.webp"
               alt="Empowering Service Professionals"
               className="w-full h-auto object-cover rounded-xl aspect-square"
             />

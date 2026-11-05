@@ -1,4 +1,4 @@
-import TestimonialItem from "@/components/testimonial/TestimonialItem";
+import TestimonialItem from "@/components/testimonials/TestimonialItem";
 import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
 import { testimonials } from "@/data";

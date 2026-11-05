@@ -19,7 +19,7 @@ const Team = () => {
               <Image
                 fill
                 alt="Team Head"
-                src="/team/head.png"
+                src="/team/head.webp"
                 className="rounded-full object-cover shadow-lg"
                 sizes="(max-width: 768px) 160px, 224px"
               />
