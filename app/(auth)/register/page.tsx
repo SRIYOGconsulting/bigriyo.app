@@ -58,12 +58,14 @@ const Register = () => {
     }
   };
 
+  const inputStyles = "w-full px-4 py-2 border border-border rounded outline-none focus:ring-1 focus:ring-secondary";
+
   return (
     <>
-      <h3 className="text-3xl font-bold text-center">Register</h3>
-      <form onSubmit={handleSubmit} className="flex flex-col justify-between gap-4 w-full">
-        <div>
-          <label htmlFor="fullName" className="block text-sm font-semibold mb-1">
+      <h3 className="text-xl md:text-3xl font-bold text-center">Register as Consumer</h3>
+      <form onSubmit={handleSubmit} className="flex flex-col justify-between gap-4 w-full text-sm">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="fullName" className="font-medium">
             Full Name <span className="text-failure">*</span>
           </label>
           <input
@@ -72,13 +74,13 @@ const Register = () => {
             required
             value={formData.fullName}
             onChange={handleChange}
-            className="w-full px-3 py-2 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-primary text-foreground"
+            className={inputStyles}
             placeholder="Madan Tamang"
           />
         </div>
 
-        <div>
-          <label htmlFor="email" className="block text-sm font-semibold mb-1">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="email" className="font-medium">
             Email <span className="text-failure">*</span>
           </label>
           <input
@@ -87,13 +89,13 @@ const Register = () => {
             required
             value={formData.email}
             onChange={handleChange}
-            className="w-full px-3 py-2 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-primary text-foreground"
+            className={inputStyles}
             placeholder="madan@sriyog.com"
           />
         </div>
 
-        <div>
-          <label htmlFor="password" className="block text-sm font-semibold mb-1">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="password" className="font-medium">
             Password <span className="text-failure">*</span>
           </label>
           <input
@@ -102,13 +104,13 @@ const Register = () => {
             required
             value={formData.password}
             onChange={handleChange}
-            className="w-full px-3 py-2 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-primary text-foreground"
+            className={inputStyles}
             placeholder="- - - - - - - -"
           />
         </div>
 
-        <div>
-          <label htmlFor="confirmPassword" className="block text-sm font-semibold mb-1">
+        <div className="flex flex-col gap-1">
+          <label htmlFor="confirmPassword" className="font-medium">
             Confirm Password <span className="text-failure">*</span>
           </label>
           <input
@@ -117,7 +119,7 @@ const Register = () => {
             required
             value={formData.confirmPassword}
             onChange={handleChange}
-            className="w-full px-3 py-2 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-primary text-foreground"
+            className={inputStyles}
             placeholder="- - - - - - - -"
           />
         </div>
@@ -126,7 +128,7 @@ const Register = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full px-6 py-2 bg-primary text-primary-foreground font-semibold rounded-lg shadow-sm hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary">
+            className="w-full px-6 py-3 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
             Register
           </button>
           <Link href="/login" className="text-xs text-muted-foreground hover:text-primary">
@@ -134,8 +136,8 @@ const Register = () => {
           </Link>
         </div>
       </form>
-      <Link href="/register/professional" className="text-sm hover:text-primary">
-        Register as a professional instead?
+      <Link href="/register/provider" className="text-sm hover:text-primary">
+        Register as a provider instead?
       </Link>
     </>
   );

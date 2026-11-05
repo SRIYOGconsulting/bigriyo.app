@@ -34,7 +34,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
           <div className="relative h-72 w-full">
             <Image
               fill
-              src="/auth/1.jpg"
+              src="/auth/1.webp"
               alt="BIGRIYO Repair Services"
               sizes="(max-width: 1024px) 50vw, 480px"
               className="object-cover rounded-xl"
