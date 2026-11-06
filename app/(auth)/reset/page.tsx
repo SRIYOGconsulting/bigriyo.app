@@ -38,6 +38,8 @@ const Reset = () => {
     }
   };
 
+  const inputStyles = "w-full px-4 py-2 border border-border rounded outline-none focus:ring-1 focus:ring-secondary";
+
   return (
     <>
       <button
@@ -54,8 +56,8 @@ const Reset = () => {
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-6 w-full">
-          <div>
-            <label htmlFor="password" className="block text-sm font-semibold mb-2">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="password" className="font-medium">
               New Password <span className="text-failure">*</span>
             </label>
             <input
@@ -64,13 +66,13 @@ const Reset = () => {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary text-foreground transition-all"
+              className={inputStyles}
               placeholder="- - - - - - - -"
             />
           </div>
 
-          <div>
-            <label htmlFor="confirmPassword" className="block text-sm font-semibold mb-2">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="confirmPassword" className="font-medium">
               Confirm Password <span className="text-failure">*</span>
             </label>
             <input
@@ -79,7 +81,7 @@ const Reset = () => {
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary text-foreground transition-all"
+              className={inputStyles}
               placeholder="- - - - - - - -"
             />
           </div>
@@ -87,14 +89,11 @@ const Reset = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-primary text-primary-foreground font-semibold rounded-lg shadow-sm hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-100">
+            className="w-full py-3 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
             Change Password
           </button>
         </form>
       </div>
-      <p className="text-xs md:text-sm hover:text-primary text-center">
-        You can change your password only once a week.
-      </p>
     </>
   );
 };

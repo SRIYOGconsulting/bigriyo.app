@@ -8,7 +8,6 @@ import { UserRole } from "@/types";
 import { useSearchParams } from "next/navigation";
 
 const initialFormData = {
-  role: "consumer" as UserRole,
   email: "",
   password: ""
 };
@@ -23,8 +22,8 @@ const Login = () => {
   const userRoleParam = searchParams.get("role");
 
   useEffect(() => {
-    if (!userRoleParam) return;
-    if (userRoleParam === "consumer" || userRoleParam === "provider") setRole(userRoleParam);
+    if (!userRoleParam || (userRoleParam !== "consumer" && userRoleParam !== "provider")) return;
+    setRole(userRoleParam);
   }, [userRoleParam]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -46,7 +45,6 @@ const Login = () => {
     try {
       showStatus("info", "Coming Soon!");
     } catch (err) {
-      console.error("Error submitting form:", err);
       showStatus("error", "Something went wrong!");
     } finally {
       setLoading(false);
@@ -57,21 +55,23 @@ const Login = () => {
 
   return (
     <>
-      <h3 className="text-xl md:text-3xl font-bold text-center capitalize">Service {role} Login</h3>
-      <div className="flex bg-muted rounded-2xl w-full">
-        <button
-          type="button"
-          onClick={() => setRole("consumer")}
-          className={`${role === "consumer" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"} flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-xl`}>
-          Comsumer
-        </button>
-        <button
-          type="button"
-          onClick={() => setRole("provider")}
-          className={`${role === "provider" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"} flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-xl`}>
-          Provider
-        </button>
-      </div>
+      <header className="flex flex-col items-center gap-8 w-full">
+        <h3 className="text-xl md:text-3xl font-bold text-center">Login</h3>
+        <div className="flex bg-muted rounded-md w-full">
+          <button
+            type="button"
+            onClick={() => setRole("consumer")}
+            className={`${role === "consumer" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"} flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md`}>
+            Consumer
+          </button>
+          <button
+            type="button"
+            onClick={() => setRole("provider")}
+            className={`${role === "provider" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"} flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md`}>
+            Provider
+          </button>
+        </div>
+      </header>
       <form onSubmit={handleSubmit} className="space-y-16 w-full text-sm">
         <div className="space-y-4">
           <div className="flex flex-col gap-1">
@@ -120,18 +120,15 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full px-6 py-3 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+              className="w-full py-3 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
               Login
             </button>
-            <Link href="/register" className="text-xs text-muted-foreground hover:text-primary">
+            <Link href={`/register?role=${role}`} className="text-xs text-muted-foreground hover:text-primary">
               Don't have an account? Register here.
             </Link>
           </div>
         </div>
       </form>
-      <Link href="/register/provider" className="text-sm hover:text-primary">
-        Register as a professional?
-      </Link>
     </>
   );
 };

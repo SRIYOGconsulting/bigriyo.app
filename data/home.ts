@@ -14,28 +14,28 @@ export const partners = [
     name: "Falcon Garden Tools",
     image: `${partnerDir}/1.webp`,
     comment:
-      "BIGRIYO connects us directly with home and commercial lawn care specialists who need high-quality gardening tools and equipment maintenance."
+      "BIGRIYO helps us ensure our customers always have access to quick, reliable repair and maintenance services for all their gardening tools and machinery."
   },
   {
     id: "2",
     name: "Bio Comp Nepal",
     image: `${partnerDir}/2.webp`,
     comment:
-      "Partnering with BIGRIYO allows us to seamlessly reach eco-conscious households and businesses seeking organic composting solutions and green waste management."
+      "Partnering with BIGRIYO allows us to connect with households and businesses that need prompt maintenance and repair support for their composting and waste management systems."
   },
   {
     id: "3",
     name: "Miracle Events",
     image: `${partnerDir}/3.webp`,
     comment:
-      "BIGRIYO provides us with reliable, on-demand technicians and venue setup assistance, ensuring our event setups run smoothly every single time."
+      "BIGRIYO is our go-to partner for emergency technical repairs and equipment troubleshooting, making sure every event runs without a single glitch."
   },
   {
     id: "4",
-    name: "Hardware Pasal",
+    name: "Ghumti Pasal",
     image: `${partnerDir}/4.webp`,
     comment:
-      "As a hardware supplier, BIGRIYO helps us bridge the gap between our supply store and local repair technicians needing quick, genuine spare parts for emergency fixes."
+      "Working with BIGRIYO gives our retail customers instant access to skilled repair technicians whenever they need assistance with their purchased items."
   }
 ];
 

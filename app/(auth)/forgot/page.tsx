@@ -48,8 +48,8 @@ const Forgot = () => {
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-6 w-full">
-          <div>
-            <label htmlFor="email" className="block text-sm font-semibold mb-2">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="email" className="font-medium">
               Email <span className="text-failure">*</span>
             </label>
             <input
@@ -58,7 +58,7 @@ const Forgot = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary text-foreground transition-all"
+              className="w-full px-4 py-2 border border-border rounded outline-none focus:ring-1 focus:ring-secondary"
               placeholder="madan@sriyog.com"
             />
           </div>
@@ -66,12 +66,11 @@ const Forgot = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-primary text-primary-foreground font-semibold rounded-lg shadow-sm hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-100">
+            className="w-full py-3 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
             Submit
           </button>
         </form>
       </div>
-      <p className="text-xs md:text-sm hover:text-primary text-center">Don't remember email? Contact support.</p>
     </>
   );
 };

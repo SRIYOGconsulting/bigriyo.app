@@ -436,6 +436,32 @@ export const serviceList: ServiceCategory[] = [
     image: "/bigriyo/computer/thumb.webp",
     services: [
       {
+        slug: "phone",
+        name: "Mobile Phone Repair",
+        shortDesc: "Screen replacement, battery swap, and motherboard repair.",
+        description:
+          "Complete hardware and software diagnostics for modern smartphones. We fix cracked screens, replace failing batteries, repair charging ports, resolve liquid damage, and troubleshoot OS issues for optimal performance.",
+        features: ["Display & glass replacement", "Battery & charging port fix", "Software & water damage repair"],
+        image: "/bigriyo/computer/phone.webp",
+        startingPrice: 800,
+        rating: 4.9,
+        reviewCount: 168,
+        reviews: [
+          {
+            userName: "Aayush Shrestha",
+            rating: 5,
+            comment: "Display change ra battery swap 2 ghanta mai bhaidiyo. Excellent service!",
+            date: "2026-03-05"
+          },
+          {
+            userName: "Pratima Gurung",
+            rating: 5,
+            comment: "Paani ma khasera on nai bhaako thiyena, sabai data sahit banaidinubhayo.",
+            date: "2026-03-24"
+          }
+        ]
+      },
+      {
         slug: "laptop",
         name: "Laptop Repair",
         shortDesc: "Screen replacement, hinge fix, and motherboard repair.",

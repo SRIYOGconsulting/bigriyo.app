@@ -24,7 +24,7 @@ const Footer = () => {
               We are Hiring
             </Link>
             <Link
-              href="/register/professional"
+              href="/register?role=provider"
               className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
               Join as Professional
             </Link>

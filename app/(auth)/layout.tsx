@@ -58,6 +58,9 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
         {/* Auth Form Container */}
         <div className="flex flex-col items-center justify-between gap-8 border border-border shadow-xl rounded-2xl lg:rounded-bl-none lg:rounded-tl-none p-8 md:p-16">
           {children}
+          <footer className="text-xs text-muted-foreground">
+            BIGRIYO Repairing Services 2018 - {new Date().getFullYear()}
+          </footer>
         </div>
       </div>
     </>
