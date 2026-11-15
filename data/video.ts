@@ -16,14 +16,14 @@ export const videos: VideoItem[] = [
   },
   {
     id: "2",
-    youtubeId: "HNJbOtUGx3Q",
+    youtubeId: "UAQPtxGPXZU",
     title: "Kitchen & Home Appliance Repair Basics",
     category: "Kitchen"
   },
   {
     id: "3",
     youtubeId: "btvZj2QfsFw",
-    title: "Basic Home Electrical Wiring & Safe Outlet Replacement",
+    title: "Electrical Wiring & Safe Outlet Replacement",
     category: "Electrical"
   },
   {

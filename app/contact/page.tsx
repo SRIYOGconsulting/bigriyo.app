@@ -42,7 +42,7 @@ const Contact = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {contactCards.map((card, index) => (
-                <div key={index} className="flex items-center gap-4 rounded-lg p-6 border border-border">
+                <div key={index} className="flex items-center gap-4 rounded-lg p-3 md:p-6 border border-border">
                   <div className="bg-secondary rounded-lg p-4 shrink-0">
                     <Image width={36} height={36} src={card.icon} alt={card.title} />
                   </div>

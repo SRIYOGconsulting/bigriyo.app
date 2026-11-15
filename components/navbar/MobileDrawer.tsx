@@ -71,7 +71,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
                   key={item.href}
                   href={item.href}
                   onClick={closeDrawer}
-                  className="group flex items-center justify-between pt-4 pb-2 px-2 border-b border-border transition-colors hover:bg-muted text-foreground">
+                  className="group flex items-center justify-between mt-4 p-2 border-b border-border transition-colors hover:border-primary text-foreground">
                   <span className="font-medium">{item.title}</span>
                 </Link>
               );

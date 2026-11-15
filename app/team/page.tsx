@@ -1,7 +1,9 @@
 import { teamMembers } from "@/data";
 import Ribbon from "@/components/ui/Ribbon";
 import Image from "next/image";
+import Link from "next/link";
 import { Metadata } from "next";
+import Heading from "@/components/ui/Heading";
 
 export const metadata: Metadata = {
   title: "Our Team | BIGRIYO",
@@ -13,6 +15,10 @@ const Team = () => {
     <>
       <Ribbon name="Our Team" showFontSize={true} />
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
+        <Heading
+          heading="Meet Our Team"
+          subHeading="People that build up the digital interfaces and various platforms for all our services."
+        />
         <div className="flex flex-col lg:flex-row gap-4 lg:gap-12 items-center lg:items-start border border-border rounded-lg shadow-md p-4 lg:p-8">
           <div className="flex flex-col items-center">
             <div className="relative w-40 h-40 md:w-56 md:h-56">
@@ -27,11 +33,41 @@ const Team = () => {
             <h2 className="text-xl md:text-2xl font-bold mt-4">Dipkiran</h2>
             <p className="leading-relaxed">Full Stack Web Developer</p>
           </div>
-          <div className="leading-relaxed">
-            <h1 className="font-semibold text-2xl md:text-3xl text-center lg:text-left hidden lg:block mb-4">
-              About Dipkiran
-            </h1>
-            <p className="leading-relaxed text-sm md:text-lg">Dipkiran Shrestha is awesome.</p>
+          <div className="leading-relaxed text-center lg:text-left">
+            <h1 className="font-semibold text-2xl md:text-3xl hidden lg:block mb-4">About Dipkiran</h1>
+            <div className="space-y-4 text-sm md:text-lg">
+              <p>
+                He has built a strong foundation in modern JavaScript frameworks and backend systems, gaining practical
+                industry experience as a Web Development Intern at <strong>SRIYOG</strong>.
+              </p>
+              <p>
+                During his internship, he led the core development of <strong>BIGRIYO</strong> website, building the
+                entire lifecycle from database architecture to frontend implementation.
+              </p>
+              <p className="hidden lg:block">
+                Committed to continuous learning, he enjoys solving complex engineering problems and turning ideas into
+                intuitive, scalable products.
+              </p>
+              <section className="flex items-center justify-center lg:justify-start gap-2">
+                {["x", "linkedin"].map((social) => (
+                  <Link
+                    key={social}
+                    href={`https://${social}.com`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative flex items-center justify-center rounded-full bg-muted hover:bg-accent transition-colors shrink-0">
+                    <Image
+                      width={32}
+                      height={32}
+                      src={`/icons/${social}.svg`}
+                      alt={social}
+                      className="object-contain p-2 dark:invert"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ))}
+              </section>
+            </div>
           </div>
         </div>
 

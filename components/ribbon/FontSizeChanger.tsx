@@ -15,7 +15,7 @@ function FontSizeBtn({ label, isSelected, onClick }: FontSizeBtnProps) {
     <button
       type="button"
       onClick={onClick}
-      className={`px-2 py-1 text-xs rounded transition-colors ${
+      className={`px-2 py-1 text-xs rounded-sm transition-colors ${
         isSelected
           ? "bg-primary font-bold text-primary-foreground"
           : "text-muted-foreground hover:text-primary-foreground"
@@ -44,7 +44,7 @@ const FontSizeChanger = () => {
   };
 
   return (
-    <div className="flex items-center space-x-1 bg-muted/80 p-1 rounded-md border border-border">
+    <div className="flex items-center bg-muted/80 rounded border-2 border-border">
       <FontSizeBtn label="A-" isSelected={currentSize === "85"} onClick={() => updateFontSize("85")} />
       <FontSizeBtn label="A" isSelected={currentSize === "100"} onClick={() => updateFontSize("100")} />
       <FontSizeBtn label="A+" isSelected={currentSize === "115"} onClick={() => updateFontSize("115")} />

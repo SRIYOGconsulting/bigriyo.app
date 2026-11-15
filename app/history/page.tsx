@@ -10,13 +10,10 @@ export const metadata: Metadata = {
 
 const History = () => {
   return (
-    <div>
-      {/* Header */}
+    <>
       <Ribbon name="History" showFontSize={false} />
-
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12 space-y-16">
-        {/* Introduction Section */}
-        <section className="my-4">
+        <section>
           <h2 className="text-3xl font-bold mt-8 mb-4">Our Beginning</h2>
           <p className="leading-relaxed">
             BIGRIYO began its journey in Kamalpokhari, Kathmandu, Nepal, with a clear vision: to simplify how people
@@ -37,7 +34,6 @@ const History = () => {
           </div>
         </section>
 
-        {/* Evolution Section */}
         <section>
           <h2 className="text-3xl font-bold mt-12 mb-4">Evolution Over the Years</h2>
           <p className="leading-relaxed">
@@ -48,7 +44,7 @@ const History = () => {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
             {keyFigures.map((figure) => (
-              <div key={figure.id} className="p-6 shadow-sm rounded-xl hover:shadow-md transition">
+              <div key={figure.id} className="border border-border rounded-lg shadow-md p-4 lg:p-8">
                 <Image
                   height={600}
                   width={800}
@@ -65,13 +61,14 @@ const History = () => {
           </div>
         </section>
 
-        {/* Milestones */}
         <section>
           <h2 className="text-3xl font-bold mb-4">Key Milestones</h2>
 
           <div className="space-y-6">
             {events.map((event) => (
-              <div key={event.id} className="p-6 card rounded-xl shadow-sm hover:shadow-md transition-all">
+              <div
+                key={event.id}
+                className="p-6 bg-card text-card-foreground rounded-xl shadow-sm hover:shadow-md transition-shadow">
                 <h3 className="text-xl font-semibold">
                   {event.year} - {event.title}
                 </h3>
@@ -81,8 +78,7 @@ const History = () => {
           </div>
         </section>
 
-        {/* Closing Section */}
-        <section className="pb-12">
+        <section>
           <h2 className="text-2xl font-bold mb-4">Our Journey Continues</h2>
           <p className="leading-relaxed">
             BIGRIYO remains committed to creating better economic opportunities for skilled repair professionals while
@@ -90,7 +86,7 @@ const History = () => {
           </p>
         </section>
       </div>
-    </div>
+    </>
   );
 };
 
