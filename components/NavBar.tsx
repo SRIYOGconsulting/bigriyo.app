@@ -57,7 +57,7 @@ const NavBar = () => {
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
-          className="p-1 rounded bg-secondary flex lg:hidden items-center justify-center w-7 h-7 md:w-9 md:h-9 shrink-0 cursor-pointer">
+          className="p-1 rounded bg-secondary flex lg:hidden items-center justify-center w-8 h-8 shrink-0 cursor-pointer">
           {isOpen ? (
             <Image width={24} height={24} src="/icons/cross.svg" alt="cross" />
           ) : (

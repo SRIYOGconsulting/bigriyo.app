@@ -13,17 +13,17 @@ const ServiceSearchBar = ({ initialQuery }: ServiceSearchBarProps) => {
   const router = useRouter();
 
   const handleSearch = () => {
-    if (searchQuery.trim() !== "") router.push(`/repair?query=${encodeURIComponent(searchQuery)}`);
-    else router.push("/repair");
+    if (searchQuery.trim() !== "") router.push(`/bigriyo?query=${encodeURIComponent(searchQuery)}`);
+    else router.push("/bigriyo");
   };
 
   const handleClear = () => {
     setSearchQuery("");
-    router.push("/repair");
+    router.push("/bigriyo");
   };
 
   return (
-    <div className="flex items-center gap-2 bg-card border border-border rounded-lg px-5 py-3 shadow-sm transition-all duration-300 focus-within:border-primary">
+    <div className="flex items-center gap-2 bg-card border border-border rounded-lg p-4 shadow-sm transition-all duration-300 focus-within:border-primary">
       <Image width={16} height={16} src="/icons/search.svg" alt="search" />
       <input
         type="text"
@@ -33,15 +33,15 @@ const ServiceSearchBar = ({ initialQuery }: ServiceSearchBarProps) => {
           if (e.key === "Enter") handleSearch();
         }}
         placeholder="Search services..."
-        className="bg-transparent w-full text-sm text-foreground outline-none placeholder:text-muted-foreground"
+        className="w-full text-sm text-foreground outline-none placeholder:text-muted-foreground"
       />
       {searchQuery && (
         <button
           type="button"
           onClick={handleClear}
-          className="text-muted-foreground hover:text-foreground p-0.5 cursor-pointer"
+          className="bg-failure/50 rounded p-1 cursor-pointer"
           aria-label="Clear text">
-          <Image width={16} height={16} src="/icons/cross.svg" alt="cross" />
+          <Image width={12} height={12} src="/icons/cross.svg" alt="cross" />
         </button>
       )}
     </div>

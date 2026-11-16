@@ -1,7 +1,6 @@
 "use client";
 
 import { ENV } from "@/constants";
-import useTheme from "@/hooks/theme";
 import Image from "next/image";
 import ReCAPTCHA from "react-google-recaptcha";
 
@@ -13,12 +12,10 @@ interface FormFooterProps {
 }
 
 const FormFooter: React.FC<FormFooterProps> = ({ disabled, className = "", handleClearForm, setCaptchaToken }) => {
-  const { theme } = useTheme();
-
   return (
     <div className={className}>
-      <div className="flex items-center justify-center scale-75">
-        <ReCAPTCHA theme={theme} sitekey={ENV.captcha.key} onChange={setCaptchaToken} />
+      <div className="flex items-center justify-center scale-75 dark:invert">
+        <ReCAPTCHA sitekey={ENV.captcha.key} onChange={setCaptchaToken} />
       </div>
 
       <div className="flex items-center justify-between gap-4 pt-4 mt-4 border-t border-border">

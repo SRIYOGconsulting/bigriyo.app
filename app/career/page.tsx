@@ -53,7 +53,7 @@ const Career = () => {
           <div className="flex flex-col items-center justify-center gap-4 bg-card text-card-foreground p-4 rounded-lg">
             <p>Are you a skilled technician or service provider?</p>
             <Link
-              href="/register/professional"
+              href="/register?role=provider"
               className="font-bold text-primary md:text-xl md:text-foreground hover:text-primary">
               Join as professional -&gt;
             </Link>

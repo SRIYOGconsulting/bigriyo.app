@@ -50,13 +50,12 @@ export const isPhoneNumberInvalid = (country: string, phone: string): string | n
 
   let nationalNumber = cleaned.startsWith(targetRule.dialCode) ? cleaned.slice(targetRule.dialCode.length) : cleaned;
   nationalNumber =
-    nationalNumber.startsWith("0") && nationalNumber.length > targetRule.minLength
+    nationalNumber.startsWith("0") && nationalNumber.length > targetRule.numLength
       ? nationalNumber.slice(1)
       : nationalNumber;
 
   if (!/^\d+$/.test(nationalNumber)) return "Phone number must contain digits only.";
-  if (nationalNumber.length < targetRule.minLength || nationalNumber.length > targetRule.maxLength)
-    return `Invalid number length for selected country (+${targetRule.dialCode}).`;
-  if (!targetRule.pattern.test(nationalNumber)) return `Invalid phone number format for (+${targetRule.dialCode}).`;
+  if (nationalNumber.length !== targetRule.numLength) return `Invalid phone number length for ${country}.`;
+  if (!targetRule.numPattern.test(nationalNumber)) return `Invalid phone number format for ${country}.`;
   return null;
 };

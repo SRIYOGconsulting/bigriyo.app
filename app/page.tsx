@@ -2,7 +2,7 @@ import { testimonials } from "@/data/testimonial";
 import { blogs, features, partners, serviceList } from "@/data";
 import TestimonialItem from "@/components/testimonials/TestimonialItem";
 import ServiceItem from "@/components/bigriyo/ServiceItem";
-import HeroBackground from "@/components/home/Background";
+import HeroBackground from "@/components/home/HeroBackground";
 import BlogItem from "@/components/blogs/BlogItem";
 import Image from "next/image";
 import Link from "next/link";
@@ -76,7 +76,7 @@ const Home = () => {
 
       <section className="max-w-7xl mx-auto py-12 md:py-24 px-4 lg:px-0">
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 md:mb-12">Top Services</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 [&>*:last-child]:hidden lg:[&>*:last-child]:block">
           {serviceList[1].services.slice(0, 3).map((service) => (
             <ServiceItem key={service.slug} service={service} />
           ))}
@@ -92,7 +92,7 @@ const Home = () => {
 
       <section className="py-12 md:py-24 bg-muted/30">
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 md:mb-12">Happy Stories</h2>
-        <div className="max-w-7xl mx-auto px-4 lg:px-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4">
+        <div className="max-w-7xl mx-auto px-4 lg:px-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 [&>*:last-child]:hidden lg:[&>*:last-child]:block">
           {testimonials.slice(0, 3).map((testimonial) => (
             <TestimonialItem key={testimonial.id} testimonial={testimonial} />
           ))}
@@ -108,7 +108,7 @@ const Home = () => {
 
       <section className="max-w-7xl mx-auto py-12 md:py-24 px-4 lg:px-0">
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 md:mb-12">Latest Blogs</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 [&>*:last-child]:hidden lg:[&>*:last-child]:block">
           {blogs.slice(0, 3).map((blog) => (
             <BlogItem key={blog.id} blog={blog} />
           ))}
@@ -124,7 +124,7 @@ const Home = () => {
 
       <section className="py-12 md:py-24 bg-muted/30">
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 md:mb-12">Our Partners</h2>
-        <div className="max-w-7xl mx-auto px-4 lg:px-0 grid grid-cols-2 lg:grid-cols-4 gap-2 md:gap-4">
+        <div className="max-w-7xl mx-auto px-4 lg:px-0 grid grid-cols-2 md:grid-cols-3 md:[&>*:last-child]:hidden lg:[&>*:last-child]:flex lg:grid-cols-4 gap-2 md:gap-4">
           {partners.map((partner) => (
             <div
               key={partner.id}

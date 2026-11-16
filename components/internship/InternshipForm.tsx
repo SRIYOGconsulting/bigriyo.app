@@ -18,7 +18,7 @@ const InternshipForm = () => {
       )}
       <iframe
         onLoad={() => setLoading(false)}
-        className="airtable-embed rounded-xl border-2 border-border shadow-lg"
+        className="rounded-xl border-2 border-border shadow-lg dark:invert"
         src="https://airtable.com/embed/appcRLi3R3qIFyPIU/pagBvKYaiRmZLtsSn/form"
         width="100%"
         height={`${loading ? "250" : "1500"}`}

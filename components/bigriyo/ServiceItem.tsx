@@ -26,12 +26,12 @@ const ServiceItem = ({ service }: ServiceItemProps) => {
       <div className="flex items-center justify-between text-center text-sm gap-4 font-medium">
         <Link
           href={`/book?repair=${service.slug}`}
-          className="w-full px-6 py-2 rounded-lg border-2 border-secondary cursor-pointer transition-colors duration-250 bg-secondary text-secondary-foreground hover:bg-transparent hover:text-secondary">
+          className="w-full px-6 py-2 rounded-lg border-2 border-secondary cursor-pointer transition-colors duration-250 bg-secondary text-secondary-foreground hover:bg-transparent hover:text-secondary dark:hover:text-secondary-foreground">
           Book Service
         </Link>
         <Link
           href={`/bigriyo/${service.slug}`}
-          className="w-full px-6 py-2 rounded-lg border-2 border-secondary cursor-pointer transition-colors duration-250 text-secondary hover:text-secondary-foreground hover:bg-secondary">
+          className="w-full px-6 py-2 rounded-lg border-2 border-secondary cursor-pointer transition-colors duration-250 text-secondary dark:text-secondary-foreground hover:text-secondary-foreground hover:bg-secondary">
           Browse More
         </Link>
       </div>

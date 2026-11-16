@@ -61,7 +61,14 @@ const ContactForm = () => {
         return;
       }
 
-      showStatus("info", "Coming Soon!");
+      const wordCount = formData.message.trim().split(/\s+/).filter(Boolean).length;
+      if (wordCount < 10) {
+        showStatus("info", "Please enter at least 10 words of query.");
+        return;
+      }
+
+      showStatus("success", "Query Sent! Please keep in touch.");
+      handleClearForm();
     } catch (err) {
       console.error("Error submitting form:", err);
       showStatus("error", "Something went wrong!");
@@ -208,6 +215,7 @@ const ContactForm = () => {
           <textarea
             name="message"
             placeholder="Message"
+            required
             value={formData.message}
             onChange={handleChange}
             rows={4}

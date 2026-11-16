@@ -93,6 +93,7 @@ const BookForm = () => {
       }
 
       showStatus("info", "Coming Soon!");
+      handleClearForm();
     } catch (err) {
       console.error("Error submitting form:", err);
       showStatus("error", "Something went wrong!");
