@@ -4,6 +4,7 @@ import ServiceSearchBar from "@/components/bigriyo/SerachBar";
 import ServiceItem from "@/components/bigriyo/ServiceItem";
 import Image from "next/image";
 import Heading from "@/components/ui/Heading";
+import { filterServices } from "@/lib/service";
 
 export const metadata: Metadata = {
   title: "Our Services | Service Catalog",
@@ -15,37 +16,27 @@ interface ServicesProps {
 }
 
 const Services = async ({ searchParams }: ServicesProps) => {
-  const resolvedParams = await searchParams;
-  const rawQuery = resolvedParams.query || "";
-  const query = rawQuery.trim().toLowerCase();
-
-  const results = serviceList.flatMap((category) => {
-    const matchedServices = category.services.filter((service) => {
-      return (
-        service.name.toLowerCase().includes(query) ||
-        service.shortDesc.toLowerCase().includes(query) ||
-        service.description.toLowerCase().includes(query) ||
-        category.name.toLowerCase().includes(query) ||
-        service.features.some((feature) => feature.toLowerCase().includes(query))
-      );
-    });
-
-    return matchedServices.map((service) => ({
-      ...service,
-      categorySlug: category.slug
-    }));
-  });
+  const query = ((await searchParams).query || "").trim().toLowerCase();
+  const results = filterServices(query);
 
   return (
     <div className="my-4 lg:my-12">
       <ServiceSearchBar initialQuery={query} />
+      {query ? (
+        <Heading
+          heading={`Found ${results.length} Service${results.length !== 1 ? "s" : ""}`}
+          subHeading="Browse our filtered collection of specialized repair and maintenance solutions."
+          className="mt-4 lg:mt-12"
+        />
+      ) : (
+        <Heading
+          heading="Our Service Catalog"
+          subHeading="Browse our curated collection of specialized repair and maintenance solutions. Try filtering the services above."
+          className="mt-4 lg:mt-12"
+        />
+      )}
       {!query ? (
         <>
-          <Heading
-            heading="Our Service Catalog"
-            subHeading="Browse our curated collection of specialized repair and maintenance solutions. Try filtering the services above."
-            className="mt-4 lg:mt-12"
-          />
           <div className="space-y-16">
             {serviceList.map((category) => (
               <section key={category.slug} className="flex flex-col gap-6">
@@ -90,7 +81,7 @@ const Services = async ({ searchParams }: ServicesProps) => {
         <div className="text-center py-16 rounded-2xl border border-dashed border-border">
           <Image width={32} height={32} src="/icons/search.svg" alt="search" className="mx-auto mb-2" />
           <h3 className="text-lg font-medium text-muted-foreground mb-4">No services found.</h3>
-          <p className="text-muted-foreground text-sm mt-1">We couldn't find anything matching "{rawQuery}".</p>
+          <p className="text-muted-foreground text-sm mt-1">We couldn't find anything matching "{query}".</p>
           <p className="text-muted-foreground text-sm mt-1">
             Try checking for spelling errors or searching a broader term.
           </p>

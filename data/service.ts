@@ -18,6 +18,19 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 800,
         rating: 4.8,
         reviewCount: 42,
+        keywords: [
+          "inverter",
+          "power backup",
+          "battery",
+          "pcb",
+          "circuit",
+          "wiring",
+          "loadshedding",
+          "ups alternative",
+          "charging failure",
+          "fuse",
+          "electricity backup"
+        ],
         reviews: [
           {
             userName: "Ramesh Shrestha",
@@ -44,6 +57,20 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 350,
         rating: 4.6,
         reviewCount: 68,
+        keywords: [
+          "fan",
+          "ceiling fan",
+          "pedestal fan",
+          "wall fan",
+          "motor",
+          "capacitor",
+          "winding",
+          "speed regulator",
+          "wobble",
+          "cooling",
+          "airflow",
+          "bearing"
+        ],
         reviews: [
           {
             userName: "Bikash Gurung",
@@ -64,6 +91,18 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 400,
         rating: 4.5,
         reviewCount: 29,
+        keywords: [
+          "exhaust fan",
+          "ventilation",
+          "kitchen fan",
+          "bathroom fan",
+          "suction",
+          "grease cleaning",
+          "smoke extraction",
+          "odor removal",
+          "motor burnout",
+          "blades"
+        ],
         reviews: [
           {
             userName: "Pratima Thapa",
@@ -84,6 +123,18 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 500,
         rating: 4.7,
         reviewCount: 51,
+        keywords: [
+          "room heater",
+          "heater",
+          "oil filled heater",
+          "quartz heater",
+          "heating coil",
+          "thermostat",
+          "winter appliance",
+          "thermal overload",
+          "warmth",
+          "blower heater"
+        ],
         reviews: [
           {
             userName: "Kiran Maharjan",
@@ -104,6 +155,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 600,
         rating: 4.4,
         reviewCount: 33,
+        keywords: [
+          "air cooler",
+          "cooler",
+          "water pump",
+          "cooling pad",
+          "summer appliance",
+          "water leak",
+          "airflow",
+          "fan motor",
+          "desert cooler"
+        ],
         reviews: [
           {
             userName: "Suresh Chaudhari",
@@ -124,6 +186,19 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 250,
         rating: 4.9,
         reviewCount: 88,
+        keywords: [
+          "electric socket",
+          "plug",
+          "outlet",
+          "short circuit",
+          "board wiring",
+          "earthing",
+          "voltage fluctuation",
+          "burnt socket",
+          "electrician",
+          "switch board",
+          "power strip"
+        ],
         reviews: [
           {
             userName: "Anil Giri",
@@ -152,6 +227,19 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1500,
         rating: 4.8,
         reviewCount: 112,
+        keywords: [
+          "refrigerator",
+          "fridge",
+          "gas charging",
+          "compressor",
+          "cooling failure",
+          "gas leak",
+          "defrost",
+          "freezer",
+          "single door",
+          "double door",
+          "side by side"
+        ],
         reviews: [
           {
             userName: "Sunita Sharma",
@@ -178,6 +266,18 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 900,
         rating: 4.6,
         reviewCount: 45,
+        keywords: [
+          "microwave",
+          "oven",
+          "magnetron",
+          "heating issue",
+          "sparking",
+          "touch panel",
+          "keypad",
+          "high voltage fuse",
+          "convection oven",
+          "micro oven"
+        ],
         reviews: [
           {
             userName: "Manish Joshi",
@@ -198,6 +298,19 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 700,
         rating: 4.9,
         reviewCount: 95,
+        keywords: [
+          "water purifier",
+          "ro",
+          "uv",
+          "uf",
+          "filter replacement",
+          "membrane",
+          "booster pump",
+          "tds",
+          "drinking water",
+          "aquagard",
+          "kent"
+        ],
         reviews: [
           {
             userName: "Aarti Tamang",
@@ -218,6 +331,16 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1200,
         rating: 4.3,
         reviewCount: 18,
+        keywords: [
+          "dishwasher",
+          "dish washer",
+          "drainage issue",
+          "spray arm",
+          "door gasket",
+          "drain pump",
+          "dish cleaning appliance",
+          "leak seal"
+        ],
         reviews: [
           {
             userName: "Saroj Karki",
@@ -238,6 +361,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 500,
         rating: 4.7,
         reviewCount: 76,
+        keywords: [
+          "induction",
+          "cooktop",
+          "igbt",
+          "display board",
+          "glass top",
+          "error code",
+          "heating drop",
+          "touch panel",
+          "electric stove"
+        ],
         reviews: [
           {
             userName: "Binod Rai",
@@ -258,6 +392,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 300,
         rating: 4.5,
         reviewCount: 62,
+        keywords: [
+          "mixer",
+          "grinder",
+          "mixie",
+          "coupler",
+          "blade",
+          "motor carbon brush",
+          "jar blade",
+          "burning smell",
+          "grinding power"
+        ],
         reviews: [
           {
             userName: "Gita Bhandari",
@@ -278,6 +423,16 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 250,
         rating: 4.4,
         reviewCount: 38,
+        keywords: [
+          "kettle",
+          "electric kettle",
+          "water boiler",
+          "base terminal",
+          "heating element",
+          "auto shut-off",
+          "thermostat switch",
+          "power connection"
+        ],
         reviews: [
           {
             userName: "Deepak Khadka",
@@ -298,6 +453,15 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 300,
         rating: 4.6,
         reviewCount: 54,
+        keywords: [
+          "rice cooker",
+          "cooker",
+          "thermal fuse",
+          "keep warm switch",
+          "bottom heating plate",
+          "burning food",
+          "automatic cooker"
+        ],
         reviews: [
           {
             userName: "Nirmala Poudel",
@@ -318,6 +482,16 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 350,
         rating: 4.5,
         reviewCount: 31,
+        keywords: [
+          "juicer",
+          "blender",
+          "smoothie maker",
+          "blade assembly",
+          "gear replacement",
+          "leaking jar",
+          "gasket seal",
+          "motor tune-up"
+        ],
         reviews: [
           {
             userName: "Rabindra Shakya",
@@ -338,6 +512,18 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 400,
         rating: 4.8,
         reviewCount: 80,
+        keywords: [
+          "gas stove",
+          "gas burner",
+          "gas cooktop",
+          "low flame",
+          "gas leak",
+          "auto-ignition",
+          "spark plug",
+          "nozzle cleaning",
+          "pipeline",
+          "chulo"
+        ],
         reviews: [
           {
             userName: "Saraswati Bhattarai",
@@ -358,6 +544,16 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 300,
         rating: 4.3,
         reviewCount: 22,
+        keywords: [
+          "water filter",
+          "gravity filter",
+          "filter candle",
+          "chamber sanitization",
+          "tap leak",
+          "drinking water",
+          "non-electric filter",
+          "ceramic filter"
+        ],
         reviews: [
           {
             userName: "Hari Prasad Shrestha",
@@ -378,6 +574,18 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1200,
         rating: 4.7,
         reviewCount: 64,
+        keywords: [
+          "chimney",
+          "kitchen chimney",
+          "exhaust hood",
+          "suction power",
+          "grease deposit",
+          "baffle filter",
+          "auto-clean",
+          "blower motor",
+          "smoke extraction",
+          "sensor"
+        ],
         reviews: [
           {
             userName: "Laxmi Regmi",
@@ -398,6 +606,16 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 800,
         rating: 4.6,
         reviewCount: 37,
+        keywords: [
+          "modular kitchen",
+          "kitchen cabinets",
+          "hydraulic hinge",
+          "drawer slides",
+          "soft-close",
+          "cabinet repair",
+          "channel replacement",
+          "water damage"
+        ],
         reviews: [
           {
             userName: "Aavash Pradhan",
@@ -418,6 +636,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1000,
         rating: 4.5,
         reviewCount: 19,
+        keywords: [
+          "coffee machine",
+          "espresso machine",
+          "descaling",
+          "pump pressure",
+          "steam wand",
+          "vibration pump",
+          "gasket",
+          "coffee maker",
+          "brew"
+        ],
         reviews: [
           {
             userName: "Nirjan Subedi",
@@ -446,6 +675,19 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 800,
         rating: 4.9,
         reviewCount: 168,
+        keywords: [
+          "mobile phone",
+          "smartphone",
+          "cell phone",
+          "screen replacement",
+          "display",
+          "battery swap",
+          "charging port",
+          "motherboard",
+          "water damage",
+          "iphone",
+          "android"
+        ],
         reviews: [
           {
             userName: "Aayush Shrestha",
@@ -472,6 +714,19 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1000,
         rating: 4.9,
         reviewCount: 145,
+        keywords: [
+          "laptop",
+          "notebook",
+          "screen replacement",
+          "lcd",
+          "hinge fix",
+          "motherboard",
+          "charging port",
+          "malware removal",
+          "os upgrade",
+          "macbook",
+          "windows laptop"
+        ],
         reviews: [
           {
             userName: "Sujan Karki",
@@ -498,6 +753,19 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 800,
         rating: 4.7,
         reviewCount: 58,
+        keywords: [
+          "desktop computer",
+          "pc",
+          "custom pc",
+          "psu",
+          "power supply",
+          "ram upgrade",
+          "blue screen",
+          "overheating",
+          "thermal paste",
+          "hardware",
+          "cpu"
+        ],
         reviews: [
           {
             userName: "Ayush Pokharel",
@@ -518,6 +786,19 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 600,
         rating: 4.4,
         reviewCount: 41,
+        keywords: [
+          "printer",
+          "paper jam",
+          "roller",
+          "ink head",
+          "printhead",
+          "toner",
+          "cartridge reset",
+          "inkjet",
+          "laser printer",
+          "epson",
+          "hp"
+        ],
         reviews: [
           {
             userName: "Kamal Gautam",
@@ -538,6 +819,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 500,
         rating: 4.6,
         reviewCount: 35,
+        keywords: [
+          "wifi router",
+          "secondary router",
+          "range extender",
+          "mesh network",
+          "access point",
+          "internet connection",
+          "firmware update",
+          "network setup",
+          "wireless router"
+        ],
         reviews: [
           {
             userName: "Roshan Tamrakar",
@@ -558,6 +850,18 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 800,
         rating: 4.8,
         reviewCount: 52,
+        keywords: [
+          "cctv",
+          "security camera",
+          "dvr",
+          "nvr",
+          "night vision",
+          "wiring",
+          "bnc connector",
+          "surveillance",
+          "video feed",
+          "hard drive"
+        ],
         reviews: [
           {
             userName: "Santosh आले",
@@ -578,6 +882,16 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 450,
         rating: 4.5,
         reviewCount: 27,
+        keywords: [
+          "ups",
+          "computer ups",
+          "battery backup",
+          "lead-acid battery",
+          "beeping",
+          "power trip",
+          "inverter circuit",
+          "uninterruptible power supply"
+        ],
         reviews: [
           {
             userName: "Rabin Thapa",
@@ -598,6 +912,16 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 700,
         rating: 4.3,
         reviewCount: 16,
+        keywords: [
+          "intercom",
+          "office intercom",
+          "apartment intercom",
+          "audio crackle",
+          "line fault",
+          "pbx extension",
+          "receiver replacement",
+          "communication system"
+        ],
         reviews: [
           {
             userName: "Bishal Thapa",
@@ -626,6 +950,19 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1200,
         rating: 4.8,
         reviewCount: 104,
+        keywords: [
+          "television",
+          "tv",
+          "smart tv",
+          "led tv",
+          "lcd tv",
+          "led backlight",
+          "black screen",
+          "display panel",
+          "hdmi board",
+          "power board",
+          "tv sound issue"
+        ],
         reviews: [
           {
             userName: "Ganesh Gurung",
@@ -652,6 +989,18 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1000,
         rating: 4.7,
         reviewCount: 89,
+        keywords: [
+          "washing machine",
+          "washer",
+          "front load",
+          "top load",
+          "drum spinning",
+          "drain pump",
+          "tub bearing",
+          "laundry machine",
+          "water leak",
+          "spin cycle"
+        ],
         reviews: [
           {
             userName: "Anju Shrestha",
@@ -672,6 +1021,19 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1500,
         rating: 4.9,
         reviewCount: 130,
+        keywords: [
+          "air conditioner",
+          "ac",
+          "ac gas refill",
+          "refrigerant",
+          "jet wash",
+          "split ac",
+          "window ac",
+          "compressor",
+          "ac cooling",
+          "wet service",
+          "ac pcb"
+        ],
         reviews: [
           {
             userName: "Bibek Subedi",
@@ -692,6 +1054,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 600,
         rating: 4.5,
         reviewCount: 36,
+        keywords: [
+          "vacuum cleaner",
+          "vacuum",
+          "suction power",
+          "hepa filter",
+          "cord reel",
+          "vacuum motor",
+          "dust cleaner",
+          "hose clog",
+          "roller brush"
+        ],
         reviews: [
           {
             userName: "Mamta Maharjan",
@@ -712,6 +1085,18 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 700,
         rating: 4.8,
         reviewCount: 67,
+        keywords: [
+          "gas geyser",
+          "geyser",
+          "water heater",
+          "solenoid valve",
+          "diaphragm",
+          "hot water",
+          "auto spark",
+          "gas leak test",
+          "burner",
+          "thermostat"
+        ],
         reviews: [
           {
             userName: "Shyam Sundar Sapkota",
@@ -732,6 +1117,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 500,
         rating: 4.6,
         reviewCount: 40,
+        keywords: [
+          "woofer",
+          "subwoofer",
+          "speaker",
+          "home theater",
+          "amplifier",
+          "bass distortion",
+          "speaker cone",
+          "sound system",
+          "audio jack"
+        ],
         reviews: [
           {
             userName: "Subash Thapa",
@@ -760,6 +1156,18 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 800,
         rating: 4.8,
         reviewCount: 79,
+        keywords: [
+          "water pump",
+          "submersible pump",
+          "jet pump",
+          "pressure pump",
+          "impeller",
+          "motor winding",
+          "tank filling",
+          "priming issue",
+          "centrifugal pump",
+          "tullu pump"
+        ],
         reviews: [
           {
             userName: "Nabin KC",
@@ -780,6 +1188,18 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 500,
         rating: 4.6,
         reviewCount: 48,
+        keywords: [
+          "door repair",
+          "lock repair",
+          "door hinge",
+          "deadbolt",
+          "lock cylinder",
+          "wooden door",
+          "door latch",
+          "carpenter",
+          "door alignment",
+          "key lock"
+        ],
         reviews: [
           {
             userName: "Bandana Dahal",
@@ -805,6 +1225,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1000,
         rating: 4.7,
         reviewCount: 34,
+        keywords: [
+          "solar panel",
+          "solar system",
+          "solar cleaning",
+          "charge controller",
+          "dc wiring",
+          "solar inverter",
+          "solar battery",
+          "renewable energy",
+          "solar power"
+        ],
         reviews: [
           {
             userName: "Ashish Devkota",
@@ -825,6 +1256,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1200,
         rating: 4.9,
         reviewCount: 21,
+        keywords: [
+          "ev charger",
+          "electric vehicle charger",
+          "wallbox",
+          "car charger",
+          "earthing",
+          "breaker upgrade",
+          "high voltage",
+          "charging station",
+          "ev charging"
+        ],
         reviews: [
           {
             userName: "Prajwal Shrestha",
@@ -845,6 +1287,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 450,
         rating: 4.6,
         reviewCount: 53,
+        keywords: [
+          "revolving chair",
+          "office chair",
+          "hydraulic gas lift",
+          "chair wheels",
+          "castor wheels",
+          "chair cylinder",
+          "tilt mechanism",
+          "computer chair",
+          "chair base"
+        ],
         reviews: [
           {
             userName: "Sujan Maskey",
@@ -870,6 +1323,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1500,
         rating: 4.7,
         reviewCount: 42,
+        keywords: [
+          "sofa",
+          "couch",
+          "cushion sagging",
+          "sofa foam",
+          "sofa spring",
+          "upholstery",
+          "furniture repair",
+          "sofa frame",
+          "re-padding"
+        ],
         reviews: [
           {
             userName: "Archana Pandey",
@@ -890,6 +1354,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1000,
         rating: 4.8,
         reviewCount: 65,
+        keywords: [
+          "water tank",
+          "tank cleaning",
+          "tank leak",
+          "sludge removal",
+          "sanitization",
+          "plastic tank",
+          "concrete tank",
+          "uv disinfection",
+          "tanki safa"
+        ],
         reviews: [
           {
             userName: "Madhav Nepal",
@@ -910,6 +1385,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 500,
         rating: 4.5,
         reviewCount: 50,
+        keywords: [
+          "commode",
+          "toilet",
+          "flush tank",
+          "flush valve",
+          "wax ring",
+          "toilet seat",
+          "running toilet",
+          "bathroom leak",
+          "siphon kit"
+        ],
         reviews: [
           {
             userName: "Rita Silwal",
@@ -930,6 +1416,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 400,
         rating: 4.4,
         reviewCount: 28,
+        keywords: [
+          "window repair",
+          "sliding window",
+          "upvc window",
+          "aluminum window",
+          "track roller",
+          "glass pane",
+          "window latch",
+          "weatherstripping",
+          "jhyal"
+        ],
         reviews: [
           {
             userName: "Tsering Sherpa",
@@ -950,6 +1447,18 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 400,
         rating: 4.9,
         reviewCount: 160,
+        keywords: [
+          "plumbing",
+          "plumber",
+          "pipe leak",
+          "tap fitting",
+          "mixer valve",
+          "drain blockage",
+          "clogged drain",
+          "water pressure",
+          "bathroom fitting",
+          "dhara"
+        ],
         reviews: [
           {
             userName: "Rabin Bista",
@@ -970,6 +1479,16 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1200,
         rating: 4.6,
         reviewCount: 25,
+        keywords: [
+          "false ceiling",
+          "gypsum board",
+          "pop ceiling",
+          "ceiling crack",
+          "sagging ceiling",
+          "ceiling leak",
+          "interior ceiling",
+          "grid channel"
+        ],
         reviews: [
           {
             userName: "Hemant Thapa",
@@ -990,6 +1509,18 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1500,
         rating: 4.7,
         reviewCount: 31,
+        keywords: [
+          "generator",
+          "diesel generator",
+          "petrol generator",
+          "alternator",
+          "avr",
+          "spark plug",
+          "starter motor",
+          "carburetor",
+          "power backup",
+          "genset"
+        ],
         reviews: [
           {
             userName: "Damber Magar",
@@ -1010,6 +1541,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 3500,
         rating: 4.8,
         reviewCount: 15,
+        keywords: [
+          "lift",
+          "elevator",
+          "escalator",
+          "door sensor",
+          "safety brake",
+          "guide rail",
+          "building lift",
+          "elevator maintenance",
+          "lift cable"
+        ],
         reviews: [
           {
             userName: "Rakesh Agrawal",
@@ -1035,6 +1577,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 1000,
         rating: 4.5,
         reviewCount: 33,
+        keywords: [
+          "treadmill",
+          "running machine",
+          "treadmill belt",
+          "silicone oil",
+          "incline motor",
+          "gym equipment",
+          "error e01",
+          "drive belt",
+          "fitness machine"
+        ],
         reviews: [
           {
             userName: "Pratibha Subedi",
@@ -1055,6 +1608,17 @@ export const serviceList: ServiceCategory[] = [
         startingPrice: 700,
         rating: 4.4,
         reviewCount: 14,
+        keywords: [
+          "lawn mower",
+          "grass cutter",
+          "blade sharpening",
+          "pull cord",
+          "carburetor",
+          "garden equipment",
+          "petrol mower",
+          "electric mower",
+          "spark plug"
+        ],
         reviews: [
           {
             userName: "Bhola Nath Sharma",

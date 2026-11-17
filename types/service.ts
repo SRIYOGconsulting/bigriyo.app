@@ -9,6 +9,7 @@ export interface Service {
   slug: string;
   name: string;
   shortDesc: string;
+  keywords: string[];
   description: string;
   image: string;
   features: string[];
