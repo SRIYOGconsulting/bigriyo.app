@@ -1,4 +1,5 @@
 import { serviceList } from "@/data";
+import { getLevenshteinDistance } from "@/utils/fuze";
 
 const services = serviceList.flatMap((category) =>
   category.services.map((service) => ({
@@ -7,12 +8,16 @@ const services = serviceList.flatMap((category) =>
   }))
 );
 
-export const filterServices = (query: string) =>
-  services.filter((service) =>
-    query
-      .toLowerCase()
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean)
-      .some((word) => service.keywords.some((keyword) => keyword.toLowerCase().includes(word)))
+export const filterServices = (query: string) => {
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+
+  return services.filter((service) =>
+    service.keywords.some((keyword) =>
+      words.some((word) => {
+        const allowedErrors = word.length <= 5 ? 1 : 2;
+        return keyword.startsWith(word) || getLevenshteinDistance(keyword, word) <= allowedErrors;
+      })
+    )
   );
+};

@@ -5,6 +5,7 @@ import ServiceItem from "@/components/bigriyo/ServiceItem";
 import Image from "next/image";
 import Heading from "@/components/ui/Heading";
 import { filterServices } from "@/lib/service";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Our Services | Service Catalog",
@@ -23,20 +24,43 @@ const Services = async ({ searchParams }: ServicesProps) => {
     <div className="my-4 lg:my-12">
       <ServiceSearchBar initialQuery={query} />
       {query ? (
-        <Heading
-          heading={`Found ${results.length} Service${results.length !== 1 ? "s" : ""}`}
-          subHeading="Browse our filtered collection of specialized repair and maintenance solutions."
-          className="mt-4 lg:mt-12"
-        />
-      ) : (
-        <Heading
-          heading="Our Service Catalog"
-          subHeading="Browse our curated collection of specialized repair and maintenance solutions. Try filtering the services above."
-          className="mt-4 lg:mt-12"
-        />
-      )}
-      {!query ? (
         <>
+          {results.length === 0 ? (
+            <div className="text-center px-4 py-16 mt-4 lg:mt-12 rounded-2xl border border-dashed border-border">
+              <Image width={32} height={32} src="/icons/search.svg" alt="search" className="mx-auto" />
+              <h3 className="text-md lg:text-lg font-medium text-muted-foreground mt-2 mb-4">No services found.</h3>
+              <p className="text-muted-foreground text-sm">We couldn't find anything matching "{query}".</p>
+              <p className="text-muted-foreground text-sm">
+                Try checking for spelling errors or searching a broader term.
+              </p>
+            </div>
+          ) : (
+            <>
+              <Heading
+                heading={`Found ${results.length} Service${results.length !== 1 ? "s" : ""}`}
+                subHeading="Browse our filtered collection of specialized repair and maintenance solutions."
+                className="mt-4 lg:mt-12"
+              />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {results.map((service) => (
+                  <ServiceItem key={service.slug} service={service} />
+                ))}
+              </div>
+            </>
+          )}
+          <Link
+            href="/bigriyo"
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline mt-4 lg:mt-12">
+            &lt;- Back to all services
+          </Link>
+        </>
+      ) : (
+        <>
+          <Heading
+            heading="Our Service Catalog"
+            subHeading="Browse our curated collection of specialized repair and maintenance solutions. Try filtering the services above."
+            className="mt-4 lg:mt-12"
+          />
           <div className="space-y-16">
             {serviceList.map((category) => (
               <section key={category.slug} className="flex flex-col gap-6">
@@ -77,21 +101,6 @@ const Services = async ({ searchParams }: ServicesProps) => {
             ))}
           </div>
         </>
-      ) : results.length === 0 ? (
-        <div className="text-center py-16 rounded-2xl border border-dashed border-border">
-          <Image width={32} height={32} src="/icons/search.svg" alt="search" className="mx-auto mb-2" />
-          <h3 className="text-lg font-medium text-muted-foreground mb-4">No services found.</h3>
-          <p className="text-muted-foreground text-sm mt-1">We couldn't find anything matching "{query}".</p>
-          <p className="text-muted-foreground text-sm mt-1">
-            Try checking for spelling errors or searching a broader term.
-          </p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {results.map((service) => (
-            <ServiceItem key={service.slug} service={service} />
-          ))}
-        </div>
       )}
     </div>
   );
