@@ -23,7 +23,7 @@ const ServiceSearchBar = ({ initialQuery }: ServiceSearchBarProps) => {
       setShowSuggestions(false);
       return;
     }
-    const timer = setTimeout(() => setDebouncedQuery(searchQuery), 300);
+    const timer = setTimeout(() => setDebouncedQuery(searchQuery), 250);
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
@@ -77,17 +77,23 @@ const ServiceSearchBar = ({ initialQuery }: ServiceSearchBarProps) => {
             <div
               key={service.slug}
               onClick={() => handleRedirect(`/${service.slug}`)}
-              className="flex items-center justify-between cursor-pointer pl-4 pr-2 py-2 border-b border-border last:border-none transition-colors hover:bg-muted/50">
-              <span className="font-semibold text-sm text-foreground">{service.name}</span>
-              <div className="relative h-12 w-12">
-                <Image
-                  fill
-                  loading="lazy"
-                  src={service.image}
-                  sizes="144px"
-                  className="rounded-md object-cover"
-                  alt="Service Thumbnail"
-                />
+              className="flex items-center justify-between cursor-pointer pl-2 pr-4 py-2 border-b border-border last:border-none transition-colors hover:bg-muted/50">
+              <div className="flex items-center gap-2">
+                <div className="relative h-12 w-12">
+                  <Image
+                    fill
+                    loading="lazy"
+                    src={service.image}
+                    sizes="144px"
+                    className="rounded-md object-cover"
+                    alt="Service Thumbnail"
+                  />
+                </div>
+                <span className="truncate tracking-wide font-semibold text-sm text-foreground">{service.name}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <span className="text-amber-500 text-md">★</span>
+                <span className="text-sm font-medium">{service.rating}</span>
               </div>
             </div>
           ))}

@@ -11,14 +11,12 @@ import FormFooter from "@/components/ui/FormFooter";
 const initialFormData = {
   fullName: "",
   services: [] as string[],
-  budget: "",
   city: "Kathmandu",
   nearestLandmark: "",
   phone: "",
   email: "",
   propertyType: "",
   selectDate: "",
-  timeSlot: "",
   referralSource: "Google Search",
   referralPhone: "",
   message: ""
@@ -193,29 +191,6 @@ const BookForm = () => {
         )}
       </div>
 
-      {/* Budget in NPR */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="budget" className="font-medium">
-          Budget in NPR <span className="text-failure">*</span>
-        </label>
-        <div className="relative">
-          <select
-            name="budget"
-            required
-            value={formData.budget}
-            onChange={handleChange}
-            className={`${inputStyles} appearance-none pr-8`}>
-            <option value="NPR 1,000 - 5,000">NPR 1,000 - 5,000</option>
-            <option value="NPR 5,000 - 15,000">NPR 5,000 - 15,000</option>
-            <option value="NPR 15,000 - 30,000">NPR 15,000 - 30,000</option>
-            <option value="NPR 30,000+">NPR 30,000+</option>
-          </select>
-          <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">
-            <Image width={24} height={24} src="/icons/dropdown.svg" alt="dropdown" />
-          </span>
-        </div>
-      </div>
-
       {/* City */}
       <div className="flex flex-col gap-1">
         <label htmlFor="city" className="font-medium">
@@ -321,28 +296,6 @@ const BookForm = () => {
           onChange={handleChange}
           className={inputStyles}
         />
-      </div>
-
-      {/* Time Slot Selection */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="timeSlot" className="font-medium">
-          Time Slot Selection
-        </label>
-        <div className="relative">
-          <select
-            name="timeSlot"
-            value={formData.timeSlot}
-            onChange={handleChange}
-            className={`${inputStyles} appearance-none pr-8`}>
-            <option value="">Select Time Slot</option>
-            <option value="Morning (08:00 AM - 11:00 AM)">Morning (08:00 AM - 11:00 AM)</option>
-            <option value="Afternoon (12:00 PM - 03:00 PM)">Afternoon (12:00 PM - 03:00 PM)</option>
-            <option value="Evening (03:00 PM - 06:00 PM)">Evening (03:00 PM - 06:00 PM)</option>
-          </select>
-          <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">
-            <Image width={24} height={24} src="/icons/dropdown.svg" alt="dropdown" />
-          </span>
-        </div>
       </div>
 
       {/* Referral Source */}

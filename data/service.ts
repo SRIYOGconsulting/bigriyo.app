@@ -57,7 +57,7 @@ export const serviceList: ServiceCategory[] = [
       {
         slug: "electric-fan",
         name: "Electric Fan Repair",
-        shortDesc: "Ceiling, pedestal, and wall fan motor and capacitor service.",
+        shortDesc: "Ceiling, wall fan motor and capacitor service.",
         description:
           "Fast fix for noisy motors, speed regulator issues, and dead fan capacitors. Whether your ceiling fan wobbles or your pedestal fan fails to oscillate, our experts provide prompt servicing, winding restoration, and bearing lubrication to restore cool airflow.",
         features: ["Winding & motor repair", "Capacitor replacement", "Noise reduction"],
@@ -846,6 +846,55 @@ export const serviceList: ServiceCategory[] = [
             date: "2026-02-19"
           }
         ]
+      },
+      {
+        slug: "kitchen-sink",
+        name: "Kitchen Sink Repair",
+        shortDesc: "Drain unclogging, pipe leaks, and sink replacement.",
+        description:
+          "Professional repair, installation, and maintenance for stainless steel, granite, and ceramic kitchen sinks. We fix slow or clogged drains, leaking P-traps, strainer basket seals, and full sink basin replacements.",
+        features: ["Clogged drain & P-trap clearing", "Under-sink pipe & seal leak fix", "New sink basin installation"],
+        image: "/bigriyo/kitchen/sink.webp",
+        startingPrice: 800,
+        rating: 4.8,
+        reviewCount: 74,
+        keywords: [
+          "kitchen",
+          "sink",
+          "drain",
+          "clog",
+          "clogged",
+          "blocked",
+          "leak",
+          "leaking",
+          "p-trap",
+          "pipe",
+          "strainer",
+          "basin",
+          "plumbing",
+          "under sink",
+          "water leak",
+          "kitchen",
+          "installation",
+          "repair",
+          "servicing"
+        ],
+        reviews: [
+          {
+            userName: "Ramesh Adhikari",
+            rating: 5,
+            comment:
+              "Kitchen sink ekdum jam bhayera pani najane bhayeko thiyo, P-trap safa garera chhito fix gardinu bhayo.",
+            date: "2026-04-12"
+          },
+          {
+            userName: "Anjali Gurung",
+            rating: 4.5,
+            comment:
+              "Sink muni ko pipe bata pani leak bhairako thiyo, strainer seal replace gare pachhi problem solve bhayo.",
+            date: "2026-05-19"
+          }
+        ]
       }
     ]
   },
@@ -858,7 +907,7 @@ export const serviceList: ServiceCategory[] = [
       {
         slug: "phone",
         name: "Mobile Phone Repair",
-        shortDesc: "Screen replacement, battery swap, and motherboard repair.",
+        shortDesc: "Screen replacement, battery swap, and charging port.",
         description:
           "Complete hardware and software diagnostics for modern smartphones. We fix cracked screens, replace failing batteries, repair charging ports, resolve liquid damage, and troubleshoot OS issues for optimal performance.",
         features: ["Display & glass replacement", "Battery & charging port fix", "Software & water damage repair"],
@@ -987,6 +1036,54 @@ export const serviceList: ServiceCategory[] = [
             rating: 5,
             comment: "PC overheating ra blue screen aawne bhyeko thiyo. Thermal paste change and cleanup is awesome.",
             date: "2026-02-11"
+          }
+        ]
+      },
+      {
+        slug: "gaming-console",
+        name: "Gaming Console Repair",
+        shortDesc: "HDMI micro-soldering, overheating, and disc drive fixes.",
+        description:
+          "Specialized repair and servicing for PlayStation, Xbox, and Nintendo Switch consoles. We handle damaged HDMI ports, overheating and thermal paste or liquid metal reapplication, disc drive faults, power supply issues, and controller stick drift.",
+        features: ["HDMI port micro-soldering", "Deep cleaning & thermal fix", "Disc drive & power repair"],
+        image: "/bigriyo/computer/console.webp",
+        startingPrice: 1200,
+        rating: 4.8,
+        reviewCount: 64,
+        keywords: [
+          "gaming console",
+          "console",
+          "playstation",
+          "ps5",
+          "ps4",
+          "xbox",
+          "nintendo switch",
+          "hdmi",
+          "hdmi port",
+          "overheating",
+          "thermal",
+          "liquid metal",
+          "disc drive",
+          "power supply",
+          "controller",
+          "drift",
+          "tech",
+          "gaming",
+          "servicing"
+        ],
+        reviews: [
+          {
+            userName: "Sushant Shrestha",
+            rating: 5,
+            comment: "PS5 ko HDMI port bacheko thiyena, micro-soldering gare pachhi crystal clear display aayo.",
+            date: "2026-07-14"
+          },
+          {
+            userName: "Pratiksha Thapa",
+            rating: 4.5,
+            comment:
+              "Console dherai overheat bhayera shut down hunthyo, clean ra thermal fix gare pachhi ekdum smooth chha.",
+            date: "2026-09-22"
           }
         ]
       },

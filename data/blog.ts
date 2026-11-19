@@ -9,7 +9,7 @@ export const blogs: Blog[] = [
     repair: "phone",
     category: "Mobile Repair",
     author: "BIGRIYO Tech Team",
-    published_date: "2026-01-15",
+    published_date: "2026-11-01",
     summary:
       "Is your phone draining too fast or shutting down unexpectedly? Learn the key indicators that it's time for a battery swap before it swells or damages your device.",
     tags: ["Smartphone", "Battery Health", "Mobile Repair Kathmandu", "BIGRIYO"],
@@ -61,7 +61,7 @@ export const blogs: Blog[] = [
     repair: "phone",
     category: "Device Care & Maintenance",
     author: "BIGRIYO Tech Team",
-    published_date: "2026-02-02",
+    published_date: "2026-10-17",
     summary:
       "Dropped your phone in water during the Kathmandu rain? Skip the rice myth—follow these immediate emergency steps to prevent permanent circuit corrosion.",
     tags: ["Water Damage", "Phone Repair", "Monsoon Care", "Emergency Fix"],
@@ -112,7 +112,7 @@ export const blogs: Blog[] = [
     repair: "laptop",
     category: "Laptop Repair",
     author: "BIGRIYO Tech Team",
-    published_date: "2026-02-18",
+    published_date: "2026-08-18",
     summary:
       "Dust buildup and dry thermal paste are the primary culprits for laptop overheating. Discover simple cleaning habits and when to seek professional servicing.",
     tags: ["Laptop Repair", "Overheating", "Thermal Paste", "Hardware Maintenance"],
@@ -162,7 +162,7 @@ export const blogs: Blog[] = [
     repair: "desktop-computer",
     category: "Display & Hardware",
     author: "BIGRIYO Tech Team",
-    published_date: "2026-03-05",
+    published_date: "2026-05-23",
     summary:
       "Cracked screen? Understand the structural, color accuracy, and touch responsiveness differences between original displays and aftermarket copy screens.",
     tags: ["Screen Replacement", "Display Quality", "Tech Advice", "BIGRIYO Kathmandu"],
@@ -206,7 +206,7 @@ export const blogs: Blog[] = [
     repair: "desktop-computer",
     category: "Laptop Repair",
     author: "BIGRIYO Tech Team",
-    published_date: "2026-03-20",
+    published_date: "2026-04-20",
     summary:
       "Don't rush to buy a new laptop! Find out whether an SSD upgrade or adding extra RAM will give your slow laptop the biggest performance boost.",
     tags: ["Laptop Upgrade", "SSD vs RAM", "Hardware Boost", "Kathmandu Tech"],
@@ -250,7 +250,7 @@ export const blogs: Blog[] = [
     repair: "television",
     category: "Home Electronics",
     author: "BIGRIYO Tech Team",
-    published_date: "2026-04-10",
+    published_date: "2026-01-10",
     summary:
       "From blue tint on the screen to audio-only playback, we cover common LED/LCD TV defects and how localized component repair saves you money.",
     tags: ["TV Repair", "Smart TV", "Home Appliance Repair", "BIGRIYO"],
@@ -300,7 +300,7 @@ export const blogs: Blog[] = [
     repair: "inverter",
     category: "Device Care & Maintenance",
     author: "BIGRIYO Tech Team",
-    published_date: "2026-05-01",
+    published_date: "2025-11-01",
     summary:
       "Spikes in electrical current can destroy motherboards and power supply units. Learn how surge protectors and voltage regulators protect your gear.",
     tags: ["Voltage Surge", "Power Care", "Electronics Repair", "Kathmandu"],
@@ -350,7 +350,7 @@ export const blogs: Blog[] = [
     repair: "door",
     category: "Company News",
     author: "BIGRIYO Team",
-    published_date: "2026-05-22",
+    published_date: "2025-09-22",
     summary:
       "No time to visit a workshop? Discover how BIGRIYO provides doorstep inspection, transparent pricing, and pick-and-drop repair services across the valley.",
     tags: ["BIGRIYO Services", "Doorstep Repair", "Kathmandu Valley", "Convenience"],
@@ -399,7 +399,7 @@ export const blogs: Blog[] = [
     repair: "phone",
     category: "Mobile Repair",
     author: "BIGRIYO Tech Team",
-    published_date: "2026-06-12",
+    published_date: "2025-08-12",
     summary:
       "Does leaving your phone plugged in overnight destroy battery life? We debunk popular charging myths and share best practices for battery longevity.",
     tags: ["Mobile Tips", "Battery Health", "Tech Myths", "Phone Care"],
@@ -441,6 +441,157 @@ export const blogs: Blog[] = [
         heading: "Optimized Charging Features in Modern Smartphones",
         paragraphs: [
           "Take advantage of built-in options like 'Optimized Battery Charging' on iOS or 'Protect Battery' on Android. These features learn your daily routine, pausing charge levels at 80% overnight and finishing the remaining 20% right before you wake up."
+        ]
+      }
+    ]
+  },
+  {
+    id: 10,
+    title: "Laptop Hinges Breaking or Stiff? How to Prevent Costly Frame Damage",
+    slug: "laptop-hinges-breaking-or-stiff-prevent-frame-damage",
+    image: "/blog/10.webp",
+    repair: "laptop",
+    category: "Laptop Repair",
+    author: "BIGRIYO Tech Team",
+    published_date: "2025-07-08",
+    summary:
+      "Hear cracking sounds when opening your laptop lid? Learn why hinges seize up, how stress damages display bezels, and when to get hinge reinforcement.",
+    tags: ["Laptop Hinges", "Laptop Repair", "Hardware Care", "BIGRIYO Kathmandu"],
+    content: [
+      {
+        heading: "Early Warning Signs of Hinge Failure",
+        paragraphs: [
+          "Laptop hinges endure thousands of opening and closing cycles over a device's lifetime. Early signs of trouble include a stiff or uneven feel when lifting the lid, creaking or clicking noises, and a slight gap separating the plastic bezel from the screen panel.",
+          "Many users ignore mild stiffness until the hinge becomes so tight that opening the lid pulls brass mounting inserts right out of the plastic palm rest or back cover.",
+          "Once the mounting anchors tear free, closing the lid can pinch the internal display ribbon cable or crack the fragile LCD or OLED glass panel."
+        ]
+      },
+      {
+        heading: "Why Hinges Seize Up Over Time",
+        paragraphs: [
+          "Hinges use controlled friction to hold your screen steady at any viewing angle. Over time, fine dust, grime, and metal wear increase friction inside the hinge barrel, especially in dry or dusty environments like Kathmandu.",
+          "Budget and mid-range laptops often anchor metal hinge brackets into thin plastic bosses using small screws. When torque spikes due to a stiff hinge, those plastic anchors crack under mechanical shear stress."
+        ]
+      },
+      {
+        heading: "Safe Daily Habits for Opening and Closing Your Laptop",
+        paragraphs: [
+          "Always lift or lower the display from the center of the top edge rather than pulling from a far corner. Lifting from one side twists the lid diagonally and puts uneven leverage on one hinge.",
+          "Open the lid slowly and smoothly without jerking it backward past its maximum designed angle, which can snap hinge stoppers and damage display cables."
+        ]
+      },
+      {
+        heading: "Professional Hinge Loosening and Structural Reinforcement",
+        paragraphs: [
+          "If your hinges are merely stiff and the mounts are still intact, a technician can adjust or lubricate the hinge tension before the chassis breaks.",
+          "At BIGRIYO, when mounting posts have already broken away, we perform structural epoxy and resin reinforcement, rebuild stripped anchors where possible, or replace damaged top/bottom shells and hinge assemblies so the lid opens smoothly again."
+        ]
+      },
+      {
+        heading: "When to Stop Using the Device Immediately",
+        paragraphs: [
+          "If you see the screen bezel bulging outward, feel resistance near the bottom corners of the display, or notice dark spots or lines appearing on the screen when moving the lid, stop opening and closing the laptop.",
+          "Bringing it in early often saves the display panel and keeps repair costs significantly lower than a combined lid, hinge, and screen replacement."
+        ]
+      }
+    ]
+  },
+  {
+    id: 11,
+    title: "Why Your Phone Isn't Charging Properly: Charging Port & Cable Guide",
+    slug: "why-your-phone-isnt-charging-properly-charging-port-cable-guide",
+    image: "/blog/11.webp",
+    repair: "phone",
+    category: "Mobile Repair",
+    author: "BIGRIYO Tech Team",
+    published_date: "2026-08-03",
+    summary:
+      "Wiggling the cable to get a charge or dealing with slow charging? Find out how pocket lint, bent pins, and worn cables affect charging—and how to fix them safely.",
+    tags: ["Charging Port", "Phone Repair", "USB-C", "BIGRIYO"],
+    content: [
+      {
+        heading: "Pocket Lint and Debris Inside the Charging Port",
+        paragraphs: [
+          "One of the most common reasons a charger feels loose or fails to click all the way in is compressed lint and dust packed at the bottom of the charging port.",
+          "Carrying your phone in trouser pockets or bags pushes tiny fabric fibers into the port every time you slide the device in and out. Over weeks, these fibers pack into a dense felt pad that prevents the connector plug from seating deeply."
+        ]
+      },
+      {
+        heading: "How to Safely Clean a Dirty Port at Home",
+        paragraphs: [
+          "Power off your phone first and shine a bright flashlight into the port to check for trapped lint or dark corrosion marks.",
+          "Gently loosen debris using a wooden toothpick or plastic pick—never use metal needles, paperclips, or pins, which can scratch gold contacts, bend internal tongues, or short circuit active power pins.",
+          "Avoid blowing liquid cleaners directly into the port or inserting cotton swabs that leave behind more fibers."
+        ]
+      },
+      {
+        heading: "Damaged Cables, Bent Pins, and Loose Port Housings",
+        paragraphs: [
+          "If cleaning doesn't help, test your phone with a known-working cable and adapter. Frays near the connector neck, charred USB pins, or loose internal solder joints on the charging sub-board can cause intermittent connection or slow charging.",
+          "Frequent plugging and unplugging at sharp angles—especially while using the phone in bed—gradually loosens the port housing on the logic board or daughterboard."
+        ]
+      },
+      {
+        heading: "Moisture Alerts and Corrosion in Charging Ports",
+        paragraphs: [
+          "Sweat, rain, or humidity can trigger moisture-detection warnings or leave green/white oxidation across charging pins.",
+          "Forcing a charger into a damp or corroded port can burn the power line or damage the charging IC. BIGRIYO technicians inspect ports under magnification, clean corrosion safely, and replace faulty charging ports or sub-boards cleanly."
+        ]
+      },
+      {
+        heading: "Preventing Future Charging Port Wear",
+        paragraphs: [
+          "Support the cable gently rather than bending it sharply downward while plugged in, and avoid using bulky cases whose charging cutouts block the plug from seating fully."
+        ]
+      }
+    ]
+  },
+  {
+    id: 12,
+    title: "How to Prep Your Laptop or Phone Before Bringing It for Repair",
+    slug: "how-to-prep-your-laptop-or-phone-before-bringing-it-for-repair",
+    image: "/blog/12.webp",
+    repair: "laptop",
+    category: "Device Care & Maintenance",
+    author: "BIGRIYO Tech Team",
+    published_date: "2026-09-14",
+    summary:
+      "Heading in for a screen swap, battery replacement, or diagnostics? Follow this pre-repair checklist to protect your data, speed up service, and avoid surprises.",
+    tags: ["Repair Checklist", "Data Backup", "BIGRIYO Services", "Kathmandu"],
+    content: [
+      {
+        heading: "Back Up Important Files and Photos First",
+        paragraphs: [
+          "Even routine hardware repairs are safest when your important data is backed up beforehand. Sync photos, documents, chat backups, and work files to cloud storage or an external drive before handing over your device.",
+          "While reputable repair centers prioritize data safety, issues like severe water damage, failing storage drives, or logic board faults can sometimes carry data risks during diagnostics."
+        ]
+      },
+      {
+        heading: "Note Passcodes, Accounts, and Device Lock Status",
+        paragraphs: [
+          "Make sure you know your device PIN, password, or pattern, as technicians often need to test touch sensitivity, cameras, microphones, speakers, and charging rates after completing a repair.",
+          "Also keep track of your Apple ID, Google account, or BIOS/BitLocker recovery keys in case software troubleshooting or firmware updates are part of the service."
+        ]
+      },
+      {
+        heading: "Remove Accessories, SIMs, and External Storage",
+        paragraphs: [
+          "Take off protective cases, lanyards, pop-sockets, external drives, and dongles before drop-off or doorstep pickup. If you're comfortable doing so, remove SIM cards and microSD cards and keep them safely with you.",
+          "Leaving accessories attached can slow down disassembly or lead to misplaced items during multi-step repairs."
+        ]
+      },
+      {
+        heading: "Document Existing Condition and Symptoms",
+        paragraphs: [
+          "Write down a clear summary of what happened—such as when the issue started, whether it followed a drop or liquid spill, or any intermittent glitches like random restarts or speaker crackle.",
+          "Noting pre-existing scratches, frame dents, or dead pixels ahead of time helps ensure clear communication during intake inspection."
+        ]
+      },
+      {
+        heading: "Bring Chargers Only When Relevant",
+        paragraphs: [
+          "If your issue involves battery drain, charging failure, or laptop power problems, bring your original charger and cable so technicians can test whether the fault lies with the device or the power adapter.",
+          "For straightforward screen or hinge repairs where charging works fine, keeping your charger at home is usually best unless requested."
         ]
       }
     ]
