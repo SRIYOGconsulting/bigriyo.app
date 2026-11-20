@@ -82,7 +82,7 @@ const Footer = () => {
                 </Link>
               ))}
             </div>
-            <div className="flex flex-col md:flex-row md:items-center gap-4 shrink-0">
+            <div className="flex flex-col md:flex-row md:items-center gap-4 shrink-0 text-secondary-foreground">
               {contactBoxLinks.map((link) =>
                 link.isExternal ? (
                   <Link
@@ -90,7 +90,7 @@ const Footer = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 border-2 rounded-lg px-6 py-3 w-full md:w-auto">
+                    className="flex items-center gap-2 bg-secondary rounded-lg px-6 py-3 w-full md:w-auto">
                     <Image src={link.src} alt={link.alt} width={24} height={24} className="h-6 w-6" />
                     <span className="text-sm">{link.label}</span>
                   </Link>
@@ -98,7 +98,7 @@ const Footer = () => {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="flex items-center gap-2 border-2 rounded-lg px-6 py-3 w-full md:w-auto">
+                    className="flex items-center gap-2 bg-secondary rounded-lg px-6 py-3 w-full md:w-auto">
                     <Image src={link.src} alt={link.alt} width={24} height={24} className="h-6 w-6" />
                     <span className="text-sm">{link.label}</span>
                   </Link>

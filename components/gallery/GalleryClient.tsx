@@ -36,7 +36,7 @@ const GallerySection: React.FC<GallerySectionProps> = ({ heading, items, classNa
               fill
               loading="lazy"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover group-hover:scale-105 transition duration-300"
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
               <span className="text-white font-medium text-sm drop-shadow-md">{item.alt}</span>
@@ -124,8 +124,14 @@ const GalleryClient = () => {
               goPrev();
             }}
             aria-label="Previous image"
-            className="fixed left-4 top-1/2 -translate-y-1/2 z-50 bg-secondary p-2 rounded-full cursor-pointer">
-            <Image width={24} height={24} src="/icons/prev-arrow.svg" alt="Previous" />
+            className="fixed left-6 top-1/2 -translate-y-1/2 z-50 bg-primary/80 lg:bg-transparent p-2 lg:p-4 rounded-full cursor-pointer">
+            <Image
+              width={32}
+              height={32}
+              src="/icons/left.svg"
+              alt="Previous"
+              className="w-4 md:w-6 lg:w-8 h-4 md:h-6 lg:h-8"
+            />
           </button>
 
           {/* Main Image View */}
@@ -153,8 +159,14 @@ const GalleryClient = () => {
               goNext();
             }}
             aria-label="Next image"
-            className="fixed right-4 top-1/2 -translate-y-1/2 z-50 bg-secondary p-2 rounded-full cursor-pointer">
-            <Image width={24} height={24} src="/icons/next-arrow.svg" alt="Next" />
+            className="fixed right-6 top-1/2 -translate-y-1/2 z-50 bg-primary/80 lg:bg-transparent p-2 lg:p-4 rounded-full cursor-pointer">
+            <Image
+              width={32}
+              height={32}
+              src="/icons/right.svg"
+              alt="Next"
+              className="w-4 md:w-6 lg:w-8 h-4 md:h-6 lg:h-8"
+            />
           </button>
 
           {/* Footer Controls */}
@@ -166,8 +178,8 @@ const GalleryClient = () => {
               type="button"
               onClick={closeLightbox}
               aria-label="Close lightbox"
-              className="text-white/80 bg-red-600/80 md:bg-transparent p-2 transition-colors cursor-pointer rounded-full hover:bg-red-600">
-              <Image width={24} height={24} src="/icons/cross.svg" alt="cross" />
+              className="text-failure bg-failure p-2 cursor-pointer rounded-full">
+              <Image width={16} height={16} src="/icons/cross.svg" alt="cross" />
             </button>
           </div>
         </div>

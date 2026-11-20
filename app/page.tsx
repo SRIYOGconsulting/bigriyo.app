@@ -10,25 +10,24 @@ import Link from "next/link";
 const Home = () => {
   return (
     <>
-      <div className="w-full min-h-125 md:min-h-150 lg:min-h-200 flex flex-col justify-center items-start relative overflow-hidden">
+      <div className="w-full min-h-100 md:min-h-150 lg:min-h-200 flex flex-col justify-center items-start relative overflow-hidden">
         <HeroBackground />
         <div className="max-w-7xl mx-auto w-full h-full flex-1 flex flex-col justify-center items-start px-4 lg:px-0 py-20 z-10">
-          <div className="flex flex-col justify-start text-white w-full lg:w-4/5 leading-relaxed opacity-95">
-            <div className="lg:hidden text-lg">
-              <p className="font-semibold mb-2 opacity-90">Welcome to</p>
-              <h1 className="font-bold text-4xl mb-4">BIGRIYO!</h1>
-              <h3 className="tracking-wide">Professional repairing services in Kathmandu, Nepal.</h3>
-            </div>
-            <div className="hidden lg:block">
-              <h1 className="font-bold text-4xl mb-4 tracking-widest">BIGRIYO Repairing Services</h1>
-              <h3 className="tracking-wider opacity-90">
-                Our platform is dedicated to providing professional, reliable, genuine, insured, and vetted repair
-                services through a smart and technology-driven approach. We connect customers with service professionals
-                based on their expertise, service area, availability, and the specific nature of the repair or
-                maintenance requirement.
-              </h3>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-2 md:gap-4 font-semibold">
+          <div className="text-secondary-foreground lg:w-4/5 leading-relaxed">
+            <h1 className="font-bold lg:tracking-widest mb-2">
+              <span className="text-2xl md:text-4xl">BIGRIYO</span>
+              <span className="text-xl md:text-4xl"> Repairing Services</span>
+            </h1>
+            <h3 className="md:hidden text-md">
+              Our platform is dedicated to providing professional repairing services in Kathmandu, Nepal & Beyond.
+            </h3>
+            <h3 className="hidden md:block lg:tracking-wider lg:opacity-90">
+              Our platform is dedicated to providing professional, reliable, genuine, insured, and vetted repair
+              services through a smart and technology-driven approach. We connect customers with service professionals
+              based on their expertise, service area, availability, and the specific nature of the repair or maintenance
+              requirement.
+            </h3>
+            <div className="flex flex-wrap gap-4 font-semibold mt-6">
               <Link
                 href="/about"
                 className="cursor-pointer border-2 py-2 px-4 md:px-6 text-sm md:text-base rounded-md text-secondary-foreground bg-secondary border-secondary hover:bg-transparent hover:border-secondary-foreground transition-all duration-250">
@@ -53,14 +52,14 @@ const Home = () => {
               className="flex md:flex-col items-center gap-4 p-4 bg-card text-card-foreground border border-border rounded-xl hover:shadow-md transition-shadow duration-250">
               <Image
                 src={feature.icon}
-                alt={feature.alt}
+                alt={feature.title}
                 width={48}
                 height={48}
-                className="bg-secondary/80 p-4 rounded-lg w-16 h-16 object-contain"
+                className="bg-secondary/80 p-2 md:p-4 rounded-lg w-12 h-12 md:w-16 md:h-16 object-contain"
               />
-              <div className="md:text-center">
-                <h3 className="md:text-xl font-semibold">{feature.title}</h3>
-                <p className="text-sm text-muted-foreground">{feature.description}</p>
+              <div className="md:text-center space-y-1">
+                <h3 className="text-md md:text-xl font-semibold">{feature.title}</h3>
+                <p className="text-xs md:text-sm text-muted-foreground">{feature.description}</p>
               </div>
             </div>
           ))}

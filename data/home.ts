@@ -42,30 +42,26 @@ export const partners = [
 export const features: Feature[] = [
   {
     id: 1,
-    icon: "/icons/shield.svg",
-    alt: "Trusted Technicians",
-    title: "Trusted Technicians",
-    description: "All technicians are verified and experienced."
+    icon: "/icons/list.svg",
+    title: "Curated Collection",
+    description: "All around repairing services at one place."
   },
   {
     id: 2,
-    icon: "/icons/professional.svg",
-    alt: "Expert Professionals",
+    icon: "/icons/technician.svg",
     title: "Expert Professionals",
-    description: "All around repairing services from Kathmandu."
+    description: "All technicians are verified & experienced."
   },
   {
     id: 3,
-    icon: "/icons/technician.svg",
-    alt: "Hire a Technician",
-    title: "Hire a Technician",
-    description: "Hire a technician for your home from Kathmandu."
+    icon: "/icons/book.svg",
+    title: "Easy Hire & Booking",
+    description: "Hire any professional from home with ease."
   },
   {
     id: 4,
-    icon: "/icons/frame.svg",
-    alt: "Customer Support",
+    icon: "/icons/support.svg",
     title: "Customer Support",
-    description: "Excellent Customer Support from Kathmandu."
+    description: "Quick & reliable customer support anytime."
   }
 ];

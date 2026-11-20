@@ -20,8 +20,8 @@ export const quickContacts = [
 ];
 
 export const contactCards = [
-  { icon: "/icons/user-id.svg", title: "Training", desc: "Join our classes to sharpen your skills." },
-  { icon: "/icons/rocket.svg", title: "Workshop", desc: "Hands-in IT workshop & seminar." },
+  { icon: "/icons/support.svg", title: "Training", desc: "Join our classes to sharpen your skills." },
+  { icon: "/icons/technician.svg", title: "Workshop", desc: "Hands-in IT workshop & seminar." },
   { icon: "/icons/speaker.svg", title: "Meeting", desc: "Book a Meeting to discuss your needs." },
-  { icon: "/icons/shield.svg", title: "Internship", desc: "Get experiences in real time projects." }
+  { icon: "/icons/rocket.svg", title: "Internship", desc: "Get experiences in real time projects." }
 ];
