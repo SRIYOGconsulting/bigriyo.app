@@ -91,7 +91,7 @@ const Home = () => {
 
       <section className="py-12 md:py-24 bg-muted/30">
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 md:mb-12">Happy Stories</h2>
-        <div className="max-w-7xl mx-auto px-4 lg:px-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 [&>*:last-child]:hidden lg:[&>*:last-child]:block">
+        <div className="max-w-7xl mx-auto px-4 lg:px-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 [&>*:last-child]:hidden lg:[&>*:last-child]:flex">
           {testimonials.slice(0, 3).map((testimonial) => (
             <TestimonialItem key={testimonial.id} testimonial={testimonial} />
           ))}
@@ -107,7 +107,7 @@ const Home = () => {
 
       <section className="max-w-7xl mx-auto py-12 md:py-24 px-4 lg:px-0">
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 md:mb-12">Latest Blogs</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 [&>*:last-child]:hidden lg:[&>*:last-child]:block">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 [&>*:last-child]:hidden lg:[&>*:last-child]:flex">
           {blogs.slice(0, 3).map((blog) => (
             <BlogItem key={blog.id} blog={blog} />
           ))}
@@ -146,6 +146,22 @@ const Home = () => {
               </div>
             </div>
           ))}
+        </div>
+        <div className="max-w-7xl mx-auto px-4 lg:px-0 mt-4 md:mt-12">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 rounded-lg bg-secondary text-secondary-foreground">
+            <div className="space-y-2 text-center md:text-left">
+              <h3 className="text-xl md:text-2xl font-semibold">BIGRIYO Mobile App</h3>
+              <p className="text-sm md:text-base leading-relaxed">
+                BIGRIYO is now available on the Google Play Store as well as the App Store, providing the same services
+                with even more ease as a mobile application.
+              </p>
+            </div>
+            <Link
+              href="https://play.google.com/store/apps"
+              className="shrink-0 border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
+              Download Now
+            </Link>
+          </div>
         </div>
       </section>
     </>

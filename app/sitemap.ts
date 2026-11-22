@@ -19,7 +19,7 @@ const sitemapData: SitemapItem[] = [
   { url: "/timeline", changeFrequency: "yearly", priority: 0.5 },
   { url: "/gallery", changeFrequency: "weekly", priority: 0.8 },
   { url: "/career", changeFrequency: "weekly", priority: 0.7 },
-  { url: "/repair", changeFrequency: "yearly", priority: 0.8 },
+  { url: "/bigriyo", changeFrequency: "yearly", priority: 0.8 },
   { url: "/qr", changeFrequency: "yearly", priority: 0.4 },
   { url: "/glossary", changeFrequency: "monthly", priority: 0.7 },
   { url: "/message", changeFrequency: "monthly", priority: 0.6 },
