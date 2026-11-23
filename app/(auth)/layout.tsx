@@ -8,14 +8,14 @@ interface AuthLayoutProps {
 }
 
 export const metadata: Metadata = {
-  title: "Getting Started | BIGRIYO",
-  description: "Join BIGRIYO and begin your journey with us."
+  title: "User Profile | BIGRIYO",
+  description: "Manage your user profile at BIGRIYO."
 };
 
 const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
   return (
     <>
-      <Ribbon name="Getting Started" showFontSize={false} />
+      <Ribbon name="User Profile" showFontSize={false} />
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 my-4 md:my-24 lg:my-12 px-4 md:px-24 lg:px-0">
         {/* Brand & Informational Content */}
         <div className="hidden lg:flex flex-col justify-between gap-6 shadow-xl rounded-bl-2xl rounded-tl-2xl p-12 lg:p-16 border border-border">
@@ -34,7 +34,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
           <div className="relative h-72 w-full">
             <Image
               fill
-              src="/auth/1.webp"
+              src="/auth/banner/1.webp"
               alt="BIGRIYO Repair Services"
               sizes="(max-width: 1024px) 50vw, 480px"
               className="object-cover rounded-xl"

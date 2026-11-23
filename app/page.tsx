@@ -158,6 +158,8 @@ const Home = () => {
             </div>
             <Link
               href="https://play.google.com/store/apps"
+              target="_blank"
+              rel="noopener noreferrer"
               className="shrink-0 border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
               Download Now
             </Link>

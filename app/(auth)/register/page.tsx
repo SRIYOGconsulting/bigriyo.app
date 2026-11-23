@@ -5,7 +5,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import useStatus from "@/context/Status";
 import { UserRole } from "@/types";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import useAuth from "@/context/Auth";
 
 const initialFormData = {
   fullName: "",
@@ -15,11 +16,12 @@ const initialFormData = {
 };
 
 const Register = () => {
-  const [loading, setLoading] = useState(false);
   const [role, setRole] = useState<UserRole>("consumer");
   const [formData, setFormData] = useState(initialFormData);
   const { showStatus } = useStatus();
+  const { user, loading, register } = useAuth();
 
+  const router = useRouter();
   const searchParams = useSearchParams();
   const userRoleParam = searchParams.get("role");
 
@@ -28,11 +30,18 @@ const Register = () => {
     setRole(userRoleParam);
   }, [userRoleParam]);
 
+  useEffect(() => {
+    if (!loading && user) router.push("/logout");
+  }, [user, loading, router]);
+
+  if (user) return null;
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e: React.SubmitEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
+    if (user) return;
 
     const errName = isNameInvalid(formData.fullName);
     if (errName) {
@@ -57,13 +66,16 @@ const Register = () => {
       return;
     }
 
-    setLoading(true);
+    const payload = { name: formData.fullName, email: formData.email, password: formData.password, role };
+
     try {
-      showStatus("info", "Coming Soon!");
+      const isRegistered = await register(payload);
+      if (isRegistered) {
+        showStatus("success", "Registration Successful!");
+        router.push("/bigriyo");
+      } else showStatus("error", "Registration Failed!");
     } catch (err) {
       showStatus("error", "Something went wrong!");
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -72,7 +84,7 @@ const Register = () => {
   return (
     <>
       <header className="flex flex-col items-center gap-8 w-full">
-        <h3 className="text-xl md:text-3xl font-bold text-center">Register</h3>
+        <h3 className="text-xl md:text-3xl font-bold">Getting Started</h3>
         <div className="flex bg-muted rounded-md w-full">
           <button
             type="button"

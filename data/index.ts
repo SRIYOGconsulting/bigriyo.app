@@ -11,5 +11,6 @@ export * from "@/data/vmgo";
 export * from "@/data/team";
 export * from "@/data/blog";
 export * from "@/data/home";
+export * from "@/data/user";
 export * from "@/data/faq";
 export * from "@/data/qr";

@@ -17,9 +17,9 @@ const GallerySection: React.FC<GallerySectionProps> = ({ heading, items, classNa
     <>
       <h2 className={`${className} mb-4 font-bold text-2xl`}>{heading}</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {items.map((item, index) => (
+        {items.map((item) => (
           <div
-            key={item.id ?? index}
+            key={item.id}
             role="button"
             tabIndex={0}
             onClick={() => onSelectItem(item)}

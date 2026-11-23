@@ -1,13 +1,26 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { users as initialUsers } from "@/data";
+import { User, UserRole } from "@/types";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-type UserRole = "admin" | "standard" | "professional";
+const USERS_STORAGE_KEY = "bigriyo_user_list";
+const CURRENT_USER_STORAGE_KEY = "bigriyo_curr_user";
+
+interface RegisterInput {
+  name: string;
+  email: string;
+  password: string;
+  role: UserRole;
+}
 
 interface AuthContextType {
-  user: string | null;
-  role: UserRole;
+  user: User | null;
+  usersList: User[];
   loading: boolean;
+  login: (role: string, email: string, password: string) => Promise<boolean>;
+  register: (data: RegisterInput) => Promise<boolean>;
+  logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -16,12 +29,125 @@ interface AuthProviderProps {
   children: ReactNode;
 }
 
-export function AuthProvider({ children }: AuthProviderProps) {
-  const [user, setUser] = useState<string | null>(null);
-  const [role, setRole] = useState<UserRole>("standard");
-  const [loading, setLoading] = useState<boolean>(false);
+function readStoredUsers(): User[] {
+  try {
+    const raw = window.localStorage.getItem(USERS_STORAGE_KEY);
+    if (!raw) {
+      window.localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(initialUsers));
+      return initialUsers;
+    }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : initialUsers;
+  } catch {
+    return initialUsers;
+  }
+}
 
-  return <AuthContext.Provider value={{ user, role, loading }}>{children}</AuthContext.Provider>;
+function readStoredCurrentUser(): User | null {
+  try {
+    const raw = window.localStorage.getItem(CURRENT_USER_STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as User;
+  } catch {
+    return null;
+  }
+}
+
+export function AuthProvider({ children }: AuthProviderProps) {
+  const [usersList, setUsersList] = useState<User[]>(initialUsers);
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    setUsersList(readStoredUsers());
+    setUser(readStoredCurrentUser());
+    setLoading(false);
+  }, []);
+
+  const persistUsers = (nextUsers: User[]) => {
+    setUsersList(nextUsers);
+    try {
+      window.localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(nextUsers));
+    } catch (err) {
+      console.error("Failed to save usersList to localStorage:", err);
+    }
+  };
+
+  const persistCurrentUser = (nextUser: User | null) => {
+    setUser(nextUser);
+    try {
+      if (nextUser) window.localStorage.setItem(CURRENT_USER_STORAGE_KEY, JSON.stringify(nextUser));
+      else window.localStorage.removeItem(CURRENT_USER_STORAGE_KEY);
+    } catch (err) {
+      console.error("Failed to sync current user in localStorage:", err);
+    }
+  };
+
+  const login = async (role: string, email: string, password: string): Promise<boolean> => {
+    setLoading(true);
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const matchedUser = usersList.find(
+      (u) => u.email.toLowerCase() === normalizedEmail && u.role === role && u.password === password
+    );
+
+    if (!matchedUser) {
+      setLoading(false);
+      return false;
+    }
+
+    const updatedUser: User = {
+      ...matchedUser,
+      lastLoggedAt: new Date().toISOString()
+    };
+
+    const nextUsers = usersList.map((u) =>
+      u.email.toLowerCase() === normalizedEmail && u.role === matchedUser.role ? updatedUser : u
+    );
+
+    persistUsers(nextUsers);
+    persistCurrentUser(updatedUser);
+    setLoading(false);
+    return true;
+  };
+
+  const register = async (data: RegisterInput): Promise<boolean> => {
+    setLoading(true);
+
+    const normalizedEmail = data.email.trim().toLowerCase();
+    const exists = usersList.some((u) => u.email.toLowerCase() === normalizedEmail);
+
+    if (exists) {
+      setLoading(false);
+      return false;
+    }
+
+    const now = new Date().toISOString();
+    const newUser: User = {
+      name: data.name.trim(),
+      email: data.email.trim(),
+      password: data.password,
+      role: data.role,
+      createdAt: now,
+      lastLoggedAt: now
+    };
+
+    const nextUsers = [...usersList, newUser];
+    persistUsers(nextUsers);
+    persistCurrentUser(newUser);
+    setLoading(false);
+    return true;
+  };
+
+  const logout = () => {
+    persistCurrentUser(null);
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, usersList, loading, login, register, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export default function useAuth() {
