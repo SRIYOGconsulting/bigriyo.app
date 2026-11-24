@@ -38,7 +38,9 @@ const NavBar = () => {
             Book a Service
           </Link>
           {user ? (
-            <Link href="/logout" className="border border-border rounded-full p-1">
+            <Link
+              href="/logout"
+              className={`border ${pathname === "/logout" ? "border-border" : "border-secondary"} rounded-full p-1`}>
               <Image width={24} height={24} src="/auth/1.webp" alt={user.name} className="object-cover aspect-square" />
             </Link>
           ) : (

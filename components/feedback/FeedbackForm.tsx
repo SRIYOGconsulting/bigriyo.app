@@ -1,19 +1,21 @@
 "use client";
 
 import { isEmailInvalid, isNameInvalid, isPhoneNumberInvalid } from "@/utils/validate";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import useStatus from "@/context/Status";
 import { countries } from "@/constants";
 import Image from "next/image";
 import FormFooter from "@/components/ui/FormFooter";
+import useAuth from "@/context/Auth";
+import { CountryOption } from "@/types";
 
 const initialFormData = {
-  fullname: "",
+  fullName: "",
   organization: "",
   designation: "",
   phone: "",
   email: "",
-  country: "Nepal (+977)",
+  country: "Nepal (+977)" as CountryOption,
   headshot: null as File | null,
   service: "Website Development",
   message: ""
@@ -25,9 +27,15 @@ const FeedbackForm = () => {
   const [formData, setFormData] = useState(initialFormData);
 
   const { showStatus } = useStatus();
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (!user) return;
+    setFormData({ ...formData, fullName: user.name, email: user.email });
+  }, [user]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
   const handleClearForm = () => setFormData(initialFormData);
 
@@ -41,7 +49,7 @@ const FeedbackForm = () => {
         return;
       }
 
-      const errFullName = isNameInvalid(formData.fullname);
+      const errFullName = isNameInvalid(formData.fullName);
       if (errFullName) {
         showStatus("error", "Invalid Full Name!");
         return;
@@ -68,7 +76,6 @@ const FeedbackForm = () => {
       showStatus("info", "Thank you for your feedback!");
       handleClearForm();
     } catch (err) {
-      console.error("Error submitting form:", err);
       showStatus("error", "Something went wrong!");
     } finally {
       setLoading(false);
@@ -83,15 +90,15 @@ const FeedbackForm = () => {
       className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm rounded-2xl p-6 md:p-8 lg:p-16 border-2 border-border shadow-md">
       {/* Full Name */}
       <div className="flex flex-col gap-1">
-        <label htmlFor="fullname" className="font-medium">
+        <label htmlFor="fullName" className="font-medium">
           Full Name <span className="text-failure">*</span>
         </label>
         <input
           type="text"
-          name="fullname"
-          value={formData.fullname}
+          name="fullName"
+          value={formData.fullName}
           onChange={handleChange}
-          placeholder="Madan"
+          placeholder="Madan Tamang"
           required
           className={inputStyles}
         />
@@ -191,7 +198,7 @@ const FeedbackForm = () => {
         <input
           type="file"
           name="headshot"
-          onChange={(e) => setFormData({ ...formData, headshot: e.target.files ? e.target.files[0] : null })}
+          onChange={(e) => setFormData((prev) => ({ ...prev, headshot: e.target.files ? e.target.files[0] : null }))}
           required
           className={inputStyles}
         />

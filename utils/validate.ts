@@ -1,4 +1,5 @@
 import { countryCodes } from "@/constants";
+import { CountryOption } from "@/types";
 
 const minLength = 2;
 const maxLength = 50;
@@ -38,12 +39,10 @@ export const isPasswordInvalid = (password: string): string | null => {
   return null;
 };
 
-export const isPhoneNumberInvalid = (country: string, phone: string): string | null => {
-  const dialCodeMatch = country.match(/\(\+([\d-]+)\)/);
-  if (!dialCodeMatch) return "Invalid country selection.";
-
-  const targetRule = countryCodes[dialCodeMatch[1].replace("-", "")];
-  if (!targetRule) return "Unsupported country code selected.";
+export const isPhoneNumberInvalid = (country: CountryOption, phone: string): string | null => {
+  const countryName = country.replace(/\s*\(\+[\d-]+\)$/, "");
+  const targetRule = countryCodes[countryName];
+  if (!targetRule) return "Unsupported country selected.";
 
   let cleaned = phone.replace(/[\s\-\(\)]/g, "");
   if (cleaned.startsWith("+")) cleaned = cleaned.slice(1);

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { serviceList } from "@/data";
 import Image from "next/image";
 import Link from "next/link";
+import ReviewForm from "@/components/bigriyo/ReviewForm";
 
 interface ServiceDetailProps {
   params: Promise<{ slug: string }>;
@@ -109,17 +110,18 @@ const ServiceDetails = async ({ params }: ServiceDetailProps) => {
       <hr className="my-8 border-border" />
       <section>
         <div className="flex items-center justify-between gap-2 mb-6">
-          <h2 className="text-2xl font-bold tracking-tight">Rating & Reviews</h2>
+          <h2 className="text-xl md:text-2xl font-bold tracking-tight">Rating & Reviews</h2>
           <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1 text-amber-500 font-bold text-xl">
-              <span>★</span>
-              <span>{service.rating}</span>
+            <div className="flex items-center gap-1 text-amber-500 font-bold">
+              <span className="text-xl">★</span>
+              <span className="text-md">{service.rating}</span>
             </div>
-            <span>({service.reviewCount} reviews)</span>
+            <span className="hidden md:block">({service.reviewCount} reviews)</span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <ReviewForm className="md:col-span-2" />
           {service.reviews.map((review, idx) => (
             <div key={idx} className="rounded-xl border border-border bg-card p-5 shadow-sm">
               <div className="flex items-center justify-between mb-2">
@@ -142,8 +144,8 @@ const ServiceDetails = async ({ params }: ServiceDetailProps) => {
           <PricingCard
             price={service.startingPrice}
             discount={10}
-            banner="10% Dashain Tihar Discount"
-            description="Celebrate the festive season with us! Enjoy an instant 10% discount on standard service charges for all Dashain and Tihar holiday bookings."
+            banner="10% Festive Season Discount"
+            description="Celebrate the festive season with us! Enjoy an instant 10% discount on standard service charges for all holiday season bookings."
           />
           <PricingCard
             price={service.startingPrice}

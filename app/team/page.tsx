@@ -41,8 +41,8 @@ const Team = () => {
                 industry experience as a Web Development Intern at <strong>SRIYOG</strong>.
               </p>
               <p>
-                During his internship, he led the core development of <strong>BIGRIYO</strong> website, building the
-                entire lifecycle from database architecture to frontend implementation.
+                During his internship, he led the complete frontend development of the <strong>BIGRIYO</strong> website,
+                bringing the user interface and client-side experience to life.
               </p>
               <p className="hidden lg:block">
                 Committed to continuous learning, he enjoys solving complex engineering problems and turning ideas into

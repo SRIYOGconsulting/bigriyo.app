@@ -2,18 +2,18 @@
 
 import { isEmailInvalid, isNameInvalid, isPhoneNumberInvalid } from "@/utils/validate";
 import { countries } from "@/constants";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import useStatus from "@/context/Status";
 import Image from "next/image";
 import FormFooter from "@/components/ui/FormFooter";
+import useAuth from "@/context/Auth";
+import { CountryOption } from "@/types";
 
 const initialFormData = {
-  firstName: "",
-  lastName: "",
+  fullName: "",
   email: "",
-  countryCode: "Nepal (+977)",
+  countryCode: "Nepal (+977)" as CountryOption,
   phone: "",
-  extension: "",
   topic: "Sales",
   message: ""
 };
@@ -24,13 +24,15 @@ const ContactForm = () => {
   const [formData, setFormData] = useState(initialFormData);
 
   const { showStatus } = useStatus();
+  const { user } = useAuth();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
+  useEffect(() => {
+    if (!user) return;
+    setFormData({ ...formData, fullName: user.name, email: user.email });
+  }, [user]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
   const handleClearForm = () => setFormData(initialFormData);
 
@@ -39,13 +41,8 @@ const ContactForm = () => {
     setLoading(true);
 
     try {
-      if (isNameInvalid(formData.firstName)) {
-        showStatus("error", "Invalid First Name!");
-        return;
-      }
-
-      if (isNameInvalid(formData.lastName)) {
-        showStatus("error", "Invalid Last Name!");
+      if (isNameInvalid(formData.fullName)) {
+        showStatus("error", "Invalid Name!");
         return;
       }
 
@@ -70,7 +67,6 @@ const ContactForm = () => {
       showStatus("success", "Query Sent! Please keep in touch.");
       handleClearForm();
     } catch (err) {
-      console.error("Error submitting form:", err);
       showStatus("error", "Something went wrong!");
     } finally {
       setLoading(false);
@@ -83,35 +79,19 @@ const ContactForm = () => {
     <div className="rounded-lg p-8 border border-border space-y-6">
       <h3 className="text-xl md:text-2xl font-semibold text-center">Send Us Your Queries</h3>
       <form onSubmit={handleSubmit} className="space-y-4 text-sm">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="flex flex-col gap-1">
-            <label htmlFor="firstName" className="font-medium">
-              First Name <span className="text-failure">*</span>
-            </label>
-            <input
-              type="text"
-              name="firstName"
-              required
-              placeholder="Madan"
-              value={formData.firstName}
-              onChange={handleChange}
-              className={inputStyles}
-            />
-          </div>
-          <div className="flex flex-col gap-1">
-            <label htmlFor="lastName" className="font-medium">
-              Last Name <span className="text-failure">*</span>
-            </label>
-            <input
-              type="text"
-              name="lastName"
-              required
-              placeholder="Tamang"
-              value={formData.lastName}
-              onChange={handleChange}
-              className={inputStyles}
-            />
-          </div>
+        <div className="flex flex-col gap-1">
+          <label htmlFor="fullName" className="font-medium">
+            Full Name <span className="text-failure">*</span>
+          </label>
+          <input
+            type="text"
+            name="fullName"
+            required
+            placeholder="Madan Tamang"
+            value={formData.fullName}
+            onChange={handleChange}
+            className={inputStyles}
+          />
         </div>
 
         <div className="flex flex-col gap-1">
@@ -130,7 +110,7 @@ const ContactForm = () => {
           <p className="text-xs text-muted-foreground mt-2">We'll never share your email with anyone else.</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
             <label htmlFor="countryCode" className="font-medium">
               Country Code <span className="text-failure">*</span>
@@ -161,21 +141,8 @@ const ContactForm = () => {
               type="tel"
               name="phone"
               required
-              placeholder="Phone"
+              placeholder={formData.countryCode}
               value={formData.phone}
-              onChange={handleChange}
-              className={inputStyles}
-            />
-          </div>
-          <div className="flex flex-col gap-1">
-            <label htmlFor="extension" className="font-medium">
-              Extension
-            </label>
-            <input
-              type="text"
-              name="extension"
-              placeholder="Extension"
-              value={formData.extension}
               onChange={handleChange}
               className={inputStyles}
             />

@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import FormFooter from "@/components/ui/FormFooter";
+import useAuth from "@/context/Auth";
 
 const initialFormData = {
   fullName: "",
@@ -15,7 +16,7 @@ const initialFormData = {
   nearestLandmark: "",
   phone: "",
   email: "",
-  propertyType: "",
+  propertyType: "House",
   selectDate: "",
   referralSource: "Google Search",
   referralPhone: "",
@@ -28,7 +29,14 @@ const BookForm = () => {
   const [activeCategory, setActiveCategory] = useState<string>(serviceList[0]?.slug || "");
   const [formData, setFormData] = useState(initialFormData);
   const { showStatus } = useStatus();
+  const { user } = useAuth();
   const searchParams = useSearchParams();
+
+  useEffect(() => {
+    if (!user) return;
+    setFormData({ ...formData, fullName: user.name, email: user.email });
+  }, [user]);
+
   const repairParam = searchParams.get("repair");
 
   useEffect(() => {
@@ -61,10 +69,7 @@ const BookForm = () => {
     }));
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
   const handleClearForm = () => setFormData(initialFormData);
 
@@ -93,7 +98,6 @@ const BookForm = () => {
       showStatus("info", "Coming Soon!");
       handleClearForm();
     } catch (err) {
-      console.error("Error submitting form:", err);
       showStatus("error", "Something went wrong!");
     } finally {
       setLoading(false);
@@ -241,7 +245,7 @@ const BookForm = () => {
           value={formData.phone}
           onChange={handleChange}
           className={inputStyles}
-          placeholder="98XXXXXXXX"
+          placeholder="Nepal (+977)"
         />
       </div>
 
@@ -271,11 +275,10 @@ const BookForm = () => {
             value={formData.propertyType}
             onChange={handleChange}
             className={`${inputStyles} appearance-none pr-8`}>
-            <option value="">Select Property Type</option>
-            <option value="Residential Home">Residential Home</option>
-            <option value="Apartment / Balcony">Apartment / Balcony</option>
-            <option value="Commercial Office">Commercial Office</option>
-            <option value="Restaurant / Hotel">Restaurant / Hotel</option>
+            <option value="House">House</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Office">Office</option>
+            <option value="Hotel">Hotel</option>
           </select>
           <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">
             <Image width={24} height={24} src="/icons/dropdown.svg" alt="dropdown" />
@@ -311,8 +314,8 @@ const BookForm = () => {
             onChange={handleChange}
             className={`${inputStyles} appearance-none pr-8`}>
             <option value="Google Search">Google Search</option>
-            <option value="Social Media (Facebook/Instagram)">Social Media (Facebook/Instagram)</option>
-            <option value="Friend/Family Referral">Friend/Family Referral</option>
+            <option value="Social Media">Social Media</option>
+            <option value="Friend Referral">Friend Referral</option>
             <option value="Other">Other</option>
           </select>
           <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">

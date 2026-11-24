@@ -3,6 +3,7 @@ export * from "@/types/validate";
 export * from "@/types/download";
 export * from "@/types/sidekick";
 export * from "@/types/glossary";
+export * from "@/types/contact";
 export * from "@/types/feature";
 export * from "@/types/service";
 export * from "@/types/gallery";
