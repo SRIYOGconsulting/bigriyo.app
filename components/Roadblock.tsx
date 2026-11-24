@@ -3,7 +3,6 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { AVAILABLE } from "@/constants";
 import Image from "next/image";
-import Link from "next/link";
 
 const DEFAULT_IMAGE = "/roadblock/1.webp";
 const SEEN_KEY = "roadblock_seen";
@@ -76,24 +75,17 @@ const RoadBlock = () => {
   return (
     <div className="fixed inset-0 w-screen h-screen z-[9999] bg-background flex items-center justify-center overflow-hidden">
       <div className="relative aspect-square w-[90vw] h-auto lg:w-auto lg:h-[80vh]">
-        <button
-          type="button"
-          onClick={displayTimeLeft <= 0 ? onClose : undefined}
-          className={`absolute top-2 right-2 flex items-center justify-center bg-secondary rounded-full w-6 h-6 lg:w-8 lg:h-8 text-sm text-secondary-foreground font-bold z-20 ${
-            displayTimeLeft <= 0 ? "cursor-pointer" : "cursor-not-allowed"
-          }`}>
+        <div
+          className={`${displayTimeLeft <= 0 ? "cursor-pointer" : "cursor-not-allowed"} absolute top-2 right-2 flex items-center justify-center bg-secondary rounded-full w-6 h-6 lg:w-8 lg:h-8 text-sm text-secondary-foreground font-bold z-20`}>
           {displayTimeLeft <= 0 ? (
-            <Image width={48} height={48} src="/icons/cross.svg" alt="cross" className="w-4 h-4 lg:w-6 lg:h-6" />
+            <button type="button" onClick={onClose}>
+              <Image width={48} height={48} src="/icons/cross.svg" alt="cross" className="w-4 h-4 lg:w-6 lg:h-6" />
+            </button>
           ) : (
-            displayTimeLeft
+            <> {displayTimeLeft}</>
           )}
-        </button>
-
-        <Link
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block relative w-full h-full overflow-hidden rounded-2xl shrink-0">
+        </div>
+        <div className="block relative w-full h-full overflow-hidden rounded-2xl shrink-0">
           <Image
             src={imgSrc}
             alt="Advertisement"
@@ -103,7 +95,7 @@ const RoadBlock = () => {
             onError={handleError}
             className="object-cover w-full h-full"
           />
-        </Link>
+        </div>
 
         {!isAdDay && (
           <div className="absolute bottom-0 inset-x-0 backdrop-blur-sm rounded-2xl text-primary-foreground text-center py-3 px-4 font-bold text-lg tracking-wide z-10">
