@@ -91,10 +91,10 @@ Ensure you have [Node.js](https://nodejs.org/) (v18.0 or later) and `npm` (or `p
 
 3. **Set up environment variables:**
 
-   Create a `.env.local` file in the root directory and configure the required environment variables:
+   Create a `.env` file in the root directory and configure the required environment variables:
 
    ```bash
-   cp .env.example .env.local
+   cp .env.example .env
    ```
 
 4. **Run the development server:**
