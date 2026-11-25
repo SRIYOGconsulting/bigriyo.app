@@ -10,7 +10,7 @@ interface FontSizeBtnProps {
   onClick: () => void;
 }
 
-function FontSizeBtn({ label, isSelected, onClick }: FontSizeBtnProps) {
+const FontSizeBtn: React.FC<FontSizeBtnProps> = ({ label, isSelected, onClick }) => {
   return (
     <button
       type="button"
@@ -23,7 +23,7 @@ function FontSizeBtn({ label, isSelected, onClick }: FontSizeBtnProps) {
       {label}
     </button>
   );
-}
+};
 
 const FontSizeChanger = () => {
   const [currentSize, setCurrentSize] = useState<FontSize>("100");

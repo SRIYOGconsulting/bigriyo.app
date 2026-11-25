@@ -6,7 +6,7 @@ interface ServiceItemProps {
   service: Service;
 }
 
-const ServiceItem = ({ service }: ServiceItemProps) => {
+const ServiceItem: React.FC<ServiceItemProps> = ({ service }) => {
   return (
     <div className="group flex flex-col p-4 justify-between rounded-xl border border-border bg-card transition-shadow duration-250 hover:shadow-md">
       <div className="relative h-80 w-full overflow-hidden rounded-lg">

@@ -1,4 +1,4 @@
-export const AVAILABLE: Record<string, number[]> = {
+export const bannerDays: Record<string, number[]> = {
   january: [1, 4, 24],
   february: [4, 6, 11, 20],
   march: [1, 3, 8, 20, 21, 22, 24],

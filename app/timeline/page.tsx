@@ -1,4 +1,4 @@
-import { events } from "@/data";
+import { events } from "@/constants";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
 import Heading from "@/components/ui/Heading";

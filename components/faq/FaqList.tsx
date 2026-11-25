@@ -8,7 +8,7 @@ interface FaqListProps {
   faqs: FaqItem[];
 }
 
-const FaqList = ({ faqs }: FaqListProps) => {
+const FaqList: React.FC<FaqListProps> = ({ faqs }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const toggleFaq = (index: number) => setOpenIndex(openIndex === index ? null : index);
 

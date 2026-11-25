@@ -16,7 +16,7 @@ const Testimonials = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
         <Heading
           heading="What Our Community Says"
-          subHeading="Read the individual experience of our clients with BIGRIYO."
+          subHeading="Read the individual experiences some of our clients had with BIGRIYO & our services."
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonials.map((item) => (

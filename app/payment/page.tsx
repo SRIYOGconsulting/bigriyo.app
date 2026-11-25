@@ -1,6 +1,6 @@
 import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
-import { otherServices } from "@/data";
+import { otherServices } from "@/constants";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";

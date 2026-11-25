@@ -1,4 +1,4 @@
-import { contactCards, quickContacts } from "@/data";
+import { contactCards, contactInformation, quickContacts } from "@/constants";
 import ContactForm from "@/components/contact/ContactForm";
 import Ribbon from "@/components/ui/Ribbon";
 import Image from "next/image";
@@ -21,7 +21,62 @@ const Contact = () => {
           heading="Contact BIGRIYO & Team"
           subHeading="Contact Us & Relay Your Queries via the form or quick contacts below. Please check the FAQ page as well."
         />
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="space-y-6">
+            <h3 className="text-3xl md:text-4xl font-black">Contact Information</h3>
+            <p className="leading-relaxed font-medium text-lg">
+              If you have any questions or need further assistance, please feel free to reach out to us. We are
+              committed to providing you with the best service and support. Your satisfaction is our priority.
+            </p>
+            <div className="space-y-4">
+              {contactInformation.map((contactInfo) => (
+                <div key={contactInfo.id} className="flex items-center gap-4">
+                  <div className="bg-secondary/80 rounded-full w-12 h-12 p-3">
+                    <Image
+                      width={32}
+                      height={32}
+                      src={contactInfo.image}
+                      alt={contactInfo.title}
+                      className="object-cover"
+                    />
+                  </div>
+                  <p className="flex flex-col">
+                    <span className="text-lg font-bold">{contactInfo.title}</span>
+                    <span className="text-md text-muted-foreground font-medium">{contactInfo.info}</span>
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              <Link
+                href="https://wa.me/9779852024365"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-5 py-3 bg-primary text-primary-foreground rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+                <Image width={24} height={24} src="/icons/whatsapp.svg" alt="WhatsApp" />
+                <span className="text-md font-semibold">Chat on WhatsApp</span>
+              </Link>
+              <Link
+                href="tel:+9779852024365"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-5 py-3 bg-primary text-primary-foreground rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+                <Image width={24} height={24} src="/icons/phone.svg" alt="Phone" />
+                <span className="text-md font-semibold">Direct Call</span>
+              </Link>
+            </div>
+          </div>
+          <div className="rounded-lg">
+            <Image
+              src="/contact/1.webp"
+              alt="Repair Center Workshop"
+              width={800}
+              height={800}
+              className="block w-full lg:w-4/5 lg:ml-auto h-auto object-cover rounded-lg lg:aspect-square"
+            />
+          </div>
+        </section>
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-4 lg:mt-12">
           <div className="space-y-6">
             <div className="border border-border rounded-lg p-6">
               <h2 className="text-2xl font-bold mb-3">Welcome to SRIYOG Consulting!</h2>
@@ -55,13 +110,12 @@ const Contact = () => {
             </div>
           </div>
           <ContactForm />
-        </div>
-
-        <div className="text-center mt-8 mb-4 lg:my-12">
-          <h2 className="text-3xl mb-4 lg:mb-12">Quick Contact</h2>
+        </section>
+        <section className="text-center mt-8 mb-4 lg:my-12">
+          <h2 className="text-3xl md:text-4xl font-extrabold mb-4 lg:mb-12">Quick Contact</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
             {quickContacts.map((contact, index) => (
-              <div key={index} className="rounded-lg text-center">
+              <div key={index} className="rounded-lg text-center p-3 md:p-6 border-2 border-secondary/50 shadow-md">
                 <Image
                   width={144}
                   height={144}
@@ -79,7 +133,7 @@ const Contact = () => {
               </div>
             ))}
           </div>
-        </div>
+        </section>
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 mt-8 rounded-lg bg-secondary text-secondary-foreground shadow-md">
           <div className="space-y-2 text-center md:text-left">
             <h3 className="text-xl md:text-2xl font-semibold">Check the FAQ Page?</h3>

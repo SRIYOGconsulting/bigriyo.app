@@ -1,4 +1,4 @@
-import { events, keyFigures } from "@/data";
+import { events, keyFigures } from "@/constants";
 import Ribbon from "@/components/ui/Ribbon";
 import Image from "next/image";
 import { Metadata } from "next";

@@ -4,6 +4,7 @@ export interface Blog {
   slug: string;
   image: string;
   repair: string;
+  time: string;
   category: string;
   author: string;
   published_date: string;

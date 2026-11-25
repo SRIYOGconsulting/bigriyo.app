@@ -41,3 +41,38 @@ export const countryCodes: Record<string, ValidationRule> = {
   Belize: { dialCode: "501", numLength: 7, numPattern: /^[2-8]\d{6}$/ },
   Benin: { dialCode: "229", numLength: 8, numPattern: /^[2-9]\d{7}$/ }
 };
+
+export const contactInformation = [
+  { id: 1, title: "Email", image: "/icons/email.svg", info: "bigriyo@sriyog.com" },
+  { id: 2, title: "Phone", image: "/icons/phone.svg", info: "+977 985-2024365" },
+  { id: 3, title: "Website", image: "/icons/web.svg", info: "www.bigriyo.app" },
+  { id: 4, title: "Location", image: "/icons/location.svg", info: "Kathmandu, Nepal" }
+];
+
+export const quickContacts = [
+  {
+    name: "Pracas",
+    designation: "CTO",
+    image: "/contact/2.webp",
+    email: "pracas@sriyog.com"
+  },
+  {
+    name: "Prekshya",
+    designation: "Field Supervisor",
+    image: "/contact/3.webp",
+    email: "prekshya@sriyog.com"
+  },
+  {
+    name: "Bijay",
+    designation: " Business Manager",
+    image: "/contact/4.webp",
+    email: "bijay@sriyog.com"
+  }
+];
+
+export const contactCards = [
+  { icon: "/icons/support.svg", title: "Training", desc: "Join our classes to sharpen your skills." },
+  { icon: "/icons/technician.svg", title: "Workshop", desc: "Hands-in IT workshop & seminar." },
+  { icon: "/icons/speaker.svg", title: "Meeting", desc: "Book a Meeting to discuss your needs." },
+  { icon: "/icons/rocket.svg", title: "Internship", desc: "Get experiences in real time projects." }
+];

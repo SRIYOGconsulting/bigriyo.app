@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
-import { AVAILABLE } from "@/constants";
+import { bannerDays } from "@/constants";
 import Image from "next/image";
 
 const DEFAULT_IMAGE = "/roadblock/1.webp";
@@ -47,7 +47,7 @@ const RoadBlock = () => {
     const today = new Date();
     const day = today.getDate();
     const month = today.toLocaleString("en-US", { month: "long" }).toLowerCase();
-    const hasAd = AVAILABLE[month]?.includes(day) ?? false;
+    const hasAd = bannerDays[month]?.includes(day) ?? false;
     const image = hasAd ? `/roadblock/${month}/${day}.webp` : DEFAULT_IMAGE;
 
     setIsAdDay(hasAd);

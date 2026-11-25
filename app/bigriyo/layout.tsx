@@ -4,7 +4,7 @@ interface ServiceLayoutProps {
   children: React.ReactNode;
 }
 
-const ServiceLayout = ({ children }: ServiceLayoutProps) => {
+const ServiceLayout: React.FC<ServiceLayoutProps> = ({ children }) => {
   return (
     <>
       <Ribbon name="Our Services" showFontSize={false} />

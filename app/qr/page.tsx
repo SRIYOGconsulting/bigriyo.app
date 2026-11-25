@@ -1,4 +1,4 @@
-import { qrCardData } from "@/data";
+import { qrCardData } from "@/constants";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
 import Image from "next/image";

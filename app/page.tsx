@@ -1,11 +1,12 @@
 import { testimonials } from "@/data/testimonial";
-import { blogs, features, partners, serviceList } from "@/data";
+import { features, partners } from "@/constants";
 import TestimonialItem from "@/components/testimonials/TestimonialItem";
 import ServiceItem from "@/components/bigriyo/ServiceItem";
 import HeroBackground from "@/components/home/HeroBackground";
 import BlogItem from "@/components/blogs/BlogItem";
 import Image from "next/image";
 import Link from "next/link";
+import { blogs, serviceList } from "@/data";
 
 const Home = () => {
   return (

@@ -1,4 +1,4 @@
-import { teamMembers } from "@/data";
+import { teamMembers } from "@/constants";
 import Ribbon from "@/components/ui/Ribbon";
 import Image from "next/image";
 import Link from "next/link";

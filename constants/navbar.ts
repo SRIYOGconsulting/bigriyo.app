@@ -2,6 +2,7 @@ export const navLinks = [
   { href: "/", title: "Home" },
   { href: "/about", title: "About" },
   { href: "/bigriyo", title: "Services" },
+  { href: "/blogs", title: "Blogs" },
   { href: "/feedback", title: "Feedback" },
   { href: "/team", title: "Team" },
   { href: "/contact", title: "Contact" }

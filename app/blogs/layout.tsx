@@ -4,7 +4,7 @@ interface BlogLayoutProps {
   children: React.ReactNode;
 }
 
-const ServiceLayout = ({ children }: BlogLayoutProps) => {
+const ServiceLayout: React.FC<BlogLayoutProps> = ({ children }) => {
   return (
     <>
       <Ribbon name="Our Blogs" showFontSize={false} />

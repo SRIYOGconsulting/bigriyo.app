@@ -1,24 +1,82 @@
 import type { Metadata } from "next";
 import { blogs } from "@/data";
+import { Blog } from "@/types";
 import BlogItem from "@/components/blogs/BlogItem";
 import Heading from "@/components/ui/Heading";
+import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Our Blogs | BIGRIYO",
   description: "Browse our complete list of blogs."
 };
 
+interface FeaturedBlogProps {
+  blog: Blog;
+  head: boolean;
+}
+
+const FeaturedBlog: React.FC<FeaturedBlogProps> = ({ blog, head }) => {
+  return (
+    <section
+      className={`${head ? "" : "border border-border p-4 rounded-xl"} group flex flex-col justify-between gap-4`}>
+      <div className="relative h-72 lg:h-96 w-full">
+        <Image fill src={blog.image} alt={blog.title} sizes="1200px" className="object-cover aspect-video rounded-xl" />
+      </div>
+
+      <div className="flex items-center justify-between gap-2">
+        <div className={`${head ? "md:gap-2" : "lg:gap-2"} flex items-center gap-1`}>
+          <div className="flex items-center gap-1">
+            <Image width={24} height={24} src="/icons/user.svg" alt="user" />
+            <span className={`${head ? "md:text-base md:font-medium" : "lg:text-base lg:font-medium"} text-sm`}>
+              {blog.author}
+            </span>
+          </div>
+          <span>•</span>
+          <span className="text-xs text-muted-foreground">{blog.published_date}</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <Image width={16} height={16} src="/icons/clock.svg" alt="clock" />
+          <span className="text-xs text-muted-foreground">{blog.time}</span>
+        </div>
+      </div>
+
+      <h2 className="text-xl font-bold leading-snug line-clamp-2">{blog.title}</h2>
+      <p className={`${head ? "md:hidden" : ""} leading-relaxed text-sm`}>{blog.summary}</p>
+      <p className={`${head ? "md:line-clamp-3" : ""} leading-relaxed text-sm hidden`}>
+        {blog.content[0].paragraphs.join(" ")}
+      </p>
+      <p className="flex">
+        <Link
+          href={`/blogs/${blog.slug}`}
+          className={`${head ? "" : "w-full"} px-5 py-3 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground`}>
+          Read More -&gt;
+        </Link>
+      </p>
+    </section>
+  );
+};
+
 const Blogs = () => {
+  const [headBlog, featuredFirst, featuredSecond, ...blogList] = blogs;
+
   return (
     <section className="my-4 lg:my-12">
       <Heading
         heading="Tech Insights & Repair Guides"
         subHeading="Expert maintenance tips, hardware advice, and news from Kathmandu’s trusted repair service center."
       />
+      <FeaturedBlog blog={headBlog} head={true} />
 
-      {/* Blog Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
-        {blogs.map((blog) => (
+      <h3 className="font-bold text-2xl mt-8 mb-4">Featured Blogs</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {[featuredFirst, featuredSecond].map((blog) => (
+          <FeaturedBlog key={blog.id} blog={blog} head={false} />
+        ))}
+      </div>
+      <h3 className="font-semibold uppercase text-sm mt-8 mb-4">Explore More Blogs</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {blogList.map((blog) => (
           <BlogItem key={blog.id} blog={blog} />
         ))}
       </div>

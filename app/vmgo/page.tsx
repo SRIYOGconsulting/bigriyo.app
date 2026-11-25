@@ -1,6 +1,6 @@
 import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
-import { sectionsData } from "@/data";
+import { sectionsData } from "@/constants";
 import { Metadata } from "next";
 import Image from "next/image";
 
@@ -19,7 +19,7 @@ interface VmgoSectionProps {
 
 const VmgoSection: React.FC<VmgoSectionProps> = ({ title, items, imageSrc, imageAlt, imageOnLeft = true }) => {
   const imageContainer = (
-    <div className="hidden lg:flex items-center justify-center shrink-0 bg-foreground/30 w-56 h-56 p-8 rounded-xl">
+    <div className="hidden lg:flex items-center justify-center shrink-0 bg-secondary/50 border-2 border-secondary/20 w-56 h-56 p-8 rounded-xl">
       <Image height={800} width={800} src={imageSrc} alt={imageAlt} className="w-full h-full" />
     </div>
   );

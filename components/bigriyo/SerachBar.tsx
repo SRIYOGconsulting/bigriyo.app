@@ -10,7 +10,7 @@ interface ServiceSearchBarProps {
   initialQuery: string;
 }
 
-const ServiceSearchBar = ({ initialQuery }: ServiceSearchBarProps) => {
+const ServiceSearchBar: React.FC<ServiceSearchBarProps> = ({ initialQuery }) => {
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [debouncedQuery, setDebouncedQuery] = useState(initialQuery);
   const [showSuggestions, setShowSuggestions] = useState(false);
