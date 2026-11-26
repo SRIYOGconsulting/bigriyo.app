@@ -108,6 +108,9 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ className }) => {
                 Post Review
               </button>
             </div>
+            <footer className="text-xs text-muted-foreground text-center mt-4">
+              Please do not submit passwords or sensitive information through this form.
+            </footer>
           </form>
         </>
       ) : (

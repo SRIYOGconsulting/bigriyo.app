@@ -7,7 +7,7 @@ interface TestimonialCardProps {
 
 const TestimonialItem: React.FC<TestimonialCardProps> = ({ testimonial }) => {
   return (
-    <div className="relative bg-muted rounded-2xl shadow-md text-center p-4 flex flex-col items-center h-full transition-shadow duration-300 hover:shadow-lg">
+    <div className="relative bg-card rounded-2xl shadow-md text-center p-4 flex flex-col items-center h-full transition-shadow duration-300 hover:shadow-lg">
       <span className="absolute top-4 left-4 text-3xl text-secondary font-bold">"</span>
       <div className="relative w-48 h-48 rounded-full overflow-hidden shrink-0 mb-2 mt-4">
         <Image

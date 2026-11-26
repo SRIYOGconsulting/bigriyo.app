@@ -98,14 +98,14 @@ const GalleryClient = () => {
       <section className="space-y-8">
         <GallerySection heading="Featured Services" items={galleryItems.slice(0, 6)} onSelectItem={handleSelectItem} />
         <GallerySection
-          heading="All-time Favorite Services"
+          heading="Popular Services"
           items={galleryItems.slice(6, 12)}
           className="mt-12"
           onSelectItem={handleSelectItem}
         />
         <GallerySection
-          heading="Latest Services"
-          items={galleryItems.slice(12, 18)}
+          heading="General Services"
+          items={galleryItems.slice(12)}
           className="mt-12"
           onSelectItem={handleSelectItem}
         />

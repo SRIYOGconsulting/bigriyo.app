@@ -27,7 +27,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
             </div>
           </div>
 
-          <p className="font-semibold leading-relaxed mt-4">
+          <p className="text-lg font-semibold leading-relaxed mt-4">
             Connecting you with reliable, vetted, and skilled repair professionals across Nepal.
           </p>
 

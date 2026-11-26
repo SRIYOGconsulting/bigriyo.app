@@ -25,6 +25,7 @@ const BlogItem: React.FC<BlogItemProps> = ({ blog }) => (
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover"
         />
+        <div className="pointer-events-none hidden dark:block absolute inset-0 bg-black/30" />
       </div>
       <div className="flex items-center justify-between gap-2 mt-4">
         <div className="flex flex-wrap gap-2">

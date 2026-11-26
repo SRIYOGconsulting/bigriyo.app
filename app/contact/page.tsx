@@ -22,13 +22,23 @@ const Contact = () => {
           subHeading="Contact Us & Relay Your Queries via the form or quick contacts below. Please check the FAQ page as well."
         />
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="space-y-6">
-            <h3 className="text-3xl md:text-4xl font-black">Contact Information</h3>
+          <div className="relative h-96 lg:h-144 rounded-lg lg:order-2">
+            <Image
+              fill
+              src="/contact/1.webp"
+              alt="Repair Center Workshop"
+              sizes="800px"
+              className="w-full h-auto object-cover rounded-lg"
+            />
+            <div className="pointer-events-none hidden dark:block absolute inset-0 bg-black/50" />
+          </div>
+          <div className="space-y-6 lg:order-1">
+            <h3 className="hidden md:block text-4xl font-black">Contact Information</h3>
             <p className="leading-relaxed font-medium text-lg">
               If you have any questions or need further assistance, please feel free to reach out to us. We are
               committed to providing you with the best service and support. Your satisfaction is our priority.
             </p>
-            <div className="space-y-4">
+            <div className="grid md:grid-cols-2 lg:grid-cols-1 gap-6">
               {contactInformation.map((contactInfo) => (
                 <div key={contactInfo.id} className="flex items-center gap-4">
                   <div className="bg-secondary/80 rounded-full w-12 h-12 p-3">
@@ -47,45 +57,43 @@ const Contact = () => {
                 </div>
               ))}
             </div>
-            <div className="flex items-center gap-2">
-              <Link
-                href="https://wa.me/9779852024365"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-3 bg-primary text-primary-foreground rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
-                <Image width={24} height={24} src="/icons/whatsapp.svg" alt="WhatsApp" />
-                <span className="text-md font-semibold">Chat on WhatsApp</span>
-              </Link>
+            <div className="flex flex-wrap items-center gap-2">
               <Link
                 href="tel:+9779852024365"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-5 py-3 bg-primary text-primary-foreground rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
                 <Image width={24} height={24} src="/icons/phone.svg" alt="Phone" />
-                <span className="text-md font-semibold">Direct Call</span>
+                <span className="text-sm md:text-md font-semibold">Direct Call</span>
+              </Link>
+              <Link
+                href="https://wa.me/9779852024365"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-5 py-3 bg-primary text-primary-foreground rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+                <Image width={24} height={24} src="/icons/whatsapp.svg" alt="WhatsApp" />
+                <span className="text-sm md:text-md font-semibold">Chat on WhatsApp</span>
               </Link>
             </div>
           </div>
-          <div className="rounded-lg">
-            <Image
-              src="/contact/1.webp"
-              alt="Repair Center Workshop"
-              width={800}
-              height={800}
-              className="block w-full lg:w-4/5 lg:ml-auto h-auto object-cover rounded-lg lg:aspect-square"
-            />
-          </div>
         </section>
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-4 lg:mt-12">
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
           <div className="space-y-6">
             <div className="border border-border rounded-lg p-6">
-              <h2 className="text-2xl font-bold mb-3">Welcome to SRIYOG Consulting!</h2>
+              <h2 className="text-2xl font-bold mb-3">Our Location</h2>
               <p className=" text-sm mb-4">
-                BIGRIYO is one of the initiatives of SRIYOG Consulting! We're located at Kamalpokhari, Kathmandu, Nepal,
+                BIGRIYO is one of the initiatives of SRIYOG Consulting! We're located at Kamalpokhari, Kathmandu,
                 providing more than professional repairing services.
               </p>
-              <div className="rounded-lg overflow-hidden border border-border h-64 md:h-96 mb-3">
-                <iframe src={ENV.site.location.url} width="100%" height="100%"></iframe>
+              <div className="relative rounded-lg overflow-hidden border border-border h-64 md:h-96 mb-3">
+                <iframe
+                  src={ENV.site.location.url}
+                  title="Location map"
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                <div className="pointer-events-none hidden dark:block absolute inset-0 bg-black/50" />
               </div>
               <Link
                 href={ENV.site.location.direction}
@@ -98,12 +106,18 @@ const Contact = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {contactCards.map((card, index) => (
                 <div key={index} className="flex items-center gap-4 rounded-lg p-3 md:p-6 border border-border">
-                  <div className="bg-secondary rounded-lg p-4 shrink-0">
-                    <Image width={36} height={36} src={card.icon} alt={card.title} />
+                  <div className="bg-secondary rounded-lg p-3 shrink-0">
+                    <Image
+                      width={36}
+                      height={36}
+                      src={card.icon}
+                      alt={card.title}
+                      className="w-6 h-6 md:w-12 md:h-12"
+                    />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold">{card.title}</h3>
-                    <p className="text-sm">{card.desc}</p>
+                    <h3 className="text-md md:text-lg font-bold">{card.title}</h3>
+                    <p className="text-sm text-muted-foreground">{card.desc}</p>
                   </div>
                 </div>
               ))}
@@ -111,30 +125,36 @@ const Contact = () => {
           </div>
           <ContactForm />
         </section>
-        <section className="text-center mt-8 mb-4 lg:my-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold mb-4 lg:mb-12">Quick Contact</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        <section className="mt-8 mb-4 lg:my-12">
+          <h2 className="text-3xl md:text-4xl font-extrabold mb-4 lg:mb-12 text-center">Quick Contact</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-4 lg:gap-12">
             {quickContacts.map((contact, index) => (
-              <div key={index} className="rounded-lg text-center p-3 md:p-6 border-2 border-secondary/50 shadow-md">
-                <Image
-                  width={144}
-                  height={144}
-                  src={contact.image}
-                  alt={contact.name}
-                  className="w-48 lg:w-56 h-48 lg:h-56 mx-auto rounded-full object-cover"
-                />
-                <h3 className="text-2xl mt-2">{contact.name}</h3>
-                <p className=" text-base mb-6">{contact.designation}</p>
+              <div
+                key={index}
+                className="flex md:flex-col items-center justify-between gap-2 rounded-lg p-3 md:p-6 border-2 border-border shadow-md">
+                <div className="flex md:flex-col items-center gap-2">
+                  <Image
+                    width={144}
+                    height={144}
+                    src={contact.image}
+                    alt={contact.name}
+                    className="w-16 md:w-32 lg:w-56 h-16 md:h-32 lg:h-56 md:mx-auto rounded-full object-cover"
+                  />
+                  <div className="md:text-center">
+                    <h3 className="text-lg lg:text-2xl font-medium">{contact.name}</h3>
+                    <p className="text-sm lg:text-base text-muted-foreground">{contact.designation}</p>
+                  </div>
+                </div>
                 <Link
                   href={`mailto:${contact.email}`}
-                  className="rounded-lg bg-secondary border-2 border-border px-6 py-3 text-sm font-semibold text-secondary-foreground shadow-md transition-colors hover:bg-secondary/90">
+                  className="rounded-lg bg-secondary border-2 border-border px-5 py-3 text-sm font-semibold text-secondary-foreground shadow-md transition-colors hover:bg-secondary/90">
                   Email
                 </Link>
               </div>
             ))}
           </div>
         </section>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 mt-8 rounded-lg bg-secondary text-secondary-foreground shadow-md">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 rounded-lg bg-secondary text-secondary-foreground shadow-md">
           <div className="space-y-2 text-center md:text-left">
             <h3 className="text-xl md:text-2xl font-semibold">Check the FAQ Page?</h3>
             <p className="text-sm md:text-base leading-relaxed">

@@ -14,8 +14,8 @@ const Gallery = () => {
       <Ribbon name="Gallery" showFontSize={false} />
       <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
         <Heading
-          heading="Discover Our Highlights & Services"
-          subHeading="Specialized Repair and Maintenance Solutions"
+          heading="Our Highlights & Services"
+          subHeading="Explore our curated collection of repairing projects and service collections across Nepal."
         />
         <GalleryClient />
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 mt-8 rounded-lg bg-secondary text-secondary-foreground">

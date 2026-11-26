@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import AppLogo from "../ui/AppLogo";
+import useAuth from "@/context/Auth";
 
 type MobileDrawerProps = {
   isOpen: boolean;
@@ -15,6 +16,8 @@ type MobileDrawerProps = {
 
 const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, toggleTheme }) => {
   const closeDrawer = () => setIsOpen(false);
+
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -99,12 +102,23 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
                 className="flex items-center justify-center border-2 border-secondary w-full bg-secondary text-secondary-foreground font-medium px-4 py-2.5 rounded-lg hover:opacity-90 transition-opacity">
                 Book a Service
               </Link>
-              <Link
-                href="/login"
-                onClick={closeDrawer}
-                className="flex items-center justify-center border-2 text-secondary border-secondary py-2.5 w-full px-4 rounded-lg hover:text-white dark:text-foreground hover:bg-secondary transition-all">
-                Vendor Login
-              </Link>
+              {user ? (
+                <button
+                  onClick={() => {
+                    closeDrawer();
+                    logout();
+                  }}
+                  className="flex items-center justify-center border-2 text-secondary border-secondary py-2.5 w-full px-4 rounded-lg hover:text-white dark:text-foreground hover:bg-secondary transition-all">
+                  Logout Profile
+                </button>
+              ) : (
+                <Link
+                  href="/login"
+                  onClick={closeDrawer}
+                  className="flex items-center justify-center border-2 text-secondary border-secondary py-2.5 w-full px-4 rounded-lg hover:text-white dark:text-foreground hover:bg-secondary transition-all">
+                  Vendor Login
+                </Link>
+              )}
             </div>
           </nav>
 

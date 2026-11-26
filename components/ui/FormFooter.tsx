@@ -33,6 +33,10 @@ const FormFooter: React.FC<FormFooterProps> = ({ disabled, className = "", handl
           Submit
         </button>
       </div>
+
+      <footer className="text-xs text-muted-foreground text-center mt-4 lg:mt-12">
+        Please do not submit passwords or sensitive information through this form.
+      </footer>
     </div>
   );
 };

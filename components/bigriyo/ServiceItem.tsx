@@ -18,6 +18,7 @@ const ServiceItem: React.FC<ServiceItemProps> = ({ service }) => {
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover"
         />
+        <div className="pointer-events-none hidden dark:block absolute inset-0 bg-black/30" />
       </div>
       <div className="my-4">
         <h3 className="text-lg font-semibold">{service.name}</h3>

@@ -19,7 +19,7 @@ const HeroBackground = () => {
           key={heroImage.id}
           className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === index ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
           <Image src={heroImage.image} alt="BIGRIYO" fill className="object-cover object-center" sizes="100vw" />
-          <div className="absolute inset-0 bg-black/50" />
+          <div className="absolute inset-0 bg-black/50 dark:bg-black/70 transition-colors" />
         </div>
       ))}
     </div>

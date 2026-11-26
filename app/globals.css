@@ -13,21 +13,21 @@
   --color-failure-foreground: #f7f8f9;
   --color-background: #f8fafc;
   --color-foreground: #334155;
-  --color-card: #ffffff;
+  --color-card: #e2e8f0;
   --color-card-foreground: #334155;
-  --color-muted: #e2e8f0;
+  --color-muted: #c2c8d0;
   --color-muted-foreground: #64748b;
-  --color-border: #e2e8f0;
+  --color-border: #d2d8e0;
 }
 
 .dark {
   --color-background: #171615;
   --color-foreground: #e5e3e0;
-  --color-card: #222120;
+  --color-card: #222127;
   --color-card-foreground: #e5e3e0;
-  --color-muted: #302e2c;
+  --color-muted: #404448;
   --color-muted-foreground: #999591;
-  --color-border: #383533;
+  --color-border: #484543;
 }
 
 @keyframes phone-ring {
