@@ -20,10 +20,10 @@ export const countries = [
 ] as const;
 
 export const contactInformation = [
-  { id: 1, title: "Email", image: "/icons/email.svg", info: "bigriyo@sriyog.com" },
-  { id: 2, title: "Phone", image: "/icons/phone.svg", info: "+977 985-2024365" },
-  { id: 3, title: "Website", image: "/icons/web.svg", info: "www.bigriyo.app" },
-  { id: 4, title: "Location", image: "/icons/location.svg", info: "Kathmandu, Nepal" }
+  { id: 1, title: "Email", href: "mailto:bigriyo@sriyog.com", image: "/icons/email.svg", info: "bigriyo@sriyog.com" },
+  { id: 3, title: "Website", href: "https://sriyog.com", image: "/icons/web.svg", info: "www.sriyog.com" },
+  { id: 2, title: "Phone", href: "tel:+9779852024365", image: "/icons/phone.svg", info: "+977 985-2024365" },
+  { id: 4, title: "Location", href: "/location", image: "/icons/location.svg", info: "Kathmandu, Nepal" }
 ];
 
 export const quickContacts = [

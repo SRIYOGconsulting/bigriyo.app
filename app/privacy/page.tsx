@@ -1,7 +1,6 @@
 import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | BIGRIYO",
@@ -23,12 +22,9 @@ const PrivacyPolicy = () => {
           </p>
 
           <p className="leading-relaxed">
-            BIGRIYO (also referred to as "us", "we" or "our") operates the{" "}
-            <Link href="https://www.sriyog.com" className="text-primary underline">
-              www.sriyog.com
-            </Link>{" "}
-            website and mobile application (the “Service”). This Privacy Policy explains how we collect, use, and
-            disclose personal data when you use our Service.
+            SRIYOG (also referred to as "us", "we" or "our") operates the bigriyo.app website and mobile application
+            (the “Service”). This Privacy Policy explains how we collect, use, and disclose personal data when you use
+            our Service.
           </p>
 
           <p className="leading-relaxed">
@@ -36,7 +32,6 @@ const PrivacyPolicy = () => {
             Policy. Any terms used here have the same meaning as in our Terms & Conditions unless specified otherwise.
           </p>
 
-          {/* SECTION 1 */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Use and Collection of Information</h2>
             <p className="leading-relaxed">
@@ -44,7 +39,6 @@ const PrivacyPolicy = () => {
             </p>
           </div>
 
-          {/* SECTION 2 */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Types of Data Collected</h2>
 
@@ -69,7 +63,6 @@ const PrivacyPolicy = () => {
             </p>
           </div>
 
-          {/* SECTION 3 */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Tracking & Cookies Data</h2>
             <p className="leading-relaxed">
@@ -84,7 +77,6 @@ const PrivacyPolicy = () => {
             </ul>
           </div>
 
-          {/* SECTION 4 */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Use of Data</h2>
             <ul className="list-disc list-inside space-y-1">
@@ -97,7 +89,6 @@ const PrivacyPolicy = () => {
             </ul>
           </div>
 
-          {/* SECTION 5 */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Transfer of Data</h2>
             <p className="leading-relaxed">
@@ -106,7 +97,6 @@ const PrivacyPolicy = () => {
             </p>
           </div>
 
-          {/* SECTION 6 */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Disclosure of Data</h2>
             <p className="leading-relaxed">We may disclose your data in good faith to:</p>
@@ -119,7 +109,6 @@ const PrivacyPolicy = () => {
             </ul>
           </div>
 
-          {/* SECTION 7 */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Security of Data</h2>
             <p className="leading-relaxed">
@@ -128,7 +117,6 @@ const PrivacyPolicy = () => {
             </p>
           </div>
 
-          {/* SECTION 8 */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Service Providers</h2>
             <p className="leading-relaxed">
@@ -137,7 +125,6 @@ const PrivacyPolicy = () => {
             </p>
           </div>
 
-          {/* SECTION 9 */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Links to Other Sites</h2>
             <p className="leading-relaxed">
@@ -145,7 +132,6 @@ const PrivacyPolicy = () => {
             </p>
           </div>
 
-          {/* SECTION 10 */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Children’s Privacy</h2>
             <p className="leading-relaxed">
@@ -153,7 +139,6 @@ const PrivacyPolicy = () => {
             </p>
           </div>
 
-          {/* SECTION 11 */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Changes to This Privacy Policy</h2>
             <p className="leading-relaxed">
@@ -161,10 +146,10 @@ const PrivacyPolicy = () => {
             </p>
           </div>
 
-          {/* SECTION 12 */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Contact Us</h2>
             <p className="leading-relaxed mb-1">Email: privacy@sriyog.com</p>
+            <p className="leading-relaxed mb-1">Phone: +977 9852024365</p>
             <p className="leading-relaxed">Address: Kamalpokhari, Kathmandu, Nepal</p>
           </div>
         </section>

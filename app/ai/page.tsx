@@ -18,13 +18,11 @@ const AIUsagePolicy = () => {
         />
         <section className="rounded-xl p-6 shadow-md border border-border space-y-6">
           <p className="leading-relaxed">
-            <span className="font-medium">Version:</span> 1.2
-            <br />
-            <span className="font-medium">Effective Date:</span> July 2026
+            <span className="font-medium">Effective Date:</span> 1st June, 2025
           </p>
 
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">1. Purpose</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Purpose</h2>
             <p className="leading-relaxed">
               This policy explains how BIGRIYO designs, develops, and uses Artificial Intelligence (AI) across its
               repair service platform. It ensures AI is used responsibly, securely, and transparently while protecting
@@ -33,7 +31,7 @@ const AIUsagePolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">2. Scope</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Scope</h2>
             <ul className="list-disc list-inside space-y-1">
               <li>Voice-to-text booking</li>
               <li>AI service provider matching</li>
@@ -48,7 +46,7 @@ const AIUsagePolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">3. Guiding Principles</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Guiding Principles</h2>
             <ul className="list-disc list-inside space-y-1">
               <li>Human oversight over AI decisions</li>
               <li>Transparency when AI is used</li>
@@ -59,7 +57,7 @@ const AIUsagePolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">4. Acceptable Use</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Acceptable Use</h2>
             <p className="leading-relaxed mb-2">AI may be used to:</p>
             <ul className="list-disc list-inside space-y-1 mb-4">
               <li>Recommend services</li>
@@ -77,7 +75,7 @@ const AIUsagePolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">5. AI Features</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">AI Features</h2>
             <ul className="list-disc list-inside space-y-1">
               <li>Voice-to-Text Booking</li>
               <li>Smart Service Matching</li>
@@ -92,7 +90,7 @@ const AIUsagePolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">6. Human Oversight</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Human Oversight</h2>
             <p className="leading-relaxed">
               Important decisions such as account suspension, payment processing, and worker deactivation always require
               human review.
@@ -100,7 +98,7 @@ const AIUsagePolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">7. Data Privacy</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Data Privacy</h2>
             <p className="leading-relaxed">
               BIGRIYO protects personal information in accordance with Nepal's privacy laws. Voice recordings, location
               data, and personal information are processed securely and only for the intended purpose.
@@ -108,7 +106,7 @@ const AIUsagePolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">8. Quality Assurance</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Quality Assurance</h2>
             <p className="leading-relaxed">
               AI systems are regularly tested for accuracy, fairness, security, and performance. Any issues are reviewed
               and corrected before deployment.
@@ -116,7 +114,7 @@ const AIUsagePolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">9. Policy Updates</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Policy Updates</h2>
             <p className="leading-relaxed">
               This policy may be updated as AI technologies evolve. The latest version will always be available on the
               BIGRIYO website.
@@ -124,10 +122,10 @@ const AIUsagePolicy = () => {
           </div>
 
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">10. Contact</h2>
-            <p className="leading-relaxed">
-              If you have any questions regarding this AI Usage Policy, please contact BIGRIYO Customer Support.
-            </p>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Contact Us</h2>
+            <p className="leading-relaxed mb-1">Email: support@sriyog.com</p>
+            <p className="leading-relaxed mb-1">Phone: +977 9852024365</p>
+            <p className="leading-relaxed">Address: Kamalpokhari, Kathmandu, Nepal</p>
           </div>
         </section>
       </div>

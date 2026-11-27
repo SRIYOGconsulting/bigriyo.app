@@ -1,7 +1,6 @@
 import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Disclaimer | BIGRIYO",
@@ -11,14 +10,11 @@ export const metadata: Metadata = {
 const Disclaimer = () => {
   return (
     <>
-      {/* Header / Ribbon */}
       <Ribbon name="Disclaimer" showFontSize={true} />
-
-      {/* Content */}
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
         <Heading
           heading="Our Disclaimer"
-          subHeading="Please read our Disclaimer carefully before using BIGRIYO or any of our services or anything operated by us."
+          subHeading="Please read this Disclaimer carefully before using BIGRIYO or any of our services operated by SRIYOG."
         />
         <section className="rounded-xl p-6 shadow-md border border-border space-y-6">
           <p className="leading-relaxed">
@@ -26,152 +22,150 @@ const Disclaimer = () => {
           </p>
 
           <p className="leading-relaxed">
-            BIGRIYO (also referred to as “us”, “we” or “our”) operates the{" "}
-            <Link href="https://www.sriyog.com" className="text-primary underline">
-              sriyog.com
-            </Link>{" "}
-            website and mobile application (the “Service”). This Privacy Policy describes our policies regarding the
-            collection, use, and disclosure of personal data while using the Service.
+            The information and services provided by SRIYOG (“us”, “we”, or “our”) on the bigriyo.app website and mobile
+            application (the “Service”) are for general informational and service-connection purposes only. All
+            information on the Service is provided in good faith; however, we make no representation or warranty of any
+            kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or
+            completeness of any information or service listing on the platform.
           </p>
 
           <p className="leading-relaxed">
-            By using bigriyo.app, you agree to the collection and use of information as described in this Privacy
-            Policy. Terms defined here have the same meaning as in our Terms & Conditions unless otherwise redefined.
+            Under no circumstance shall SRIYOG or BIGRIYO have any liability to you for any loss or damage of any kind
+            incurred as a result of the use of the Service or reliance on any information provided on the platform. Your
+            use of the Service and your reliance on any information or service provider is solely at your own risk.
           </p>
 
-          {/* Section: Uses and Collection of Information */}
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">Uses and Collection of Information</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Platform Role & Third-Party Professionals</h2>
             <p className="leading-relaxed">
-              We collect different types of information for various purposes to improve our services for you.
+              BIGRIYO acts strictly as a digital marketplace and connector between users seeking repair, maintenance, or
+              skilled services and independent service providers (“Professionals”). We do not directly employ these
+              individuals, nor do we supervise, direct, or control their day-to-day work.
             </p>
           </div>
 
-          {/* Section: Types of Collected Data */}
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">Types of Collected Data</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">No Warranty on Services Rendered</h2>
 
-            <h3 className="text-lg font-medium text-secondary/80 mt-3">Personal Information</h3>
+            <h3 className="text-lg font-medium text-secondary/80 mt-3">Quality and Conduct</h3>
             <p className="leading-relaxed">
-              To create your identity, you may provide personally identifiable information that we use to analyze and
-              improve our services, including for marketing purposes. This includes:
+              While we strive to onboard reliable professionals, BIGRIYO does not guarantee or warrant the quality,
+              safety, legality, or timeliness of the services provided by third-party professionals. Any disputes,
+              damages, or claims arising out of services performed are strictly between you and the service provider,
+              including matters related to:
             </p>
             <ul className="list-disc list-inside space-y-1">
-              <li>Mobile Number</li>
-              <li>Email Address</li>
-              <li>First Name and Last Name</li>
-              <li>Address, Province, City</li>
-              <li>Cookies and Usage Data</li>
-              <li>Skills and Expertise</li>
+              <li>Workmanship, repair outcomes, and technical accuracy</li>
+              <li>Pricing negotiations, estimates, and final billing</li>
+              <li>Property damage or personal injury during service execution</li>
+              <li>Availability, punctuality, and cancellations</li>
+              <li>Licensing, certifications, and local regulatory compliance</li>
+              <li>Warranties or guarantees on spare parts and materials</li>
             </ul>
 
-            <h3 className="text-lg font-medium text-secondary/80 mt-4">Usage Information</h3>
+            <h3 className="text-lg font-medium text-secondary/80 mt-4">User Verification</h3>
             <p className="leading-relaxed">
-              We may collect Usage Data, including IP address, browser details, pages visited, time spent, engagements,
-              and unique device identifiers (UDIDs).
+              Users are encouraged to exercise due diligence, verify credentials, and agree upon terms and pricing
+              directly with the service provider before allowing work to commence.
             </p>
           </div>
 
-          {/* Section: Tracking and Cookies Data */}
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">Tracking and Cookies Data</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">External Links Disclaimer</h2>
             <p className="leading-relaxed">
-              We use cookies and similar tracking technologies to track activity and store certain information. Cookies
-              may include anonymous unique identifiers. You can refuse cookies via your browser, but some services may
-              not function properly.
+              The Service may contain links to external websites or third-party content that are not provided,
+              maintained, or in any way affiliated with BIGRIYO or SRIYOG. We do not guarantee the accuracy, relevance,
+              timeliness, or completeness of any information on these external websites.
             </p>
 
-            <h3 className="text-lg font-medium text-secondary/80 mt-4">Examples of Cookies</h3>
+            <h3 className="text-lg font-medium text-secondary/80 mt-4">Third-Party Integrations</h3>
             <ul className="list-disc list-inside space-y-1">
-              <li>Session Cookies – used to operate our services</li>
-              <li>Preference Cookies – used to remember preferences and settings</li>
-              <li>Security Cookies – used for security purposes</li>
-            </ul>
-          </div>
-
-          {/* Section: Uses of Data */}
-          <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">Uses of Data</h2>
-            <ul className="list-disc list-inside space-y-1">
-              <li>Providing and maintaining the service</li>
-              <li>Notifying you about changes to the service</li>
-              <li>Allowing participation in interactive features</li>
-              <li>Providing customer care and support</li>
-              <li>Providing analysis or valuable information to improve the service</li>
-              <li>Monitoring service usage</li>
-              <li>Detecting, preventing, and addressing technical issues</li>
+              <li>Payment Gateways – processed independently by third-party financial providers</li>
+              <li>Map & Location Services – subject to third-party mapping data accuracy</li>
+              <li>External Advertisements – we do not endorse advertised third-party products or services</li>
             </ul>
           </div>
 
-          {/* Section: Transfer of Data */}
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">Transfer of Data</h2>
-            <p className="leading-relaxed">
-              Your information may be transferred and maintained on servers. By submitting data, you consent to its
-              transfer to servers in Nepal. We take necessary steps to ensure data security.
-            </p>
-          </div>
-
-          {/* Section: Disclosure of Data */}
-          <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">Disclosure of Data</h2>
-            <p className="leading-relaxed">BIGRIYO may disclose your data in good faith to:</p>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Limitation of Liability</h2>
             <ul className="list-disc list-inside space-y-1">
-              <li>Comply with legal obligations</li>
-              <li>Protect and defend the rights or property of BIGRIYO</li>
-              <li>Prevent or investigate possible wrongdoing in connection with the Service</li>
-              <li>Protect the personal safety of users or the public</li>
-              <li>Protect against legal liability</li>
+              <li>Direct, indirect, incidental, or consequential damages resulting from platform use</li>
+              <li>Service interruptions, technical glitches, or temporary platform unavailability</li>
+              <li>Errors, omissions, or inaccuracies in user-generated profiles or listings</li>
+              <li>Unauthorized access to or alteration of user transmissions or content</li>
+              <li>Delays or failures in performance resulting from causes beyond our reasonable control</li>
+              <li>Financial loss arising from off-platform agreements between users and professionals</li>
+              <li>Reliance on ratings, reviews, or user-submitted feedback</li>
             </ul>
           </div>
 
-          {/* Section: Security of Data */}
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">Security of Data</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Professional Advice Disclaimer</h2>
             <p className="leading-relaxed">
-              While we work to protect your data, no method of online transmission or electronic storage is 100% secure.
+              The Service cannot and does not contain certified engineering, legal, or safety advice. Any technical or
+              maintenance information provided on bigriyo.app is for general informational purposes only and is not a
+              substitute for professional on-site inspection.
             </p>
           </div>
 
-          {/* Section: Service Providers */}
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">Service Providers</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">User-Generated Content & Reviews</h2>
             <p className="leading-relaxed">
-              Third-party companies and individuals may provide services on our behalf. They may access personal data
-              but are obligated not to misuse it.
+              BIGRIYO is not responsible for content posted by users or service providers, including:
+            </p>
+            <ul className="list-disc list-inside space-y-1">
+              <li>Reviews, ratings, and testimonials submitted by customers</li>
+              <li>Claims of expertise, experience, or skills listed by professionals</li>
+              <li>Photos, descriptions, or pricing estimates uploaded to profiles</li>
+              <li>Comments or communications exchanged between platform users</li>
+              <li>Accuracy of user-submitted contact and location details</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Service Availability</h2>
+            <p className="leading-relaxed">
+              We do not warrant that the Service will be uninterrupted, timely, secure, or error-free, or that any
+              defects in the platform will be corrected immediately.
             </p>
           </div>
 
-          {/* Section: Other Sites */}
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">Other Sites</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Fair Use & Intellectual Property</h2>
             <p className="leading-relaxed">
-              Our Service may contain links to third-party websites. We are not responsible for their content, privacy
-              policies, or practices.
+              All trademarks, logos, and brand assets displayed on BIGRIYO belong to SRIYOG or their respective owners.
+              Unauthorized use, reproduction, or distribution of platform content is strictly prohibited.
             </p>
           </div>
 
-          {/* Section: Children’s Privacy */}
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">Children’s Privacy</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Governing Law</h2>
             <p className="leading-relaxed">
-              We do not knowingly collect personal data from anyone under 18. If discovered, we will remove such data.
+              This Disclaimer shall be governed and construed in accordance with the laws of Nepal, without regard to
+              its conflict of law provisions.
             </p>
           </div>
 
-          {/* Section: Changes to This Privacy Policy */}
           <div>
-            <h2 className="text-2xl font-semibold text-secondary mb-2">Changes to This Privacy Policy</h2>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Consent</h2>
             <p className="leading-relaxed">
-              We may update this Privacy Policy and will notify you via email or prominent notice before changes take
-              effect. The updated effective date will also be posted.
+              By using our website or mobile application, you hereby consent to our Disclaimer and agree to its terms.
             </p>
           </div>
 
-          {/* Section: Contact Us */}
+          <div>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Changes to This Disclaimer</h2>
+            <p className="leading-relaxed">
+              We reserve the right to amend or update this Disclaimer at any time without prior notice. Any changes will
+              be posted on this page with an updated effective date.
+            </p>
+          </div>
+
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Contact Us</h2>
-            <p className="leading-relaxed">Email: privacy@sriyog.com</p>
+            <p className="leading-relaxed mb-1">Email: privacy@sriyog.com</p>
+            <p className="leading-relaxed mb-1">Phone: +977 9852024365</p>
+            <p className="leading-relaxed">Address: Kamalpokhari, Kathmandu, Nepal</p>
           </div>
         </section>
       </div>

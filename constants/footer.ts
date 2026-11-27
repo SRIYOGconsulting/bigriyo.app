@@ -80,6 +80,11 @@ export const footSocialLinks = [
     alt: "Tiktok"
   },
   {
+    href: "https://sriyog.com",
+    src: "/icons/site.svg",
+    alt: "SRIYOG"
+  },
+  {
     href: "https://x.com",
     src: "/icons/x.svg",
     alt: "X"
@@ -92,7 +97,7 @@ export const footSocialLinks = [
   {
     href: "https://youtube.com",
     src: "/icons/youtube.svg",
-    alt: "YouTube"
+    alt: "Youtube"
   },
   {
     href: "https://trello.com",

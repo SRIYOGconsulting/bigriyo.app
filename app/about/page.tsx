@@ -18,16 +18,18 @@ interface AboutCardProps {
 
 const AboutCard: React.FC<AboutCardProps> = ({ title, image, desc }) => {
   return (
-    <div className="bg-muted rounded-lg p-4 md:p-6 border-2 border-border hover:shadow-lg transition-shadow duration-300">
+    <div className="flex flex-col md:flex-row lg:flex-col items-center gap-2 md:gap-4 bg-secondary text-secondary-foreground rounded-lg p-4 lg:p-6 border-2 border-border shadow-md hover:shadow-lg transition-shadow duration-300">
       <Image
         src={image}
         alt={title}
         width={800}
         height={600}
-        className="w-24 mx-auto h-auto object-contain aspect-square bg-secondary/50 rounded-full p-4 border-2 border-secondary/20"
+        className="w-16 h-16 lg:w-24 lg:h-24 mx-auto object-contain bg-muted/50 rounded-full p-4 border border-border"
       />
-      <h3 className="text-3xl font-bold mt-2 mb-4">{title}</h3>
-      <p className="leading-relaxed">{desc}</p>
+      <div className="md:space-y-2 text-center md:text-left lg:text-center">
+        <h3 className="text-2xl lg:text-3xl font-bold">{title}</h3>
+        <p className="text-sm lg:text-base lg:leading-relaxed">{desc}</p>
+      </div>
     </div>
   );
 };
@@ -39,7 +41,7 @@ const About = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
         <Heading
           heading="About BIGRIYO & Team"
-          subHeading="Learn about the origin and misson of BIGRIYO. Learn who we are and what we do."
+          subHeading="Learn about the origin and misson of BIGRIYO. Realize our motive and mission behind BIGRIYO."
         />
         <div className="space-y-12 md:space-y-16">
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -56,23 +58,23 @@ const About = () => {
               <h3 className="text-3xl lg:text-4xl font-extrabold">
                 Professional Repairing Services in Kathmandu & Beyond
               </h3>
-              <p className="leading-loose">
+              <p className="leading-relaxed lg:leading-loose">
                 <strong>BIGRIYO</strong> is a professional repairing service aggregator based in Kamalpokhari,
                 Kathmandu, Nepal, connecting customers with reliable, skilled, and verified service professionals for a
                 wide range of repair and maintenance needs. Whether you need a repair service at your home, office,
                 business, or any other location, BIGRIYO helps you find the right professional for the job.
               </p>
-              <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left bg-muted rounded-lg p-4 md:p-8">
-                <p className="flex flex-col">
-                  <span className="text-3xl font-black tracking-wide">10+</span>
+              <div className="flex flex-col md:flex-row items-center justify-between gap-1 md:gap-0 text-center md:text-left rounded-2xl border-border border-transparent overflow-hidden">
+                <p className="flex flex-col items-center bg-secondary text-secondary-foreground w-full px-3 py-2 md:py-4 lg:py-12">
+                  <span className="text-3xl md:text-4xl font-black tracking-wide">10+</span>
                   <span className="text-sm font-bold">Years of Experience</span>
                 </p>
-                <p className="flex flex-col">
-                  <span className="text-3xl font-black tracking-wide">50+</span>
+                <p className="flex flex-col items-center bg-secondary text-secondary-foreground w-full px-3 py-2 md:py-4 lg:py-12">
+                  <span className="text-3xl md:text-4xl font-black tracking-wide">50+</span>
                   <span className="text-sm font-bold">Projects Completed</span>
                 </p>
-                <p className="flex flex-col">
-                  <span className="text-3xl font-black tracking-wide">100+</span>
+                <p className="flex flex-col items-center bg-secondary text-secondary-foreground w-full px-3 py-2 md:py-4 lg:py-12">
+                  <span className="text-3xl md:text-4xl font-black tracking-wide">100+</span>
                   <span className="text-sm font-bold">Monthly Repairs</span>
                 </p>
               </div>
@@ -81,7 +83,7 @@ const About = () => {
 
           <section className="my-12 space-y-6 md:space-y-12 lg:my-32">
             <h3 className="text-3xl lg:text-5xl font-black text-center tracking-wide">We Are Here For You</h3>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-8 text-center">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-8">
               <AboutCard
                 title="Vision"
                 image="/about/2.webp"
@@ -105,18 +107,22 @@ const About = () => {
               Word From Our Director
             </h3>
             <div className="flex flex-col-reverse md:flex-col gap-4">
-              <p className="leading-relaxed text-justify">
-                We connect customers with service professionals based on their expertise, service area, availability,
-                and the specific nature of the repair or maintenance requirement. By leveraging technology and
-                Artificial Intelligence (AI), we aim to intelligently match customers with suitable service providers
-                who have the right skills and experience to solve their specific problems. BIGRIYO bridges the gap
-                between customers looking for dependable repair solutions and professionals looking for genuine
-                opportunities to serve customers efficiently and professionally. From home repairs and office
-                maintenance to specialized repair services, BIGRIYO is building a trusted digital platform for finding
-                professional repair services in Kathmandu and beyond.
-              </p>
+              <div className="space-y-2 md:text-justify">
+                <p className="leading-relaxed">
+                  <strong>BIGRIYO</strong> bridges the gap between customers looking for dependable repair solutions and
+                  professionals looking for genuine opportunities to serve customers efficiently and professionally.
+                  From home repairs and office maintenance to specialized repair services, BIGRIYO is building a trusted
+                  digital platform for finding professional repair services in Kathmandu and beyond.
+                </p>
+                <p className="leading-relaxed">
+                  We connect customers with service professionals based on their expertise, service area, availability,
+                  and the specific nature of the repair or maintenance requirement. By leveraging technology and
+                  Artificial Intelligence (AI), we aim to intelligently match customers with suitable service providers
+                  who have the right skills and experience to solve their specific problems.
+                </p>
+              </div>
               <div className="flex flex-col-reverse md:flex-row items-center md:items-end justify-between gap-2">
-                <div>
+                <div className="text-center md:text-left">
                   <p className="font-semibold text-2xl">Prakash Upreti</p>
                   <p className="font-medium text-sm mb-2 md:mb-4">pracas@sriyog.com</p>
                   <div className="flex items-center justify-center md:justify-start gap-2">
@@ -144,18 +150,18 @@ const About = () => {
                   alt="Director"
                   width={800}
                   height={800}
-                  className="w-48 object-cover rounded-full aspect-square"
+                  className="w-32 md:w-48 object-cover rounded-full aspect-square border border-border"
                 />
               </div>
             </div>
           </section>
         </div>
 
-        <div className="flex items-center justify-between gap-8 p-6 mt-8 rounded-lg bg-secondary text-secondary-foreground shadow-md">
+        <div className="flex items-center justify-between gap-4 md:gap-8 p-6 mt-4 lg:mt-12 rounded-lg bg-secondary text-secondary-foreground shadow-md">
           <div className="space-y-2">
             <h3 className="text-xl md:text-2xl font-semibold">Appreciate our work?</h3>
             <p className="text-sm md:text-base leading-relaxed">
-              Give us a clap to support the BIGRIYO movement across Nepal!
+              Give us a clap to support the BIGRIYO movement in Kathmandu, Nepal & Beyond!
             </p>
           </div>
           <ClapButton />

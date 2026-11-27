@@ -28,7 +28,7 @@ const NavBar = () => {
             <Link
               key={link.href}
               href={link.href}
-              className={`${pathname === link.href ? "text-secondary font-semibold border-b-2 border-secondary" : "font-medium text-foreground"} hover:text-primary transition-colors`}>
+              className={`${pathname === link.href ? "text-secondary font-semibold border-b-2 border-secondary hover:border-primary" : "font-medium text-foreground"} hover:text-primary transition-colors`}>
               {link.title}
             </Link>
           ))}

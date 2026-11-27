@@ -31,7 +31,7 @@ const CookiePolicy = () => {
             <p className="leading-relaxed mb-2">
               BIGRIYO uses cookies and similar tracking technologies on{" "}
               <Link href="https://www.sriyog.com" className="text-primary underline">
-                www.sriyog.com
+                sriyog.com
               </Link>{" "}
               to improve your experience and to operate our services effectively. This Cookie Policy explains what
               cookies are, how we use them, the types of cookies we use, and how you can manage or disable them if you

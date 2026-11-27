@@ -43,7 +43,7 @@ const Career = () => {
         </section>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col items-center justify-center gap-4 bg-card text-card-foreground p-4 rounded-lg">
-            <p>Are you looking for job opportunities? You may contact:</p>
+            <p>Are you looking for job opportunities? Contact:</p>
             <Link
               href="mailto:jobs@sriyog.com"
               className="font-bold text-primary md:text-xl md:text-foreground hover:text-primary">

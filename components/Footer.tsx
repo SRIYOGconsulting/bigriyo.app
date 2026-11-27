@@ -34,8 +34,8 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-0">
         <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-16 my-12">
           <div className="space-y-4 md:space-y-6 text-sm col-span-2">
-            <div className="flex items-center font-bold gap-1 text-xl">
-              <AppLogo className="" /> Repairing Services
+            <div className="flex items-center font-bold gap-2 text-xl">
+              <AppLogo className="hidden" /> BIGRIYO Repairing Services
             </div>
             <p className="leading-relaxed">
               <strong>BIGRIYO</strong> is a repairing service aggregator digital platform based in Kamalpokhari,
@@ -90,7 +90,7 @@ const Footer = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 bg-secondary rounded-lg px-6 py-3 w-full md:w-auto">
+                    className="flex items-center gap-2 bg-secondary/80 rounded-lg px-6 py-3 w-full md:w-auto">
                     <Image src={link.src} alt={link.alt} width={24} height={24} className="h-6 w-6" />
                     <span className="text-sm">{link.label}</span>
                   </Link>
@@ -98,7 +98,7 @@ const Footer = () => {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="flex items-center gap-2 bg-secondary rounded-lg px-6 py-3 w-full md:w-auto">
+                    className="flex items-center gap-2 bg-secondary/80 rounded-lg px-6 py-3 w-full md:w-auto">
                     <Image src={link.src} alt={link.alt} width={24} height={24} className="h-6 w-6" />
                     <span className="text-sm">{link.label}</span>
                   </Link>

@@ -76,7 +76,7 @@ const ContactForm = () => {
   const inputStyles = "w-full px-4 py-2 border border-border rounded outline-none focus:ring-1 focus:ring-secondary";
 
   return (
-    <div className="flex flex-col items-center gap-4 lg:gap-12 rounded-lg p-8 border border-border">
+    <div className="flex flex-col items-center gap-4 lg:gap-12 rounded-lg p-8 border-2 border-border shadow-md">
       <h3 className="text-xl md:text-2xl font-semibold">Send Us Your Queries</h3>
       <form onSubmit={handleSubmit} className="space-y-4 text-sm w-full">
         <div className="flex flex-col gap-1">

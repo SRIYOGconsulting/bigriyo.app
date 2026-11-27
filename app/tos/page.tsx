@@ -32,7 +32,6 @@ const TermsOfServices = () => {
             the terms, please immediately stop using the Service.
           </p>
 
-          {/* Section: Eligibility/Age */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Eligibility / Age</h2>
             <p className="leading-relaxed">
@@ -40,7 +39,6 @@ const TermsOfServices = () => {
             </p>
           </div>
 
-          {/* Section: Accounts */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Accounts</h2>
             <p className="leading-relaxed">
@@ -53,7 +51,6 @@ const TermsOfServices = () => {
             </p>
           </div>
 
-          {/* Section: Understanding of our Platform */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Understanding of Our Platform</h2>
             <p className="leading-relaxed">
@@ -65,7 +62,6 @@ const TermsOfServices = () => {
             </p>
           </div>
 
-          {/* Section: Links to Other Web Sites */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Links to Other Web Sites</h2>
             <p className="leading-relaxed">
@@ -74,7 +70,6 @@ const TermsOfServices = () => {
             </p>
           </div>
 
-          {/* Section: Delivery/Payment */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Delivery / Payment</h2>
             <p className="leading-relaxed">
@@ -83,7 +78,6 @@ const TermsOfServices = () => {
             </p>
           </div>
 
-          {/* Section: Copyrights/Intellectual Property */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Copyrights / Intellectual Property</h2>
             <p className="leading-relaxed">
@@ -92,7 +86,6 @@ const TermsOfServices = () => {
             </p>
           </div>
 
-          {/* Section: Termination */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Termination</h2>
             <p className="leading-relaxed">
@@ -101,7 +94,6 @@ const TermsOfServices = () => {
             </p>
           </div>
 
-          {/* Section: Governing Law */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Governing Law</h2>
             <p className="leading-relaxed">
@@ -110,13 +102,19 @@ const TermsOfServices = () => {
             </p>
           </div>
 
-          {/* Section: Amendments */}
           <div>
             <h2 className="text-2xl font-semibold text-secondary mb-2">Amendments</h2>
             <p className="leading-relaxed">
               BIGRIYO reserves the right to amend Terms at its discretion. Changes will be notified at least 15 days in
               advance. Continued use constitutes acceptance of revised Terms.
             </p>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-semibold text-secondary mb-2">Contact Us</h2>
+            <p className="leading-relaxed mb-1">Email: support@sriyog.com</p>
+            <p className="leading-relaxed mb-1">Phone: +977 9852024365</p>
+            <p className="leading-relaxed">Address: Kamalpokhari, Kathmandu, Nepal</p>
           </div>
         </section>
       </div>

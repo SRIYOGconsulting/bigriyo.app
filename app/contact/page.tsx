@@ -22,7 +22,7 @@ const Contact = () => {
           subHeading="Contact Us & Relay Your Queries via the form or quick contacts below. Please check the FAQ page as well."
         />
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="relative h-96 lg:h-144 rounded-lg lg:order-2">
+          <div className="relative h-96 lg:h-144 rounded-lg lg:order-2 shadow-xl">
             <Image
               fill
               src="/contact/1.webp"
@@ -33,14 +33,14 @@ const Contact = () => {
             <div className="pointer-events-none hidden dark:block absolute inset-0 bg-black/50" />
           </div>
           <div className="space-y-6 lg:order-1">
-            <h3 className="hidden md:block text-4xl font-black">Contact Information</h3>
+            <h3 className="text-3xl md:text-4xl font-black">Contact Information</h3>
             <p className="leading-relaxed font-medium text-lg">
               If you have any questions or need further assistance, please feel free to reach out to us. We are
               committed to providing you with the best service and support. Your satisfaction is our priority.
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-1 gap-6">
               {contactInformation.map((contactInfo) => (
-                <div key={contactInfo.id} className="flex items-center gap-4">
+                <Link key={contactInfo.id} href={contactInfo.href} className="group flex items-center gap-4">
                   <div className="bg-secondary/80 rounded-full w-12 h-12 p-3">
                     <Image
                       width={32}
@@ -52,9 +52,11 @@ const Contact = () => {
                   </div>
                   <p className="flex flex-col">
                     <span className="text-lg font-bold">{contactInfo.title}</span>
-                    <span className="text-md text-muted-foreground font-medium">{contactInfo.info}</span>
+                    <span className="text-md text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">
+                      {contactInfo.info}
+                    </span>
                   </p>
-                </div>
+                </Link>
               ))}
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -77,55 +79,62 @@ const Contact = () => {
             </div>
           </div>
         </section>
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
-          <div className="space-y-6">
-            <div className="border border-border rounded-lg p-6">
-              <h2 className="text-2xl font-bold mb-3">Our Location</h2>
-              <p className=" text-sm mb-4">
-                BIGRIYO is one of the initiatives of SRIYOG Consulting! We're located at Kamalpokhari, Kathmandu,
-                providing more than professional repairing services.
-              </p>
-              <div className="relative rounded-lg overflow-hidden border border-border h-64 md:h-96 mb-3">
-                <iframe
-                  src={ENV.site.location.url}
-                  title="Location map"
-                  className="w-full h-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-                <div className="pointer-events-none hidden dark:block absolute inset-0 bg-black/50" />
-              </div>
-              <Link
-                href={ENV.site.location.direction}
-                target="_blank"
-                rel="noopener noreferrer"
-                className=" hover:text-secondary font-medium text-sm">
-                Directions →
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {contactCards.map((card, index) => (
-                <div key={index} className="flex items-center gap-4 rounded-lg p-3 md:p-6 border border-border">
-                  <div className="bg-secondary rounded-lg p-3 shrink-0">
-                    <Image
-                      width={36}
-                      height={36}
-                      src={card.icon}
-                      alt={card.title}
-                      className="w-6 h-6 md:w-12 md:h-12"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-md md:text-lg font-bold">{card.title}</h3>
-                    <p className="text-sm text-muted-foreground">{card.desc}</p>
-                  </div>
+
+        <section className="mt-8 mb-4 lg:mt-24 lg:mb-12">
+          <h2 className="text-3xl md:text-4xl font-extrabold mb-4 lg:mb-12 text-center">Find Us Here</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="space-y-4">
+              <div className="border-2 border-border rounded-lg p-6 shadow-md">
+                <h2 className="text-2xl font-bold mb-3">Our Location</h2>
+                <p className=" text-sm mb-4">
+                  BIGRIYO is one of the initiatives of SRIYOG Consulting! We're located at Kamalpokhari, Kathmandu,
+                  providing more than professional repairing services.
+                </p>
+                <div className="relative rounded-lg overflow-hidden border border-border h-64 md:h-96 mb-3">
+                  <iframe
+                    src={ENV.site.location.url}
+                    title="Location map"
+                    className="w-full h-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                  <div className="pointer-events-none hidden dark:block absolute inset-0 bg-black/50" />
                 </div>
-              ))}
+                <Link
+                  href={ENV.site.location.direction}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className=" hover:text-secondary font-medium text-sm">
+                  Directions →
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {contactCards.map((card, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center gap-4 rounded-lg p-3 md:p-6 border-2 border-border shadow-md">
+                    <div className="bg-secondary rounded-lg p-3 shrink-0">
+                      <Image
+                        width={36}
+                        height={36}
+                        src={card.icon}
+                        alt={card.title}
+                        className="w-6 h-6 md:w-12 md:h-12"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-md md:text-lg font-bold">{card.title}</h3>
+                      <p className="text-sm text-muted-foreground">{card.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
+            <ContactForm />
           </div>
-          <ContactForm />
         </section>
-        <section className="mt-8 mb-4 lg:my-12">
+
+        <section className="mt-8 mb-4 lg:mt-24 lg:mb-12">
           <h2 className="text-3xl md:text-4xl font-extrabold mb-4 lg:mb-12 text-center">Quick Contact</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-4 lg:gap-12">
             {quickContacts.map((contact, index) => (
