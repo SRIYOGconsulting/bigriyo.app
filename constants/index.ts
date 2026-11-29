@@ -5,6 +5,7 @@ export * from "@/constants/payment";
 export * from "@/constants/contact";
 export * from "@/constants/navbar";
 export * from "@/constants/footer";
+export * from "@/constants/career";
 export * from "@/constants/team";
 export * from "@/constants/home";
 export * from "@/constants/vmgo";

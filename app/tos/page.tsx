@@ -14,7 +14,7 @@ const TermsOfServices = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
         <Heading
           heading="Terms and Conditions"
-          subHeading="Please read our Terms and Conditions carefully before using BIGRIYO or any of our services or anything operated by us."
+          subHeading="Please read the Terms and Conditions carefully before using BIGRIYO or any of our services or anything operated by us."
         />
         <section className="rounded-xl p-6 shadow-md border border-border space-y-6">
           <p className="leading-relaxed">

@@ -65,7 +65,7 @@ export const blogs: Blog[] = [
     author: "BIGRIYO Tech Team",
     published_date: "2026-10-17",
     summary:
-      "Dropped your phone in water during the Kathmandu rain? Skip the rice myth—follow these immediate emergency steps to prevent permanent circuit corrosion.",
+      "Dropped your phone in water during the Kathmandu rain? Skip the rice myth and follow these immediate emergency steps to prevent permanent circuit corrosion.",
     tags: ["Water Damage", "Phone Repair", "Monsoon Care", "Emergency Fix"],
     content: [
       {
@@ -80,14 +80,14 @@ export const blogs: Blog[] = [
         paragraphs: [
           "1. Turn off the device immediately. Do not attempt to press buttons repeatedly or turn it on to check if it works.",
           "2. Remove external cases, SIM trays, and microSD cards to allow trapped moisture to vent.",
-          "3. Wipe the exterior with an absorbent microfiber cloth. Never use a hairdryer—the heated air forces water droplets deeper into internal motherboard chips.",
+          "3. Wipe the exterior with an absorbent microfiber cloth. Never use a hairdryer; the heated air forces water droplets deeper into internal motherboard chips.",
           "4. Gently tap the phone against your palm with the charging port facing down to drain excess liquid lodged in connection sockets."
         ]
       },
       {
         heading: "Understanding Short Circuits vs. Corrosion",
         paragraphs: [
-          "Liquid itself doesn't destroy silicon chips instantly—electricity flowing through water causes short circuits and rapid oxidation. Water acts as an electrolyte between active micro-traces on the circuit board.",
+          "Liquid itself doesn't destroy silicon chips instantly; electricity flowing through water causes short circuits and rapid oxidation. Water acts as an electrolyte between active micro-traces on the circuit board.",
           "Even if a phone dries out naturally and turns on, residual minerals leave conductive crusts that slowly eat away at copper traces over several days or weeks."
         ]
       },
@@ -300,8 +300,8 @@ export const blogs: Blog[] = [
   },
   {
     id: 7,
-    title: "How Power Cuts and Voltage Fluctuations Damage Your Electronics",
-    slug: "power-cuts-voltage-fluctuations-damage-electronics",
+    title: "How Voltage Fluctuations Damage Your Electronics",
+    slug: "voltage-fluctuations-damage-electronics",
     image: "/blog/7.webp",
     repair: "inverter",
     time: "4 min",
@@ -352,7 +352,7 @@ export const blogs: Blog[] = [
   {
     id: 8,
     title: "Doorstep Repair Services in Kathmandu: How BIGRIYO Works",
-    slug: "doorstep-repair-services-kathmandu-how-bigriyo-works",
+    slug: "doorstep-repair-services-kathmandu",
     image: "/blog/8.webp",
     repair: "door",
     time: "5 min",
@@ -456,7 +456,7 @@ export const blogs: Blog[] = [
   },
   {
     id: 10,
-    title: "Laptop Hinges Breaking or Stiff? How to Prevent Costly Frame Damage",
+    title: "Laptop Hinges Breaking or Stiff? How to Prevent Frame Damage?",
     slug: "laptop-hinges-breaking-or-stiff-prevent-frame-damage",
     image: "/blog/10.webp",
     repair: "laptop",
@@ -508,8 +508,8 @@ export const blogs: Blog[] = [
   },
   {
     id: 11,
-    title: "Why Your Phone Isn't Charging Properly: Charging Port & Cable Guide",
-    slug: "why-your-phone-isnt-charging-properly-charging-port-cable-guide",
+    title: "Why Your Phone Isn't Charging Properly: Charging Guide",
+    slug: "why-your-phone-isnt-charging-properly-charging-guide",
     image: "/blog/11.webp",
     repair: "phone",
     time: "4 min",
@@ -604,6 +604,159 @@ export const blogs: Blog[] = [
         paragraphs: [
           "If your issue involves battery drain, charging failure, or laptop power problems, bring your original charger and cable so technicians can test whether the fault lies with the device or the power adapter.",
           "For straightforward screen or hinge repairs where charging works fine, keeping your charger at home is usually best unless requested."
+        ]
+      }
+    ]
+  },
+  {
+    id: 13,
+    title: "Lawnmower Won't Start or Cuts Unevenly? Maintenance Tips",
+    slug: "lawnmower-wont-start-or-cuts-unevenly-maintenance-tips",
+    image: "/blog/13.webp",
+    repair: "lawn-mower",
+    time: "5 min",
+    category: "Outdoor & Garden Equipment",
+    author: "BIGRIYO Tech Team",
+    published_date: "2026-10-02",
+    summary:
+      "Struggling with a sputtering engine, sluggish battery, or ragged grass blades? Learn the most common lawnmower faults and when to book professional servicing.",
+    tags: ["Lawnmower Repair", "Blade Sharpening", "Garden Equipment", "Kathmandu"],
+    content: [
+      {
+        heading: "Check Fuel Freshness, Spark Plugs, and Air Filters",
+        paragraphs: [
+          "For petrol lawnmowers, stale fuel left in the tank over the off-season is the number one reason an engine cranks without starting. Old fuel clogs the carburetor jets and prevents proper combustion.",
+          "Inspect the air filter for heavy grass dust buildup and check the spark plug for carbon fouling—a clogged filter or worn plug restricts airflow and ignition efficiency."
+        ]
+      },
+      {
+        heading: "Inspect Battery Health and Power Cords on Electric Models",
+        paragraphs: [
+          "Cordless mowers rely on high-drain lithium-ion packs that can lose capacity over multiple seasons or shut down early if overheating occurs during tall-grass cuts.",
+          "For corded electric units, carefully check the extension cable and safety bail switch for fraying or loose contacts before assuming the motor has failed."
+        ]
+      },
+      {
+        heading: "Sharpen or Balance Dull Mower Blades",
+        paragraphs: [
+          "If your lawn looks brown and frayed at the tips after mowing, the blade is tearing grass rather than slicing it cleanly. Rocks, twigs, and dense weeds quickly dull cutting edges.",
+          "An unbalanced or bent blade also causes heavy deck vibration, which puts extra strain on engine bearings and spindle housings."
+        ]
+      },
+      {
+        heading: "Clear Caked Grass Under the Cutting Deck",
+        paragraphs: [
+          "Wet grass clippings pack tightly underneath the mower deck, blocking airflow and preventing proper mulching or bagging discharge.",
+          "Always disconnect the spark plug wire or remove the battery pack before tipping the mower to scrape away hardened debris."
+        ]
+      },
+      {
+        heading: "When to Call a Technician",
+        paragraphs: [
+          "If your mower smokes excessively, leaks oil, makes metallic grinding noises, or stalls under light load, stop using it immediately to avoid permanent engine or motor damage.",
+          "Professional servicing covers carburetor cleaning, blade balancing, drive-belt replacement, and full safety checks."
+        ]
+      }
+    ]
+  },
+  {
+    id: 14,
+    title: "Lift and Escalator Warning Signs You Should Not Ignore",
+    slug: "essential-lift-and-escalator-warning-signs",
+    image: "/blog/14.webp",
+    repair: "lift-escalator",
+    time: "7 min",
+    category: "Commercial & Building Systems",
+    author: "BIGRIYO Tech Team",
+    published_date: "2026-10-21",
+    summary:
+      "Prevent costly downtime and keep passengers safe by spotting early mechanical, electrical, and leveling issues in residential and commercial elevators and escalators.",
+    tags: ["Lift Maintenance", "Escalator Repair", "Building Safety", "Kathmandu"],
+    content: [
+      {
+        heading: "Unusual Noises, Vibrations, or Jerky Starts",
+        paragraphs: [
+          "Grinding, squealing, or rhythmic clunking sounds from the hoistway or machine room often point to worn guide rollers, dry bearings, or misaligned rails.",
+          "In escalators, rattling steps or uneven chain tension signal mechanical wear that can escalate into sudden stoppages during peak foot traffic."
+        ]
+      },
+      {
+        heading: "Misaligned Floor Leveling and Slow Door Response",
+        paragraphs: [
+          "When an elevator cab stops slightly above or below the landing floor, it creates a serious tripping hazard and typically indicates sensor drift, brake wear, or controller calibration issues.",
+          "Hesitating, slamming, or reversing doors are frequently caused by dirty door tracks, worn rollers, or faulty infrared light curtains."
+        ]
+      },
+      {
+        heading: "Handrail Slippage and Comb-Plate Issues on Escalators",
+        paragraphs: [
+          "Escalator handrails should move at the exact same speed as the steps. A lagging or hot handrail usually means worn drive belts or tension rollers inside the balustrade.",
+          "Broken comb-plate teeth at the top or bottom landings must be replaced immediately, as gaps can trap footwear or luggage."
+        ]
+      },
+      {
+        heading: "Power Fluctuations and Emergency Backup Readiness",
+        paragraphs: [
+          "Voltage drops and unstable power supply can trip drive inverters, fault control boards, and shorten motor lifespan.",
+          "Routine inspections should always test Automatic Rescue Devices (ARD), emergency alarm bells, intercoms, and cab ventilation systems."
+        ]
+      },
+      {
+        heading: "Schedule Preventive Maintenance Over Emergency Breakdowns",
+        paragraphs: [
+          "Waiting until a lift or escalator shuts down completely leads to longer repair times, tenant frustration, and higher component replacement costs.",
+          "Scheduled preventive maintenance keeps lubrication, safety brakes, cables, and control electronics compliant and reliable year-round."
+        ]
+      }
+    ]
+  },
+  {
+    id: 15,
+    title: "Gas Stove Troubleshooting: Weak Flames and Safety Checks",
+    slug: "kitchen-gas-stove-troubleshooting-flames-ignition-safety",
+    image: "/blog/15.webp",
+    repair: "gas-stove",
+    time: "5 min",
+    category: "Home & Kitchen Appliances",
+    author: "BIGRIYO Tech Team",
+    published_date: "2026-11-12",
+    summary:
+      "Dealing with yellow flames, clicking igniters that won't light, or stiff burner knobs? Learn what causes common gas stove problems and when to get expert repair.",
+    tags: ["Gas Stove Repair", "Kitchen Safety", "Burner Maintenance", "Kathmandu"],
+    content: [
+      {
+        heading: "Why Blue Flames Turn Yellow or Orange",
+        paragraphs: [
+          "A healthy gas burner produces a steady, crisp blue flame. Yellow or orange tips mean incomplete combustion caused by blocked burner ports or improper air-to-gas mixture.",
+          "Food spills, grease, and boiled-over liquids clog tiny burner holes, gentle cleaning with a soft brush and pin often restores even flame distribution."
+        ]
+      },
+      {
+        heading: "Auto-Ignition Clicking Without Lighting",
+        paragraphs: [
+          "If the piezo or battery-powered igniter clicks continuously without lighting the burner, moisture or grease buildup around the ceramic spark electrode may be diverting the spark.",
+          "If the igniter stays completely silent, check for a dead ignition battery, loose wiring under the glass or steel top, or a worn spark module."
+        ]
+      },
+      {
+        heading: "Stiff Control Knobs and Gas Valve Wear",
+        paragraphs: [
+          "Knobs that feel hard to turn or fail to regulate low simmer flames usually suffer from dried internal valve grease or heat-warped spindles.",
+          "Never force a jammed knob with pliers, as this can crack the valve stem and create a dangerous gas leak."
+        ]
+      },
+      {
+        heading: "Inspect Hoses, Regulators, and Leak Warning Signs",
+        paragraphs: [
+          "Check flexible LPG hoses regularly for cracks, brittleness, or loose clamps, and replace expired rubber pipes on schedule.",
+          "If you ever smell gas, hear a faint hissing near connections, or notice soot building up on cookware bottoms, turn off the cylinder regulator immediately, ventilate the kitchen, and avoid switching electrical appliances on or off."
+        ]
+      },
+      {
+        heading: "Book Professional Repair for Internal Leaks and Glass-Top Stoves",
+        paragraphs: [
+          "Internal manifold leaks, faulty thermocouples, and built-in hob repairs require proper pressure testing and genuine replacement valves.",
+          "BIGRIYO technicians service single-burner, multi-burner, and toughened-glass gas stoves safely at your doorstep."
         ]
       }
     ]

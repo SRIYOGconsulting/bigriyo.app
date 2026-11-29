@@ -14,7 +14,7 @@ const AIUsagePolicy = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
         <Heading
           heading="AI Usage Policy"
-          subHeading="Please read our AI Usage Policy carefully before using BIGRIYO or any of our services or anything operated by us."
+          subHeading="Please read the AI Usage Policy carefully before using BIGRIYO or any of our services or anything operated by us."
         />
         <section className="rounded-xl p-6 shadow-md border border-border space-y-6">
           <p className="leading-relaxed">

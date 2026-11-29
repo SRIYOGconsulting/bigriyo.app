@@ -14,7 +14,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Professional inverter diagnostic, battery health assessment, and circuit repairs to keep your backup power running reliably. Our certified technicians troubleshoot power outages, charging failures, and erratic inverter behavior with advanced diagnostic tools to ensure seamless performance during emergencies.",
         features: ["Battery status checking", "PCB board repair", "Fuse & wiring replacement"],
-        image: "/bigriyo/electric/inverter.webp",
+        image: "/bigriyo/electric/1.webp",
         startingPrice: 800,
         rating: 4.8,
         reviewCount: 42,
@@ -61,7 +61,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fast fix for noisy motors, speed regulator issues, and dead fan capacitors. Whether your ceiling fan wobbles or your pedestal fan fails to oscillate, our experts provide prompt servicing, winding restoration, and bearing lubrication to restore cool airflow.",
         features: ["Winding & motor repair", "Capacitor replacement", "Noise reduction"],
-        image: "/bigriyo/electric/fan.webp",
+        image: "/bigriyo/electric/2.webp",
         startingPrice: 350,
         rating: 4.6,
         reviewCount: 68,
@@ -102,7 +102,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Resolve suction problems, motor burnouts, and excessive noise in residential exhaust systems. We thoroughly clean grease build-up, align blades, and replace faulty motors to ensure efficient smoke and odor extraction in kitchens and bathrooms.",
         features: ["Blade cleaning & alignment", "Motor re-winding", "Wall mount securing"],
-        image: "/bigriyo/electric/exhaust.webp",
+        image: "/bigriyo/electric/3.webp",
         startingPrice: 400,
         rating: 4.5,
         reviewCount: 29,
@@ -143,7 +143,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Comprehensive element replacement, thermostat calibration, and heating system fixes for all types of room heaters. We ensure your heating units operate safely and efficiently during freezing winters, minimizing risks of short circuits or thermal overloads.",
         features: ["Heating coil replacement", "Thermostat fix", "Auto-cut safety verification"],
-        image: "/bigriyo/electric/heater.webp",
+        image: "/bigriyo/electric/4.webp",
         startingPrice: 500,
         rating: 4.7,
         reviewCount: 51,
@@ -184,7 +184,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Get your air cooler performing at peak efficiency with fresh pads, pump fixes, and motor tuning. We resolve water leakage, low airflow, and pump failures to ensure a refreshing and cool breeze throughout the summer season.",
         features: ["Water pump replacement", "Cooling pad fitment", "Fan motor service"],
-        image: "/bigriyo/electric/cooler.webp",
+        image: "/bigriyo/electric/5.webp",
         startingPrice: 600,
         rating: 4.4,
         reviewCount: 33,
@@ -225,7 +225,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Safe and swift electrical outlet replacements, board rewiring, and surge fixes. Our licensed electricians fix loose connections, replace burnt-out sockets, and check earthing to protect your home appliances from voltage fluctuations and electrical hazards.",
         features: ["Burnt socket replacement", "Earthing checks", "Heavy-load socket setup"],
-        image: "/bigriyo/electric/socket.webp",
+        image: "/bigriyo/electric/6.webp",
         startingPrice: 250,
         rating: 4.9,
         reviewCount: 88,
@@ -274,7 +274,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Complete repair for single-door, double-door, and side-by-side refrigerators. We handle complex issues including gas leaks, cooling failures, unusual compressor noises, and thermostat malfunctions to keep your food fresh and hygienic.",
         features: ["Gas leak fix & recharge", "Compressor troubleshooting", "Defrost timer repair"],
-        image: "/bigriyo/kitchen/refrigerator.webp",
+        image: "/bigriyo/kitchen/1.webp",
         startingPrice: 1500,
         rating: 4.8,
         reviewCount: 112,
@@ -321,7 +321,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix non-heating microwaves, sparking issues, and broken keypads. Our technicians restore full functionality to your oven by replacing damaged magnetrons, high-voltage fuses, and faulty control interfaces safely.",
         features: ["Magnetron replacement", "High-voltage diode repair", "Touchpanel replacement"],
-        image: "/bigriyo/kitchen/microwave.webp",
+        image: "/bigriyo/kitchen/2.webp",
         startingPrice: 900,
         rating: 4.6,
         reviewCount: 45,
@@ -362,7 +362,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Ensure clean water with complete filter changes, membrane cleaning, and leak fixes. We service all major water purification systems to eliminate impurities, bad tastes, and TDS imbalances, safeguarding your family's health.",
         features: ["Filter cartridge replacement", "Booster pump service", "TDS tuning"],
-        image: "/bigriyo/kitchen/purifier.webp",
+        image: "/bigriyo/kitchen/3.webp",
         startingPrice: 700,
         rating: 4.9,
         reviewCount: 95,
@@ -403,7 +403,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix water drainage failures, uncleaned dish cycles, and control panel errors. We unclog spray arms, replace worn door gaskets, and restore optimal washing performance to make kitchen cleanup effortless.",
         features: ["Drain pump cleaning", "Spray arm replacement", "Seal & gasket fix"],
-        image: "/bigriyo/kitchen/dishwasher.webp",
+        image: "/bigriyo/kitchen/4.webp",
         startingPrice: 1200,
         rating: 4.3,
         reviewCount: 18,
@@ -444,7 +444,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Overcome error codes, heating drops, and power panel issues with professional component-level repairs. We replace damaged IGBTs, fix cracked glass surfaces, and calibrate touch panels for safe and efficient cooking.",
         features: ["IGBT replacement", "Coil fix", "Touch panel repair"],
-        image: "/bigriyo/kitchen/induction.webp",
+        image: "/bigriyo/kitchen/5.webp",
         startingPrice: 500,
         rating: 4.7,
         reviewCount: 76,
@@ -485,7 +485,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Restore grinding power, replace worn jar couplers, and fix tripped motors. Our specialists service all major mixer-grinder brands to reduce noise, prevent burning smells, and ensure smooth food processing.",
         features: ["Motor carbon brush change", "Coupler replacement", "Jar blade alignment"],
-        image: "/bigriyo/kitchen/mixer.webp",
+        image: "/bigriyo/kitchen/6.webp",
         startingPrice: 300,
         rating: 4.5,
         reviewCount: 62,
@@ -526,7 +526,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Solve power connection issues and faulty automatic shut-off switches. We repair base connectors, replace burnt heating elements, and ensure your kettle boils water quickly and safely every time.",
         features: ["Thermostat switch change", "Base connector repair", "Element testing"],
-        image: "/bigriyo/kitchen/kettle.webp",
+        image: "/bigriyo/kitchen/7.webp",
         startingPrice: 250,
         rating: 4.4,
         reviewCount: 38,
@@ -567,7 +567,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Keep your rice cooker from burning food or failing to turn on. We replace blown thermal fuses, fix sticky keep-warm switches, and inspect bottom heating plates for reliable meal preparation.",
         features: ["Thermal fuse replacement", "Keep-warm switch repair", "Bottom plate check"],
-        image: "/bigriyo/kitchen/ricecooker.webp",
+        image: "/bigriyo/kitchen/8.webp",
         startingPrice: 300,
         rating: 4.6,
         reviewCount: 54,
@@ -608,7 +608,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix slow blades, leaking jars, and noisy blender motors. We replace stripped gear teeth, seal leaks with fresh gaskets, and tune up motors for smooth smoothie making and juice extraction.",
         features: ["Gear teeth replacement", "Leak sealing", "Motor tune-up"],
-        image: "/bigriyo/kitchen/blender.webp",
+        image: "/bigriyo/kitchen/9.webp",
         startingPrice: 350,
         rating: 4.5,
         reviewCount: 31,
@@ -649,7 +649,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Safely fix low flame, gas leaks, and broken ignition knobs. Our certified technicians clean clogged burner nozzles, repair pipeline connections, and service auto-ignition systems for safe and hassle-free cooking.",
         features: ["Nozzle cleaning", "Auto-ignition spark plug change", "Pipeline leak test"],
-        image: "/bigriyo/kitchen/gasstove.webp",
+        image: "/bigriyo/kitchen/10.webp",
         startingPrice: 400,
         rating: 4.8,
         reviewCount: 80,
@@ -690,7 +690,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Quick clean and media change for standard gravity water filters. We sanitize storage chambers, replace dirty filter candles, and fix leaking taps to ensure safe drinking water at all times.",
         features: ["Candle replacement", "Chamber sanitization", "Tap leak fix"],
-        image: "/bigriyo/kitchen/filter.webp",
+        image: "/bigriyo/kitchen/11.webp",
         startingPrice: 300,
         rating: 4.3,
         reviewCount: 22,
@@ -731,7 +731,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Restore suction power and eliminate heavy grease deposits inside kitchen chimneys through specialized deep cleaning and motor maintenance. We repair touch panels, motion sensors, and noisy blowers to keep your kitchen smoke-free.",
         features: ["Deep degreasing service", "Blower motor repair", "Touch/motion sensor replacement"],
-        image: "/bigriyo/kitchen/chimney.webp",
+        image: "/bigriyo/kitchen/12.webp",
         startingPrice: 1200,
         rating: 4.7,
         reviewCount: 64,
@@ -772,7 +772,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Smooth out sticking drawers, align soft-close hinges, and fix damaged boards. We reinforce structural frames, replace rusted hydraulic channels, and restore your modular kitchen cabinets to like-new condition.",
         features: ["Hydraulic hinge change", "Channel replacement", "Water damage repair"],
-        image: "/bigriyo/kitchen/modular.webp",
+        image: "/bigriyo/kitchen/13.webp",
         startingPrice: 800,
         rating: 4.6,
         reviewCount: 37,
@@ -813,7 +813,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix espresso extraction issues, leaks, and steam wand pressure drops. We perform professional descaling, replace worn vibration pumps, and renew internal gaskets to keep your morning coffee brewing to perfection.",
         features: ["Professional descaling", "Vibration pump replacement", "Gasket renewal"],
-        image: "/bigriyo/kitchen/coffee.webp",
+        image: "/bigriyo/kitchen/14.webp",
         startingPrice: 1000,
         rating: 4.5,
         reviewCount: 19,
@@ -854,7 +854,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Professional repair, installation, and maintenance for stainless steel, granite, and ceramic kitchen sinks. We fix slow or clogged drains, leaking P-traps, strainer basket seals, and full sink basin replacements.",
         features: ["Clogged drain & P-trap clearing", "Under-sink pipe & seal leak fix", "New sink basin installation"],
-        image: "/bigriyo/kitchen/sink.webp",
+        image: "/bigriyo/kitchen/15.webp",
         startingPrice: 800,
         rating: 4.8,
         reviewCount: 74,
@@ -895,6 +895,147 @@ export const serviceList: ServiceCategory[] = [
             date: "2026-05-19"
           }
         ]
+      },
+      {
+        slug: "gas-regulator-hose",
+        name: "LPG Gas Regulator & Hose Servicing",
+        shortDesc: "Gas pipe replacement, regulator check, and leak testing.",
+        description:
+          "Ensure kitchen safety with certified LPG regulator inspection, high-pressure rubber/braided hose replacement, and clamp tightening. We detect hidden gas leaks, resolve low-pressure flame issues, and secure cylinder-to-stove connections for worry-free cooking.",
+        features: ["Braided gas hose replacement", "Regulator & valve inspection", "Soap & pressure leak test"],
+        image: "/bigriyo/kitchen/16.webp",
+        startingPrice: 350,
+        rating: 4.9,
+        reviewCount: 48,
+        keywords: [
+          "gas",
+          "lpg",
+          "regulator",
+          "hose",
+          "pipe",
+          "cylinder",
+          "leak",
+          "leakage",
+          "smell",
+          "clamp",
+          "valve",
+          "pressure",
+          "safety",
+          "stove",
+          "connection",
+          "rubber",
+          "braided",
+          "kitchen",
+          "servicing"
+        ],
+        reviews: [
+          {
+            userName: "Bikash Maharjan",
+            rating: 5,
+            comment: "Gas ko smell aairako thiyo, purano pipe ra regulator change garera leak test gardinu bhayo.",
+            date: "2026-04-18"
+          },
+          {
+            userName: "Srijana Karki",
+            rating: 5,
+            comment: "Very careful and punctual technician. Braided pipe halepachhi ekdum safe feel bhayo.",
+            date: "2026-06-09"
+          }
+        ]
+      },
+      {
+        slug: "dish-rack-organizer",
+        name: "Dish Rack & Organizer Installation",
+        shortDesc: "Wall-mounted racks, pull-out baskets, and utensil holders.",
+        description:
+          "Professional mounting, alignment, and repair for stainless steel dish racks, pull-out kitchen baskets, cutlery trays, and wall-mounted spice or utensil organizers. We drill cleanly into tile or concrete walls and reinforce loose brackets for sturdy everyday storage.",
+        features: ["Wall-mounted rack drilling & setup", "Pull-out basket alignment", "Rusted bracket & tray fix"],
+        image: "/bigriyo/kitchen/17.webp",
+        startingPrice: 500,
+        rating: 4.7,
+        reviewCount: 34,
+        keywords: [
+          "dish",
+          "rack",
+          "organizer",
+          "basket",
+          "utensil",
+          "holder",
+          "spice",
+          "cutlery",
+          "tray",
+          "stand",
+          "wall",
+          "mount",
+          "installation",
+          "drilling",
+          "bracket",
+          "stainless",
+          "storage",
+          "kitchen",
+          "fitting"
+        ],
+        reviews: [
+          {
+            userName: "Nabin Shrestha",
+            rating: 5,
+            comment: "Tile ma crack napari ekdum sidha gari stainless steel dish rack fit gardinu bhayo.",
+            date: "2026-05-03"
+          },
+          {
+            userName: "Sabina Thapa",
+            rating: 4.5,
+            comment: "Kitchen ko pull-out basket ra spice rack milayera install gardinu bhayo, thau dherai bachyo.",
+            date: "2026-07-11"
+          }
+        ]
+      },
+      {
+        slug: "air-fryer-oven",
+        name: "Air Fryer & Toaster Oven Repair",
+        shortDesc: "Heating coil, fan motor, timer, and basket latch fixes.",
+        description:
+          "Restore fast, even cooking for air fryers and OTG (oven-toaster-griller) units. We replace burnt heating elements, fix noisy circulation fans, repair faulty timer and thermostat dials, and resolve power cut-off issues across all major brands.",
+        features: ["Heating coil & thermostat fix", "Convection fan motor repair", "Timer & power switch replacement"],
+        image: "/bigriyo/kitchen/18.webp",
+        startingPrice: 600,
+        rating: 4.6,
+        reviewCount: 29,
+        keywords: [
+          "air",
+          "fryer",
+          "airfryer",
+          "otg",
+          "toaster",
+          "oven",
+          "griller",
+          "heating",
+          "coil",
+          "element",
+          "fan",
+          "motor",
+          "timer",
+          "thermostat",
+          "temperature",
+          "basket",
+          "power",
+          "kitchen",
+          "appliance"
+        ],
+        reviews: [
+          {
+            userName: "Rojina Adhikari",
+            rating: 5,
+            comment: "Air fryer ko fan chalna chhodeko thiyo, motor safa garera repair gardepachhi ramro chaleko chha.",
+            date: "2026-05-27"
+          },
+          {
+            userName: "Suman Bista",
+            rating: 4.5,
+            comment: "OTG oven ko heating coil ra timer switch change garera banaidinubhayo.",
+            date: "2026-08-15"
+          }
+        ]
       }
     ]
   },
@@ -911,7 +1052,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Complete hardware and software diagnostics for modern smartphones. We fix cracked screens, replace failing batteries, repair charging ports, resolve liquid damage, and troubleshoot OS issues for optimal performance.",
         features: ["Display & glass replacement", "Battery & charging port fix", "Software & water damage repair"],
-        image: "/bigriyo/computer/phone.webp",
+        image: "/bigriyo/computer/1.webp",
         startingPrice: 800,
         rating: 4.9,
         reviewCount: 168,
@@ -958,7 +1099,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Complete hardware and software diagnostics for modern laptops. We resolve broken screens, replace damaged charging ports, fix stiff or broken hinges, remove malware, and upgrade operating systems for peak performance.",
         features: ["Screen/LCD replacement", "Battery & charging port fix", "OS & malware removal"],
-        image: "/bigriyo/computer/laptop.webp",
+        image: "/bigriyo/computer/2.webp",
         startingPrice: 1000,
         rating: 4.9,
         reviewCount: 145,
@@ -1005,7 +1146,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Troubleshoot blue screens, slow performance, power failures, and component upgrades for custom and branded desktop PCs. We replace faulty power supply units, reapply thermal paste to prevent overheating, and optimize hardware configurations.",
         features: ["PSU replacement", "Thermal paste re-application", "Hardware upgrades"],
-        image: "/bigriyo/computer/desktop.webp",
+        image: "/bigriyo/computer/3.webp",
         startingPrice: 800,
         rating: 4.7,
         reviewCount: 58,
@@ -1046,7 +1187,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Specialized repair and servicing for PlayStation, Xbox, and Nintendo Switch consoles. We handle damaged HDMI ports, overheating and thermal paste or liquid metal reapplication, disc drive faults, power supply issues, and controller stick drift.",
         features: ["HDMI port micro-soldering", "Deep cleaning & thermal fix", "Disc drive & power repair"],
-        image: "/bigriyo/computer/console.webp",
+        image: "/bigriyo/computer/4.webp",
         startingPrice: 1200,
         rating: 4.8,
         reviewCount: 64,
@@ -1094,7 +1235,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix ink clogging, paper feed jams, and wireless connectivity errors across inkjet and laser printers. Our technicians declog printheads, clean paper rollers, and reset cartridges for clear, smudge-free printing.",
         features: ["Printhead declogging", "Roller cleaning/change", "Cartridge reset"],
-        image: "/bigriyo/computer/printer.webp",
+        image: "/bigriyo/computer/5.webp",
         startingPrice: 600,
         rating: 4.4,
         reviewCount: 41,
@@ -1135,7 +1276,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Extend your home WiFi range and fix dropping connections or slow speeds. We configure access points, set up range extenders and mesh networks, and update firmware for uninterrupted internet connectivity.",
         features: ["Access point configuration", "Range extender setup", "Firmware update"],
-        image: "/bigriyo/computer/router.webp",
+        image: "/bigriyo/computer/6.webp",
         startingPrice: 500,
         rating: 4.6,
         reviewCount: 35,
@@ -1176,7 +1317,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Restore video feeds, fix DVR hard drive errors, and re-wire camera units to ensure round-the-clock security surveillance. We replace damaged BNC connectors and fix night-vision infrared failures.",
         features: ["BNC connector replacement", "DVR/NVR HDD setup", "Camera position alignment"],
-        image: "/bigriyo/computer/cctv.webp",
+        image: "/bigriyo/computer/7.webp",
         startingPrice: 800,
         rating: 4.8,
         reviewCount: 52,
@@ -1217,7 +1358,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix constant beeping, zero battery backup, and power trip issues in computer UPS units. We perform safe lead-acid battery replacements and repair internal inverter circuits for reliable emergency backup.",
         features: ["Lead-acid battery swap", "Inverter circuit fix", "Overload reset"],
-        image: "/bigriyo/computer/ups.webp",
+        image: "/bigriyo/computer/8.webp",
         startingPrice: 450,
         rating: 4.5,
         reviewCount: 27,
@@ -1258,7 +1399,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix apartment and office intercom lines for crystal-clear communication. We test cable lines, replace faulty receivers, and configure PBX extensions to eliminate static interference and connection drops.",
         features: ["Cable line testing", "Receiver replacement", "PBX extension setup"],
-        image: "/bigriyo/computer/intercom.webp",
+        image: "/bigriyo/computer/9.webp",
         startingPrice: 700,
         rating: 4.3,
         reviewCount: 16,
@@ -1291,6 +1432,156 @@ export const serviceList: ServiceCategory[] = [
             date: "2026-03-15"
           }
         ]
+      },
+      {
+        slug: "data-recovery-backup",
+        name: "Data Recovery & Backup Setup",
+        shortDesc: "File recovery from dead drives and automated backup setup.",
+        description:
+          "Retrieve important documents, photos, and work files from corrupted drives, formatted partitions, or non-booting laptops and external HDDs/SSDs. We also configure automated local and cloud backups so your data stays protected against hardware failure or accidental loss.",
+        features: [
+          "Corrupted HDD/SSD file recovery",
+          "Non-booting drive data extraction",
+          "Automated local & cloud backup setup"
+        ],
+        image: "/bigriyo/computer/10.webp",
+        startingPrice: 1200,
+        rating: 4.8,
+        reviewCount: 44,
+        keywords: [
+          "data",
+          "recovery",
+          "backup",
+          "harddrive",
+          "hdd",
+          "ssd",
+          "usb",
+          "pendrive",
+          "corrupted",
+          "deleted",
+          "files",
+          "partition",
+          "cloud",
+          "drive",
+          "laptop",
+          "pc",
+          "storage",
+          "it",
+          "support"
+        ],
+        reviews: [
+          {
+            userName: "Rajan Maharjan",
+            rating: 5,
+            comment:
+              "Laptop ko hard drive corrupt bhayera office files harayeko thiyo, sabai data recover gardinu bhayo.",
+            date: "2026-04-06"
+          },
+          {
+            userName: "Sweta Shrestha",
+            rating: 4.5,
+            comment: "External drive ra cloud backup milaidinu bhayo, aaba tension kam bhayo.",
+            date: "2026-06-18"
+          }
+        ]
+      },
+      {
+        slug: "smart-tv-streaming-setup",
+        name: "Smart TV & Streaming Setup",
+        shortDesc: "TV box setup, casting fixes, and HDMI/audio sync.",
+        description:
+          "Troubleshoot Android TV boxes, streaming sticks, screen casting, and TV-to-speaker/soundbar connections. We resolve buffering on local ISPs, update firmware, fix HDMI CEC and audio lag issues, and set up essential streaming and remote controls cleanly.",
+        features: ["TV box & streaming stick setup", "Wi-Fi & casting troubleshooting", "HDMI & soundbar audio sync"],
+        image: "/bigriyo/computer/11.webp",
+        startingPrice: 500,
+        rating: 4.6,
+        reviewCount: 31,
+        keywords: [
+          "tv",
+          "smarttv",
+          "streaming",
+          "androidbox",
+          "tvbox",
+          "chromecast",
+          "firestick",
+          "appletv",
+          "hdmi",
+          "soundbar",
+          "audio",
+          "wifi",
+          "buffering",
+          "casting",
+          "remote",
+          "setup",
+          "network",
+          "home",
+          "media"
+        ],
+        reviews: [
+          {
+            userName: "Prakash Adhikari",
+            rating: 5,
+            comment: "Android TV box ma Wi-Fi disconnect ra sound delay thiyo, chhito milaidinu bhayo.",
+            date: "2026-05-12"
+          },
+          {
+            userName: "Mina Gurung",
+            rating: 4.5,
+            comment: "Streaming apps ra casting ramrari setup garidinu bhayo.",
+            date: "2026-07-29"
+          }
+        ]
+      },
+      {
+        slug: "office-network-lan",
+        name: "Office Network & LAN Cabling",
+        shortDesc: "Cat6 cabling, switch setup, and office Wi-Fi tuning.",
+        description:
+          "Set up and troubleshoot wired Ethernet (LAN), network switches, patch panels, and multi-room Wi-Fi for small offices, clinics, and home-office setups. We crimp RJ45 connectors, trace cable faults, and optimize routing so workstations stay connected without drops.",
+        features: [
+          "Cat6 LAN cabling & RJ45 crimping",
+          "Network switch & patch setup",
+          "Dead-zone & drop troubleshooting"
+        ],
+        image: "/bigriyo/computer/12.webp",
+        startingPrice: 1500,
+        rating: 4.7,
+        reviewCount: 26,
+        keywords: [
+          "network",
+          "lan",
+          "ethernet",
+          "cat6",
+          "cabling",
+          "cable",
+          "switch",
+          "rj45",
+          "router",
+          "wifi",
+          "office",
+          "internet",
+          "patchpanel",
+          "ip",
+          "setup",
+          "it",
+          "networking",
+          "troubleshooting",
+          "workstation"
+        ],
+        reviews: [
+          {
+            userName: "Dipak Thapa",
+            rating: 5,
+            comment: "Hamro office ko LAN cable ra switch milayera internet speed ekdum stable banaidinu bhayo.",
+            date: "2026-06-02"
+          },
+          {
+            userName: "Kritika Joshi",
+            rating: 4.5,
+            comment: "Clean wiring ra proper testing gare pachhi sabai PC ma net chalna thalyo.",
+            date: "2026-08-21"
+          }
+        ]
       }
     ]
   },
@@ -1307,7 +1598,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix black screens, missing audio, line artifacts, and HDMI board failure on LED, LCD, and Smart TVs. We replace burnt LED strips, repair power supply boards, and flash software to restore cinematic home entertainment.",
         features: ["LED strip replacement", "Power board repair", "Software flashing"],
-        image: "/bigriyo/electronic/television.webp",
+        image: "/bigriyo/electronic/1.webp",
         startingPrice: 1200,
         rating: 4.8,
         reviewCount: 104,
@@ -1354,7 +1645,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix front-load and top-load washers for noise, leaks, or drum rotation failure. We replace worn-out tub bearings, clear blocked drain pumps, and repair control boards to ensure spotless laundry cycles.",
         features: ["Drain pump replacement", "Belt & bearing fix", "Control board repair"],
-        image: "/bigriyo/electronic/washing.webp",
+        image: "/bigriyo/electronic/2.webp",
         startingPrice: 1000,
         rating: 4.7,
         reviewCount: 89,
@@ -1395,7 +1686,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Complete AC maintenance including foam jet cleaning, refrigerant top-ups, and fan repairs. We troubleshoot cooling inefficiencies, fix refrigerant leaks, and service PCB circuits to ensure chilly indoor comfort during hot days.",
         features: ["Refrigerant leak fix", "PCB circuit repair", "Wet pressure washing"],
-        image: "/bigriyo/electronic/ac.webp",
+        image: "/bigriyo/electronic/3.webp",
         startingPrice: 1500,
         rating: 4.9,
         reviewCount: 130,
@@ -1436,7 +1727,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix overheating vacuum motors, clogged hoses, and broken roller brushes. We replace HEPA filters, overhaul suction motors, and repair automatic cord reels to restore powerful dust-removal capabilities.",
         features: ["HEPA filter change", "Suction motor overhaul", "Cord reel fix"],
-        image: "/bigriyo/electronic/vacuum.webp",
+        image: "/bigriyo/electronic/4.webp",
         startingPrice: 600,
         rating: 4.5,
         reviewCount: 36,
@@ -1477,7 +1768,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Ensure safe water heating with thorough gas leak checks, diaphragm changes, and spark repairs. Our professionals tune gas pressures and replace faulty solenoid valves to provide safe and instant hot water supply.",
         features: ["Diaphragm replacement", "Solenoid valve change", "Gas pressure tuning"],
-        image: "/bigriyo/electronic/geyser.webp",
+        image: "/bigriyo/electronic/5.webp",
         startingPrice: 700,
         rating: 4.8,
         reviewCount: 67,
@@ -1518,7 +1809,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix distorted bass response, dead subwoofers, and blown amplifier boards. We perform speaker cone re-foaming and repair audio input jacks to deliver deep, clean, and thunderous bass performance.",
         features: ["Speaker cone re-foaming", "Amp board component fix", "Input jack repair"],
-        image: "/bigriyo/electronic/woofer.webp",
+        image: "/bigriyo/electronic/6.webp",
         startingPrice: 500,
         rating: 4.6,
         reviewCount: 40,
@@ -1567,7 +1858,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Resolve priming issues, motor winding failures, and water delivery drops across submersible and centrifugal pumps. We thoroughly troubleshoot electrical faults, replace worn impellers, service bearings, and check capacitors to ensure reliable overhead tank filling and uninterrupted water supply for your home.",
         features: ["Impeller replacement", "Bearing grease & swap", "Capacitor check", "Motor winding inspection"],
-        image: "/bigriyo/other/pump.webp",
+        image: "/bigriyo/other/1.webp",
         startingPrice: 800,
         rating: 4.8,
         reviewCount: 79,
@@ -1608,7 +1899,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix sagging doors, sticking deadbolts, and broken frame hinges. We plane and align swollen wooden doors, replace worn lock cylinders, and reinforce hinges for enhanced home security and smooth closure. Our carpenters ensure seamless locking mechanisms and noise-free movement.",
         features: ["Lock cylinder swap", "Plane & align edges", "Hinge reinforcement", "Latch & deadbolt fix"],
-        image: "/bigriyo/other/door.webp",
+        image: "/bigriyo/other/2.webp",
         startingPrice: 500,
         rating: 4.6,
         reviewCount: 48,
@@ -1654,7 +1945,7 @@ export const serviceList: ServiceCategory[] = [
           "Inverter sync check",
           "Charge controller testing"
         ],
-        image: "/bigriyo/other/solar.webp",
+        image: "/bigriyo/other/3.webp",
         startingPrice: 1000,
         rating: 4.7,
         reviewCount: 34,
@@ -1695,7 +1986,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Keep your electric vehicle charging safely with certified high-voltage cable testing, breaker upgrades, and professional wallbox mounting. We verify grounding integrity, fix communication errors between charger and EV, and ensure optimal power delivery to prevent electrical trips during fast sessions.",
         features: ["Earthing verification", "Wallbox mounting", "Breaker upgrade", "High-voltage cable test"],
-        image: "/bigriyo/other/evcharger.webp",
+        image: "/bigriyo/other/4.webp",
         startingPrice: 1200,
         rating: 4.9,
         reviewCount: 21,
@@ -1736,7 +2027,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Fix sinking office chairs, broken tilt mechanisms, and squeaky bases. We replace faulty hydraulic gas lift cylinders, install smooth-gliding castor wheels, and repair broken armrests and tilt plates to restore ergonomic comfort and mobility at your workspace.",
         features: ["Hydraulic cylinder swap", "Castor wheel replacement", "Base plate repair", "Tilt mechanism fix"],
-        image: "/bigriyo/other/chair.webp",
+        image: "/bigriyo/other/5.webp",
         startingPrice: 450,
         rating: 4.6,
         reviewCount: 53,
@@ -1782,7 +2073,7 @@ export const serviceList: ServiceCategory[] = [
           "Frame joint repair",
           "Cushion firmness adjustment"
         ],
-        image: "/bigriyo/other/sofa.webp",
+        image: "/bigriyo/other/6.webp",
         startingPrice: 1500,
         rating: 4.7,
         reviewCount: 42,
@@ -1823,7 +2114,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Hygienic high-pressure cleaning and sludge removal combined with polyurethane leak sealing for plastic and concrete residential water tanks. We sterilize interior surfaces with anti-bacterial treatments and repair structural cracks to ensure clean and safe household water supply.",
         features: ["Vacuum sludge clearance", "UV disinfection", "Polyurethane leak seal", "Anti-bacterial coating"],
-        image: "/bigriyo/other/tank.webp",
+        image: "/bigriyo/other/7.webp",
         startingPrice: 1000,
         rating: 4.8,
         reviewCount: 65,
@@ -1864,7 +2155,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Stop running toilet water, fix internal flush tank mechanisms, replace leaking wax rings, and secure loose seat hinges. Our plumbers resolve water seepage around the base, replace faulty siphon kits, and ensure clean, odor-free, and trouble-free bathroom facilities.",
         features: ["Flush kit replacement", "Wax ring reseal", "Seat hinge fix", "Base leak repair"],
-        image: "/bigriyo/other/commode.webp",
+        image: "/bigriyo/other/8.webp",
         startingPrice: 500,
         rating: 4.5,
         reviewCount: 50,
@@ -1905,7 +2196,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Repair aluminum, UPVC, and wooden windows for smooth sliding and quiet operation. We replace worn track rollers, seal cracked glass panes, install fresh handles and locking latches, and apply weatherstripping to eliminate drafts and rain seepage.",
         features: ["Track roller replacement", "Glass pane sealing", "Handle replacement", "Weatherstrip fitting"],
-        image: "/bigriyo/other/window.webp",
+        image: "/bigriyo/other/9.webp",
         startingPrice: 400,
         rating: 4.4,
         reviewCount: 28,
@@ -1946,7 +2237,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Comprehensive plumbing repairs for kitchens, bathrooms, and outdoor pipework. Our experienced plumbers fix concealed pipe leaks, install modern taps and mixer valves, clear stubborn drain blockages, and check water pressure throughout your property for a leak-free home.",
         features: ["Pipe leak repair", "Tap & mixer fitting", "Drain unblocking", "Pressure check"],
-        image: "/bigriyo/other/plumbing.webp",
+        image: "/bigriyo/other/10.webp",
         startingPrice: 400,
         rating: 4.9,
         reviewCount: 160,
@@ -1987,7 +2278,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Restore damaged false ceilings caused by water leaks, physical impacts, or structural sagging. We seamlessly patch cracked gypsum boards, re-anchor loose metal grid channels, repair POP moldings, and perform precise touch-up painting for an invisible, flawless finish.",
         features: ["Crack patching", "Channel re-anchoring", "Spot painting", "POP molding fix"],
-        image: "/bigriyo/other/ceiling.webp",
+        image: "/bigriyo/other/11.webp",
         startingPrice: 1200,
         rating: 4.6,
         reviewCount: 25,
@@ -2028,7 +2319,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Engine oil changing, spark plug checks, and voltage regulator adjustments for residential and commercial backup generators. We service carburetors, overhaul faulty starter motors, clean fuel injectors, and calibrate AVR units for stable, flicker-free power output.",
         features: ["Oil & filter change", "AVR replacement", "Starter motor overhaul", "Carburetor tuning"],
-        image: "/bigriyo/other/generator.webp",
+        image: "/bigriyo/other/12.webp",
         startingPrice: 1500,
         rating: 4.7,
         reviewCount: 31,
@@ -2069,7 +2360,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Commercial and residential elevator and escalator maintenance and repairs. Our certified technicians execute comprehensive safety brake testing, align guide rails, calibrate door sensors, inspect control panels, and lubricate high-tension cables for smooth and safe operation.",
         features: ["Safety brake test", "Door sensor calibration", "Cable lubrication", "Rail alignment"],
-        image: "/bigriyo/other/lift.webp",
+        image: "/bigriyo/other/13.webp",
         startingPrice: 3500,
         rating: 4.8,
         reviewCount: 15,
@@ -2115,7 +2406,7 @@ export const serviceList: ServiceCategory[] = [
           "Drive belt replacement",
           "Incline motor check"
         ],
-        image: "/bigriyo/other/treadmill.webp",
+        image: "/bigriyo/other/14.webp",
         startingPrice: 1000,
         rating: 4.5,
         reviewCount: 33,
@@ -2156,7 +2447,7 @@ export const serviceList: ServiceCategory[] = [
         description:
           "Tune up electric and petrol lawn mowers for clean cutting and peak lawn maintenance. We sharpen and balance dull cutting blades, clean clogged carburetors, replace snapped starter pull cords, and clean spark plugs for reliable engine starts.",
         features: ["Blade sharpening & balancing", "Carburetor cleaning", "Pull cord change", "Spark plug service"],
-        image: "/bigriyo/other/lawnmower.webp",
+        image: "/bigriyo/other/15.webp",
         startingPrice: 700,
         rating: 4.4,
         reviewCount: 14,
@@ -2187,6 +2478,163 @@ export const serviceList: ServiceCategory[] = [
             rating: 4,
             comment: "Lawn mower blade sharpening and carburetor clean done well.",
             date: "2026-02-01"
+          }
+        ]
+      },
+      {
+        slug: "smart-home-doorbell",
+        name: "Smart Home & Video Doorbell Repair",
+        shortDesc: "Video doorbell, smart lock, and Wi-Fi switch setup.",
+        description:
+          "Install, configure, and troubleshoot video doorbells, smart door locks, Wi-Fi switches, and motion sensor lights for modern apartments and homes. We resolve app pairing failures, chime wiring issues, and firmware glitches so your home security and automation stay responsive.",
+        features: [
+          "Video doorbell wiring & app setup",
+          "Smart lock calibration & battery check",
+          "Wi-Fi smart switch & sensor pairing",
+          "Chime & connectivity troubleshooting"
+        ],
+        image: "/bigriyo/other/16.webp",
+        startingPrice: 900,
+        rating: 4.7,
+        reviewCount: 32,
+        keywords: [
+          "smart",
+          "home",
+          "doorbell",
+          "video",
+          "lock",
+          "smartlock",
+          "switch",
+          "wifi",
+          "sensor",
+          "automation",
+          "chime",
+          "camera",
+          "fingerprint",
+          "keypad",
+          "app",
+          "pairing",
+          "security",
+          "installation",
+          "repair"
+        ],
+        reviews: [
+          {
+            userName: "Saurav Pradhan",
+            rating: 5,
+            comment: "Main gate ko video doorbell ra mobile app ramrari pair garidinu bhayo.",
+            date: "2026-05-09"
+          },
+          {
+            userName: "Priya Tuladhar",
+            rating: 4.5,
+            comment: "Smart door lock ko fingerprint sensor calibrate garepachhi smooth khulchha.",
+            date: "2026-08-14"
+          }
+        ]
+      },
+      {
+        slug: "septic-tank-drainage",
+        name: "Septic Tank & Drainage Cleaning",
+        shortDesc: "Septic tank emptying, soak-pit, and main sewer clearing.",
+        description:
+          "Hygienic septic tank vacuum cleaning, soak-pit unclogging, and main underground sewer line clearance for residential houses and commercial buildings. We eliminate foul odors, overflow issues, and slow-draining outdoor chambers safely and cleanly.",
+        features: [
+          "Septic tank sludge suction",
+          "Main sewer line unblocking",
+          "Soak-pit & manhole clearing",
+          "Odor & overflow inspection"
+        ],
+        image: "/bigriyo/other/17.webp",
+        startingPrice: 2500,
+        rating: 4.7,
+        reviewCount: 41,
+        keywords: [
+          "septic",
+          "tank",
+          "drainage",
+          "sewer",
+          "soakpit",
+          "manhole",
+          "clog",
+          "blocked",
+          "overflow",
+          "smell",
+          "odor",
+          "sludge",
+          "vacuum",
+          "suction",
+          "cleaning",
+          "pipe",
+          "underground",
+          "plumbing",
+          "sanitation"
+        ],
+        reviews: [
+          {
+            userName: "Rajendra Maharjan",
+            rating: 5,
+            comment: "Main drainage line ra septic tank safa garera overflow problem ekai chin ma solve bhayo.",
+            date: "2026-05-16"
+          },
+          {
+            userName: "Kabita Shrestha",
+            rating: 4.5,
+            comment: "Clean kaam garnu bhayo, ganaune samasya pani hatyo.",
+            date: "2026-08-03"
+          }
+        ]
+      },
+      {
+        slug: "roof-waterproofing",
+        name: "Roof Waterproofing & Seepage Repair",
+        shortDesc: "RCC slab crack sealing, dampness, and monsoon coating.",
+        description:
+          "Protect your home from monsoon ceiling leaks, wall dampness, and terrace cracks. We seal hairline RCC slab fractures, apply elastomeric waterproof coatings, fix rainwater outlet slopes, and treat parapet joints to stop water seepage permanently.",
+        features: [
+          "RCC roof crack sealing",
+          "Elastomeric waterproof coating",
+          "Wall dampness & seepage fix",
+          "Terrace drain slope check"
+        ],
+        image: "/bigriyo/other/18.webp",
+        startingPrice: 1500,
+        rating: 4.7,
+        reviewCount: 38,
+        keywords: [
+          "roof",
+          "waterproofing",
+          "seepage",
+          "damp",
+          "dampness",
+          "leak",
+          "leakage",
+          "terrace",
+          "slab",
+          "rcc",
+          "crack",
+          "coating",
+          "monsoon",
+          "rain",
+          "ceiling",
+          "wall",
+          "parapet",
+          "structural",
+          "repair"
+        ],
+        reviews: [
+          {
+            userName: "Bishnu Prasad Adhikari",
+            rating: 5,
+            comment:
+              "Chhat bata pani rasera ceiling bigriyeko thiyo, crack seal ra coating garepachhi leak bandha bhayo.",
+            date: "2026-06-24"
+          },
+          {
+            userName: "Anupa Gurung",
+            rating: 4.5,
+            comment: "Monsoon agadi terrace waterproofing garauda dherai rahat bhayo.",
+            date: "2026-09-10"
           }
         ]
       }

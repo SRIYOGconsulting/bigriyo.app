@@ -14,8 +14,8 @@ const CookiePolicy = () => {
       <Ribbon name="Cookie Policy" showFontSize={true} />
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
         <Heading
-          heading="Our Cookie Policy"
-          subHeading="Please read our Cookie Policy carefully before using BIGRIYO or any of our services or anything operated by us."
+          heading="Cookie Policy"
+          subHeading="Please read the Cookie Policy carefully before using BIGRIYO or any of our services or anything operated by us."
         />
         <section className="rounded-xl p-6 shadow-md border border-border space-y-6">
           <p className="leading-relaxed">

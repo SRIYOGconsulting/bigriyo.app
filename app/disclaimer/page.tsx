@@ -13,8 +13,8 @@ const Disclaimer = () => {
       <Ribbon name="Disclaimer" showFontSize={true} />
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
         <Heading
-          heading="Our Disclaimer"
-          subHeading="Please read this Disclaimer carefully before using BIGRIYO or any of our services operated by SRIYOG."
+          heading="Disclaimer"
+          subHeading="Please read the Disclaimer carefully before using BIGRIYO or any of our services operated by SRIYOG."
         />
         <section className="rounded-xl p-6 shadow-md border border-border space-y-6">
           <p className="leading-relaxed">
