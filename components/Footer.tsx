@@ -32,15 +32,21 @@ const Footer = () => {
         </div>
       </section>
       <div className="max-w-7xl mx-auto px-4 lg:px-0">
-        <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-16 my-12">
+        <section className="grid grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-16 my-12">
           <div className="space-y-4 md:space-y-6 text-sm col-span-2">
             <div className="flex items-center font-bold gap-2 text-xl">
-              <AppLogo className="hidden" /> BIGRIYO Repairing Services
+              <AppLogo className="text-lg lg:text-xl" />
             </div>
             <p className="leading-relaxed">
               <strong>BIGRIYO</strong> is a repairing service aggregator digital platform based in Kamalpokhari,
               Kathmandu, Nepal, connecting customers with professional, reliable, genuine, insured, and vetted repair
               service providers for their homes, offices, businesses, or wherever repair solutions are needed.
+            </p>
+            <p className="leading-relaxed lg:hidden">
+              We connect customers with service professionals based on their expertise, service area, availability, and
+              the specific nature of the repair or maintenance requirement. By leveraging technology and Artificial
+              Intelligence (AI), we aim to intelligently match customers with suitable service providers who have the
+              right skills and experience to solve their specific problems.
             </p>
           </div>
           {footerColumns.map((col, idx) => (
@@ -60,7 +66,6 @@ const Footer = () => {
         </section>
 
         <section className="my-12 space-y-6 lg:space-y-2">
-          <h3 className="text-xl md:tetx-2xl font-semibold md:text-center lg:text-left">Follow Us</h3>
           <div className="flex flex-col lg:flex-row md:items-center justify-between gap-8 md:gap-4">
             <div className="flex items-center flex-wrap gap-2">
               {footSocialLinks.map((link) => (
@@ -108,19 +113,18 @@ const Footer = () => {
           </div>
         </section>
 
-        {/* Legal Section */}
-        <section className="flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-2 py-6 border-t text-xs md:text-sm text-center md:text-left md:font-semibold">
-          <p className="flex flex-col md:flex-row items-center gap-2 md:gap-1">
-            <span>All Rights Reserved. &copy; 2018-{new Date().getFullYear()}</span>
-            <span>BIGRIYO ( A SRIYOG Consulting Initiative )</span>
+        <section className="flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-4 py-6 border-t text-xs md:text-sm text-center md:text-left md:font-semibold">
+          <p className="flex flex-col md:flex-row items-center gap-4 md:gap-1">
+            <span className="font-medium">All Rights Reserved. &copy; 2018-{new Date().getFullYear()}</span>
+            <span className="font-medium">BIGRIYO ( A SRIYOG Consulting Initiative )</span>
           </p>
 
-          <div className="space-x-2 font-semibold">
+          <div className="space-x-4 font-semibold">
+            <Link href="/privacy">Privacy Policy</Link>
+            <span>|</span>
             <Link href="/disclaimer">Disclaimer</Link>
             <span>|</span>
             <Link href="/tos">Terms of Service</Link>
-            <span>|</span>
-            <Link href="/privacy">Privacy Policy</Link>
           </div>
         </section>
       </div>

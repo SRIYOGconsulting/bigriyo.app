@@ -10,7 +10,7 @@ const Sidekick = () => {
   const { visible } = useCookie();
 
   useEffect(() => {
-    const handleScroll = () => setShowBackToTopBtn(window.scrollY > 0);
+    const handleScroll = () => setShowBackToTopBtn(window.scrollY > 100);
     handleScroll();
 
     window.addEventListener("scroll", handleScroll);
