@@ -39,17 +39,16 @@ const BlogDetails = async ({ params }: BlogDetailProps) => {
 
   return (
     <div className="mb-4 lg:mb-12">
-      {/* Banner / Hero Section */}
       <div className="relative left-[50%] right-[50%] -mx-[50vw] flex min-h-[360px] w-screen items-end overflow-hidden bg-muted">
         <Image src={blog.image} alt={blog.title} fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/30" />
         <div className="container relative z-10 max-w-7xl mx-auto px-4 lg:px-0 pb-12">
-          <nav className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <Link href="/blogs" className="transition-colors hover:text-primary-foreground">
+          <nav className="flex flex-wrap items-center gap-2 text-sm text-primary-foreground">
+            <Link href="/blogs" className="opacity-75 transition-opacity hover:opacity-100">
               Blogs
             </Link>
-            <span>/</span>
-            <span className="font-medium text-primary-foreground">{blog.category}</span>
+            <span className="opacity-50">/</span>
+            <span className="font-medium">{blog.category}</span>
           </nav>
 
           <div className="max-w-3xl text-primary-foreground mt-4">

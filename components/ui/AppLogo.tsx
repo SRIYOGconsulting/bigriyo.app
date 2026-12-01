@@ -15,7 +15,7 @@ const AppLogo: React.FC<AppLogoProps> = ({ className }) => {
         height={144}
         className="w-10 md:w-12 object-contain bg-primary/10 rounded"
       />
-      <h5 className={`${className} font-bold tracking-wider`}>BIGRIYO</h5>
+      <h5 className={`${className} font-bold tracking-wide`}>BIGRIYO</h5>
     </Link>
   );
 };

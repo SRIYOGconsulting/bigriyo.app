@@ -1,7 +1,7 @@
 import { contactBoxLinks, footerColumns, footSocialLinks } from "@/constants";
 import Image from "next/image";
+import AppLogo from "@/components/ui/AppLogo";
 import Link from "next/link";
-import AppLogo from "./ui/AppLogo";
 
 const Footer = () => {
   return (
@@ -10,7 +10,7 @@ const Footer = () => {
         <div className="max-w-7xl mx-auto px-4 lg:px-0 flex flex-col lg:flex-row items-center justify-between gap-4">
           <div className="flex flex-col gap-2 text-center lg:text-left lg:max-w-[50%]">
             <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold">
-              Join as a professional and start earning with BIGRIYO.
+              Join as a Professional and Start Earning with BIGRIYO.
             </h2>
             <p className="text-sm md:text-base text-secondary-foreground/80">
               Connect with customers, showcase your repairing skills, and grow your professional opportunities with
@@ -22,6 +22,11 @@ const Footer = () => {
               href="/career"
               className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
               We are Hiring
+            </Link>
+            <Link
+              href="/partner"
+              className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
+              Join Partnership
             </Link>
             <Link
               href="/register?role=provider"

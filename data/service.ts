@@ -1,6 +1,6 @@
 import { ServiceCategory } from "@/types";
 
-export const serviceList: ServiceCategory[] = [
+export const serviceCategories: ServiceCategory[] = [
   {
     slug: "electric-items",
     name: "Electric Items",
@@ -898,7 +898,7 @@ export const serviceList: ServiceCategory[] = [
       },
       {
         slug: "gas-regulator-hose",
-        name: "LPG Gas Regulator & Hose Servicing",
+        name: "Gas Regulator & Hose Repair",
         shortDesc: "Gas pipe replacement, regulator check, and leak testing.",
         description:
           "Ensure kitchen safety with certified LPG regulator inspection, high-pressure rubber/braided hose replacement, and clamp tightening. We detect hidden gas leaks, resolve low-pressure flame issues, and secure cylinder-to-stove connections for worry-free cooking.",
@@ -945,8 +945,8 @@ export const serviceList: ServiceCategory[] = [
       },
       {
         slug: "dish-rack-organizer",
-        name: "Dish Rack & Organizer Installation",
-        shortDesc: "Wall-mounted racks, pull-out baskets, and utensil holders.",
+        name: "Dish Rack & Organizer Repair",
+        shortDesc: "Wall-mounted racks, baskets, and utensil holders.",
         description:
           "Professional mounting, alignment, and repair for stainless steel dish racks, pull-out kitchen baskets, cutlery trays, and wall-mounted spice or utensil organizers. We drill cleanly into tile or concrete walls and reinforce loose brackets for sturdy everyday storage.",
         features: ["Wall-mounted rack drilling & setup", "Pull-out basket alignment", "Rusted bracket & tray fix"],
@@ -1435,8 +1435,8 @@ export const serviceList: ServiceCategory[] = [
       },
       {
         slug: "data-recovery-backup",
-        name: "Data Recovery & Backup Setup",
-        shortDesc: "File recovery from dead drives and automated backup setup.",
+        name: "Data Recovery & Repair",
+        shortDesc: "File recovery from drives and automated backup setup.",
         description:
           "Retrieve important documents, photos, and work files from corrupted drives, formatted partitions, or non-booting laptops and external HDDs/SSDs. We also configure automated local and cloud backups so your data stays protected against hardware failure or accidental loss.",
         features: [
@@ -1487,7 +1487,7 @@ export const serviceList: ServiceCategory[] = [
       },
       {
         slug: "smart-tv-streaming-setup",
-        name: "Smart TV & Streaming Setup",
+        name: "Smart TV Repair",
         shortDesc: "TV box setup, casting fixes, and HDMI/audio sync.",
         description:
           "Troubleshoot Android TV boxes, streaming sticks, screen casting, and TV-to-speaker/soundbar connections. We resolve buffering on local ISPs, update firmware, fix HDMI CEC and audio lag issues, and set up essential streaming and remote controls cleanly.",
@@ -1534,7 +1534,7 @@ export const serviceList: ServiceCategory[] = [
       },
       {
         slug: "office-network-lan",
-        name: "Office Network & LAN Cabling",
+        name: "Office Network Repair",
         shortDesc: "Cat6 cabling, switch setup, and office Wi-Fi tuning.",
         description:
           "Set up and troubleshoot wired Ethernet (LAN), network switches, patch panels, and multi-room Wi-Fi for small offices, clinics, and home-office setups. We crimp RJ45 connectors, trace cable faults, and optimize routing so workstations stay connected without drops.",
@@ -2483,7 +2483,7 @@ export const serviceList: ServiceCategory[] = [
       },
       {
         slug: "smart-home-doorbell",
-        name: "Smart Home & Video Doorbell Repair",
+        name: "Video Doorbell Repair",
         shortDesc: "Video doorbell, smart lock, and Wi-Fi switch setup.",
         description:
           "Install, configure, and troubleshoot video doorbells, smart door locks, Wi-Fi switches, and motion sensor lights for modern apartments and homes. We resolve app pairing failures, chime wiring issues, and firmware glitches so your home security and automation stay responsive.",
@@ -2535,7 +2535,7 @@ export const serviceList: ServiceCategory[] = [
       },
       {
         slug: "septic-tank-drainage",
-        name: "Septic Tank & Drainage Cleaning",
+        name: "Septic Tank Repair",
         shortDesc: "Septic tank emptying, soak-pit, and main sewer clearing.",
         description:
           "Hygienic septic tank vacuum cleaning, soak-pit unclogging, and main underground sewer line clearance for residential houses and commercial buildings. We eliminate foul odors, overflow issues, and slow-draining outdoor chambers safely and cleanly.",
@@ -2587,8 +2587,8 @@ export const serviceList: ServiceCategory[] = [
       },
       {
         slug: "roof-waterproofing",
-        name: "Roof Waterproofing & Seepage Repair",
-        shortDesc: "RCC slab crack sealing, dampness, and monsoon coating.",
+        name: "Roof & Seepage Repair",
+        shortDesc: "RCC crack sealing, dampness, and monsoon coating.",
         description:
           "Protect your home from monsoon ceiling leaks, wall dampness, and terrace cracks. We seal hairline RCC slab fractures, apply elastomeric waterproof coatings, fix rainwater outlet slopes, and treat parapet joints to stop water seepage permanently.",
         features: [

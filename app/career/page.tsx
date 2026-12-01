@@ -70,7 +70,7 @@ const Career = () => {
             {openPositions.map((job, index) => (
               <div
                 key={index}
-                className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-lg border border-border bg-card text-card-foreground">
+                className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-lg border border-border">
                 <div className="space-y-1">
                   <h4 className="text-lg font-semibold">{job.role}</h4>
                   <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">

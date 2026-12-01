@@ -22,13 +22,13 @@ const Contact = () => {
           subHeading="Contact Us & Relay Your Queries via the form or quick contacts below. Please check the FAQ page as well."
         />
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="relative h-96 lg:h-144 rounded-lg lg:order-2 shadow-xl">
+          <div className="relative w-full h-64 lg:h-132 lg:aspect-square overflow-hidden rounded-lg lg:order-2">
             <Image
               fill
-              src="/contact/1.webp"
+              src="/about/1.webp"
               alt="Repair Center Workshop"
-              sizes="800px"
-              className="w-full h-auto object-cover rounded-lg"
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover"
             />
             <div className="pointer-events-none hidden dark:block absolute inset-0 bg-black/50" />
           </div>

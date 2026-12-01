@@ -20,7 +20,7 @@ const FeaturedBlog: React.FC<FeaturedBlogProps> = ({ blog, head }) => {
     <section
       className={`${head ? "" : "bg-card border border-border p-4 rounded-xl"} group flex flex-col justify-between gap-4`}>
       <div className="relative h-72 lg:h-96 w-full">
-        <Image fill src={blog.image} alt={blog.title} sizes="1200px" className="object-cover aspect-video rounded-xl" />
+        <Image fill src={blog.image} alt={blog.title} sizes="100vw" className="object-cover rounded-xl" />
       </div>
 
       <div className="flex items-center justify-between gap-2">

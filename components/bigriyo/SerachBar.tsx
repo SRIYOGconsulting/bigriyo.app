@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import useStatus from "@/context/Status";
-import { filterServices } from "@/lib/service";
+import { filterServices } from "@/lib";
 
 interface ServiceSearchBarProps {
   initialQuery: string;

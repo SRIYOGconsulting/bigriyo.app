@@ -1,7 +1,7 @@
-import { serviceList } from "@/data";
+import { serviceCategories } from "@/data";
 import { getLevenshteinDistance } from "@/utils/fuze";
 
-const services = serviceList.flatMap((category) =>
+const services = serviceCategories.flatMap((category) =>
   category.services.map((service) => ({
     ...service,
     categorySlug: category.slug

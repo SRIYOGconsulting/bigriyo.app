@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { serviceList } from "@/data";
+import { serviceCategories } from "@/data";
 import ServiceSearchBar from "@/components/bigriyo/SerachBar";
 import Image from "next/image";
 import Heading from "@/components/ui/Heading";
-import { filterServices } from "@/lib/service";
+import { filterServices } from "@/lib";
 import type { Service } from "@/types";
 import Link from "next/link";
 
@@ -100,7 +100,7 @@ const Services = async ({ searchParams }: ServicesProps) => {
             className="mt-4 lg:mt-12"
           />
           <div className="space-y-16">
-            {serviceList.map((category) => (
+            {serviceCategories.map((category) => (
               <section key={category.slug} className="flex flex-col gap-6">
                 <div className="group relative flex min-h-[280px] items-end overflow-hidden rounded-xl border border-border transition-all hover:shadow-lg md:min-h-[320px]">
                   <Image

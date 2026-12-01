@@ -22,8 +22,8 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
           <div className="flex items-center gap-4">
             <AppLogo className="hidden" />
             <div className="font-bold">
-              <p className="text-sm text-muted-foreground uppercase tracking-wider">Welcome to</p>
-              <h3 className="text-2xl tracking-wide">BIGRIYO Repairing Services</h3>
+              <p className="text-xl tracking-wide text-muted-foreground">BIGRIYO</p>
+              <h3 className="text-2xl">Professional Repairing Services</h3>
             </div>
           </div>
 

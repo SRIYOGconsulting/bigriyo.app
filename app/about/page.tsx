@@ -45,14 +45,15 @@ const About = () => {
         />
         <div className="space-y-12 md:space-y-16">
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="rounded-lg lg:order-2">
+            <div className="relative w-full h-64 lg:h-124 lg:aspect-square overflow-hidden rounded-lg lg:order-2">
               <Image
+                fill
                 src="/about/1.webp"
                 alt="Repair Center Workshop"
-                width={800}
-                height={800}
-                className="block w-full lg:w-4/5 lg:ml-auto h-auto object-cover rounded-lg lg:aspect-square"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
               />
+              <div className="pointer-events-none hidden dark:block absolute inset-0 bg-black/50" />
             </div>
             <div className="space-y-8 lg:space-y-12 lg:order-1">
               <h3 className="text-3xl lg:text-4xl font-extrabold">

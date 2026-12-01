@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { serviceList } from "@/data";
+import { serviceCategories } from "@/data";
 import Image from "next/image";
 import Link from "next/link";
 import ReviewForm from "@/components/bigriyo/ReviewForm";
@@ -17,7 +17,7 @@ interface PricingCardProps {
 }
 
 function getServiceBySlug(slug: string) {
-  for (const category of serviceList) {
+  for (const category of serviceCategories) {
     const service = category.services.find((s) => s.slug === slug);
     if (service) return service;
   }
@@ -27,7 +27,7 @@ function getServiceBySlug(slug: string) {
 export async function generateStaticParams() {
   const paths: { slug: string }[] = [];
 
-  serviceList.forEach((categoryItem) => {
+  serviceCategories.forEach((categoryItem) => {
     categoryItem.services.forEach((serviceItem) => {
       paths.push({
         slug: serviceItem.slug
@@ -83,12 +83,12 @@ const ServiceDetails = async ({ params }: ServiceDetailProps) => {
         <Image src={service.image} alt={service.name} fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/30" />
         <div className="container relative z-10 max-w-7xl mx-auto px-4 lg:px-0 pb-12">
-          <nav className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <Link href="/bigriyo" className="transition-colors hover:text-primary-foreground">
+          <nav className="flex flex-wrap items-center gap-2 text-sm text-primary-foreground">
+            <Link href="/bigriyo" className="opacity-75 transition-opacity hover:opacity-100">
               Services
             </Link>
-            <span>/</span>
-            <span className="font-medium text-primary-foreground">{service.name}</span>
+            <span className="opacity-50">/</span>
+            <span className="font-medium">{service.name}</span>
           </nav>
 
           <div className="max-w-3xl text-primary-foreground mt-4">

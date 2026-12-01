@@ -10,11 +10,13 @@ const Sidekick = () => {
   const { visible } = useCookie();
 
   useEffect(() => {
-    const handleScroll = () => setShowBackToTopBtn(window.scrollY > 100);
-    handleScroll();
+    const handleScroll = () => {
+      setShowBackToTopBtn(window.scrollY > window.innerHeight * 2);
+    };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => removeEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });

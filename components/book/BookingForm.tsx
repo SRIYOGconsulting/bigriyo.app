@@ -2,7 +2,7 @@
 
 import { isNameInvalid, isPhoneNumberInvalid } from "@/utils/validate";
 import useStatus from "@/context/Status";
-import { serviceList } from "@/data";
+import { serviceCategories } from "@/data";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -26,7 +26,7 @@ const initialFormData = {
 const BookForm = () => {
   const [loading, setLoading] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string>(serviceList[0]?.slug || "");
+  const [activeCategory, setActiveCategory] = useState<string>(serviceCategories[0]?.slug || "");
   const [formData, setFormData] = useState(initialFormData);
   const { showStatus } = useStatus();
   const { user } = useAuth();
@@ -42,7 +42,7 @@ const BookForm = () => {
   useEffect(() => {
     if (!repairParam) return;
 
-    for (const category of serviceList) {
+    for (const category of serviceCategories) {
       const matchedService = category.services.find(
         (service) => service.slug.toLowerCase() === repairParam.toLowerCase()
       );
@@ -104,7 +104,7 @@ const BookForm = () => {
     }
   };
 
-  const currentCategoryData = serviceList.find((cat) => cat.slug === activeCategory);
+  const currentCategoryData = serviceCategories.find((cat) => cat.slug === activeCategory);
   const inputStyles = "w-full px-4 py-2 border border-border rounded outline-none focus:ring-1 focus:ring-secondary";
 
   return (
@@ -135,7 +135,7 @@ const BookForm = () => {
 
         {/* Category Navigation Tabs */}
         <div className="flex flex-wrap gap-2 border-b border-border pb-2">
-          {serviceList.map((category) => (
+          {serviceCategories.map((category) => (
             <button
               key={category.slug}
               type="button"
