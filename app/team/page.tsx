@@ -78,13 +78,15 @@ const Team = () => {
             <div
               key={member.id}
               className="flex flex-col items-center rounded-lg p-4 border border-border shadow-md hover:-translate-y-1 transition">
-              <Image
-                width={196}
-                height={196}
-                src={member.image}
-                alt={member.name}
-                className="rounded-full object-cover shadow-md w-32 h-32 md:w-48 md:h-48"
-              />
+              <div className="relative w-32 h-32 md:w-48 md:h-48">
+                <Image
+                  fill
+                  src={member.image}
+                  alt={member.name}
+                  sizes="(max-width:768px) 128px, 192px"
+                  className="rounded-full object-cover shadow-md"
+                />
+              </div>
               <h3 className="font-semibold mt-4 text-lg">{member.name}</h3>
               <p className="text-sm">{member.role}</p>
             </div>

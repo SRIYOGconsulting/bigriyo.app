@@ -20,7 +20,13 @@ const FeaturedBlog: React.FC<FeaturedBlogProps> = ({ blog, head }) => {
     <section
       className={`${head ? "" : "bg-card border border-border p-4 rounded-xl"} group flex flex-col justify-between gap-4`}>
       <div className="relative h-72 lg:h-96 w-full">
-        <Image fill src={blog.image} alt={blog.title} sizes="100vw" className="object-cover rounded-xl" />
+        <Image
+          fill
+          src={blog.image}
+          alt={blog.title}
+          sizes={head ? "100vw" : "(max-width: 1024px) 100vw, 50vw"}
+          className="object-cover rounded-xl"
+        />
       </div>
 
       <div className="flex items-center justify-between gap-2">
@@ -73,7 +79,7 @@ const Blogs = () => {
           <FeaturedBlog key={blog.id} blog={blog} head={false} />
         ))}
       </div>
-      <h3 className="font-semibold uppercase text-sm mt-8 mb-4">Explore More Blogs</h3>
+      <h3 className="font-semibold uppercase text-sm mt-8 mb-4">Read More Blogs</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {blogList.map((blog) => (
           <Link

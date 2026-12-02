@@ -3,7 +3,7 @@ export const qrCards = [
     id: 1,
     title: "Payment",
     image: "/qr/1.webp",
-    description: "Make secure payments for services."
+    description: "Make secure payments for all our service bookings."
   },
   {
     id: 2,

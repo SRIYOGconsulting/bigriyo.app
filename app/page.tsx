@@ -22,8 +22,12 @@ const Home = () => {
             <h1 className="inline-flex px-3 py-1 font-bold text-md md:text-xl border-2 border-secondary/30 bg-secondary/80 text-secondary-foreground rounded-full">
               BIGRIYO
             </h1>
-            <h3 className="font-bold text-3xl lg:text-4xl mt-2 mb-4 lg:w-2/3">
+            <h3 className="md:hidden font-bold text-3xl mt-2 mb-4">
               Professional Repairing Services in Kathmandu & Beyond!
+            </h3>
+            <h3 className="hidden md:block font-bold text-4xl mt-2 mb-4 lg:w-2/3">
+              <p>Professional Repairing Services in</p>
+              <p>Kathmandu & Beyond!</p>
             </h3>
             <p className="hidden md:block opacity-90">
               Our platform is dedicated to providing professional, reliable, genuine, insured, and vetted repair
@@ -49,14 +53,18 @@ const Home = () => {
 
       <div className="max-w-7xl mx-auto px-4 lg:px-0">
         <section className="my-12 md:my-24">
-          <h2 className="text-xl md:text-4xl text-5xl font-bold text-center mb-4 md:mb-12">Explore Our Services</h2>
+          <h2 className="text-xl md:text-4xl text-5xl font-bold text-center mb-4">Explore Our Services</h2>
+          <p className="md:text-lg font-medium text-center text-muted-foreground mb-4 md:mb-12">
+            Comprehensive repair, maintenance, and tailored solutions across the sectors we serve.
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-2 md:gap-6">
             {services.map((service) => (
               <Link
                 key={service.slug}
                 href={`/bigriyo/${service.slug}`}
                 className="text-xs md:text-base border-2 border-border px-4 py-1.5 md:px-6 md:py-3 rounded-full transition-colors hover:bg-secondary hover:text-secondary-foreground hover:border-secondary duration-300">
-                {service.name}
+                <span className="hidden md:block">{service.name}</span>
+                <span className="md:hidden">{service.name.replace(/\s+\S+$/, "")}</span>
               </Link>
             ))}
           </div>
@@ -85,7 +93,7 @@ const Home = () => {
                   fill
                   src={featuredBlog.image}
                   alt={featuredBlog.title}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="rounded-xl object-cover"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-black/30 dark:bg-black/50 rounded-xl" />
@@ -119,7 +127,7 @@ const Home = () => {
                     fill
                     src={blog.image}
                     alt={blog.title}
-                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="rounded-xl object-cover"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-black/30 dark:bg-black/50 rounded-xl" />
@@ -202,7 +210,7 @@ const Home = () => {
             {testimonials.map((testimonial, index) => (
               <div
                 key={testimonial.id}
-                className={`${index > 2 ? "hidden md:flex" : "flex"} flex-col justify-between relative h-full border-2 border-border rounded-2xl shadow-md p-4 transition-shadow duration-300 hover:shadow-lg`}>
+                className={`${index >= 3 ? "hidden md:flex" : "flex"} flex-col justify-between relative h-full border-2 border-border rounded-2xl shadow-md p-4 transition-shadow duration-300 hover:shadow-lg`}>
                 <div className="text-5xl text-secondary font-bold font-serif">“</div>
                 <p className="line-clamp-4 leading-relaxed text-muted-foreground mb-4">{testimonial.testimonial}</p>
                 <div className="flex items-center gap-4">
@@ -233,12 +241,8 @@ const Home = () => {
         </section>
 
         <section className="my-12 md:my-24">
-          <div className="flex items-center gap-2">
-            <div className="h-2 w-12 rounded-full bg-secondary/80"></div>
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Our Partners</h3>
-          </div>
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold my-4">Trusted Collaborators</h2>
-          <p className="md:text-lg font-medium mb-4 md:mb-12">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl text-center font-bold mb-4">Trusted Collaborators</h2>
+          <p className="md:text-lg font-medium text-center text-muted-foreground mb-4 md:mb-12">
             Leading manufacturers, suppliers, and organizations we work with to deliver reliable service.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 md:[&>*:last-child]:hidden lg:[&>*:last-child]:flex lg:grid-cols-4 gap-2 md:gap-4">

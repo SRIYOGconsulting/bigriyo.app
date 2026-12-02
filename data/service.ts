@@ -603,7 +603,7 @@ export const serviceCategories: ServiceCategory[] = [
       },
       {
         slug: "juicer-and-blender",
-        name: "Juicer and Blender Repair",
+        name: "Juicer & Blender Repair",
         shortDesc: "Blade assembly, motor, and gear replacements.",
         description:
           "Fix slow blades, leaking jars, and noisy blender motors. We replace stripped gear teeth, seal leaks with fresh gaskets, and tune up motors for smooth smoothie making and juice extraction.",
@@ -1344,7 +1344,7 @@ export const serviceCategories: ServiceCategory[] = [
         ],
         reviews: [
           {
-            userName: "Santosh आले",
+            userName: "Santosh Ale",
             rating: 5,
             comment: "Shop ko CCTV camera no signal aairathiyo, wiring leak solve bhayo.",
             date: "2026-02-27"
@@ -1435,7 +1435,7 @@ export const serviceCategories: ServiceCategory[] = [
       },
       {
         slug: "data-recovery-backup",
-        name: "Data Recovery & Repair",
+        name: "Data Disk & Drive Repair",
         shortDesc: "File recovery from drives and automated backup setup.",
         description:
           "Retrieve important documents, photos, and work files from corrupted drives, formatted partitions, or non-booting laptops and external HDDs/SSDs. We also configure automated local and cloud backups so your data stays protected against hardware failure or accidental loss.",
@@ -1804,7 +1804,7 @@ export const serviceCategories: ServiceCategory[] = [
       },
       {
         slug: "woofer",
-        name: "Woofer and Subwoofer Repair",
+        name: "Woofer & Subwoofer Repair",
         shortDesc: "Sound distortion, amplifier, and cone repair.",
         description:
           "Fix distorted bass response, dead subwoofers, and blown amplifier boards. We perform speaker cone re-foaming and repair audio input jacks to deliver deep, clean, and thunderous bass performance.",
@@ -2062,8 +2062,8 @@ export const serviceCategories: ServiceCategory[] = [
         ]
       },
       {
-        slug: "sofa",
-        name: "Sofa and Couch Repair",
+        slug: "sofa-couch",
+        name: "Sofa & Couch Repair",
         shortDesc: "Cushion sagging, spring fix, and fabric renewal.",
         description:
           "Restore original comfort and elegance to your living room seating with high-density foam re-padding, webbing and spring tightening, and structural frame joint repairs. We eliminate sagging seat cushions, fix broken wooden supports, and restore firm lumbar support.",

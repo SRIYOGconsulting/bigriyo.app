@@ -186,7 +186,7 @@ const PartnershipForm = () => {
 
       <div className="flex flex-col gap-1 md:col-span-2">
         <label htmlFor="message" className="font-medium">
-          Message <span className="text-failure">*</span>
+          Message
         </label>
         <textarea
           id="message"

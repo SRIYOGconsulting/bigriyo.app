@@ -8,13 +8,15 @@ interface AppLogoProps {
 const AppLogo: React.FC<AppLogoProps> = ({ className }) => {
   return (
     <Link href="/" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
-      <Image
-        src="/home/logo.webp"
-        alt="BIGRIYO Logo"
-        width={144}
-        height={144}
-        className="w-10 md:w-12 object-contain bg-primary/10 rounded"
-      />
+      <div className="relative w-10 h-10 md:w-12 md:h-12">
+        <Image
+          fill
+          src="/home/logo.webp"
+          alt="BIGRIYO Logo"
+          sizes="(max-width: 768px) 40px, 48px"
+          className="object-contain bg-primary/10 rounded"
+        />
+      </div>
       <h5 className={`${className} font-bold tracking-wide`}>BIGRIYO</h5>
     </Link>
   );

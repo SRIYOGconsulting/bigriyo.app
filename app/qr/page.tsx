@@ -18,21 +18,15 @@ const Qr = () => {
           heading="Important QR Codes"
           subHeading="SRIYOG provides QR codes for you to use for quick actions and save time."
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {qrCards.map((card) => (
-            <div key={card.id} className="rounded-lg border border-border overflow-hidden w-full max-w-xs shadow-md">
-              <div className=" flex flex-col gap-4 p-4">
-                <Image
-                  width={196}
-                  height={196}
-                  src={card.image}
-                  alt={card.title}
-                  className="w-full h-auto object-contain border border-border rounded"
-                />
-                <div className="space-y-2">
-                  <h3 className="text-lg lg:text-2xl font-semibold">{card.title}</h3>
-                  <p className="text-sm">{card.description}</p>
-                </div>
+            <div key={card.id} className="space-y-4 md:max-w-xs md:mx-auto rounded-xl border border-border p-6">
+              <div className="relative h-56 w-56 mx-auto rounded-lg bg-muted p-4">
+                <Image fill src={card.image} alt={card.title} sizes="224px" className="object-contain p-2" />
+              </div>
+              <div className="space-y-1 text-center">
+                <h3 className="text-lg font-semibold tracking-tight text-card-foreground lg:text-xl">{card.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{card.description}</p>
               </div>
             </div>
           ))}

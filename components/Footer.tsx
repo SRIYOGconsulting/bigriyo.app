@@ -20,17 +20,17 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row items-center gap-2">
             <Link
               href="/career"
-              className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
+              className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary transition-colors">
               We are Hiring
             </Link>
             <Link
               href="/partner"
-              className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
+              className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary transition-colors">
               Join Partnership
             </Link>
             <Link
               href="/register?role=provider"
-              className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
+              className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary transition-colors">
               Join as Professional
             </Link>
           </div>
@@ -39,8 +39,12 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-0">
         <section className="grid grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-16 my-12">
           <div className="space-y-4 md:space-y-6 text-sm col-span-2">
-            <div className="flex items-center font-bold gap-2 text-xl">
-              <AppLogo className="text-lg lg:text-xl" />
+            <div className="flex items-center gap-2 md:gap-4">
+              <AppLogo className="hidden" />
+              <div className="font-bold">
+                <p className="text-sm md:text-2xl lg:text-md tracking-wide">BIGRIYO</p>
+                <h3 className="text-md md:text-xl lg:text-sm text-muted-foreground">Professional Repairing Services</h3>
+              </div>
             </div>
             <p className="leading-relaxed">
               <strong>BIGRIYO</strong> is a repairing service aggregator digital platform based in Kamalpokhari,
@@ -100,7 +104,7 @@ const Footer = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 bg-secondary/80 rounded-lg px-6 py-3 w-full md:w-auto">
+                    className="flex items-center gap-2 bg-secondary rounded-lg px-6 py-3 w-full md:w-auto">
                     <Image src={link.src} alt={link.alt} width={24} height={24} className="h-6 w-6" />
                     <span className="text-sm">{link.label}</span>
                   </Link>
@@ -108,7 +112,7 @@ const Footer = () => {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="flex items-center gap-2 bg-secondary/80 rounded-lg px-6 py-3 w-full md:w-auto">
+                    className="flex items-center gap-2 bg-secondary rounded-lg px-6 py-3 w-full md:w-auto">
                     <Image src={link.src} alt={link.alt} width={24} height={24} className="h-6 w-6" />
                     <span className="text-sm">{link.label}</span>
                   </Link>

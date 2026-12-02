@@ -19,13 +19,13 @@ interface VmgoSectionProps {
 
 const VmgoSection: React.FC<VmgoSectionProps> = ({ title, items, imageSrc, imageAlt, imageOnLeft = true }) => {
   const imageContainer = (
-    <div className="hidden lg:flex items-center justify-center shrink-0 bg-secondary/50 border-2 border-secondary/20 w-56 h-56 p-8 rounded-xl">
-      <Image height={800} width={800} src={imageSrc} alt={imageAlt} className="w-full h-full" />
+    <div className="relative w-56 h-56 rounded-xl hidden lg:flex items-center justify-center shrink-0 bg-secondary/50 border-2 border-secondary/20">
+      <Image fill src={imageSrc} alt={imageAlt} sizes="224px" className="object-contain p-8" />
     </div>
   );
 
   const contentContainer = (
-    <div className="p-4 lg:p-8 rounded-xl bg-muted w-full">
+    <div className="p-4 lg:p-8 rounded-xl bg-card w-full">
       <h2 className="text-center lg:text-left text-xl lg:text-2xl font-bold mb-2 lg:mb-4">{title}</h2>
       <div className="text-sm md:text-md leading-relaxed space-y-2">
         {items.map((item, index) => (

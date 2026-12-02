@@ -19,13 +19,15 @@ interface AboutCardProps {
 const AboutCard: React.FC<AboutCardProps> = ({ title, image, desc }) => {
   return (
     <div className="flex flex-col md:flex-row lg:flex-col items-center gap-2 md:gap-4 bg-secondary text-secondary-foreground rounded-lg p-4 lg:p-6 border-2 border-border shadow-md hover:shadow-lg transition-shadow duration-300">
-      <Image
-        src={image}
-        alt={title}
-        width={800}
-        height={600}
-        className="w-16 h-16 lg:w-24 lg:h-24 mx-auto object-contain bg-muted/50 rounded-full p-4 border border-border"
-      />
+      <div className="relative w-16 h-16 lg:w-24 lg:h-24 mx-auto shrink-0">
+        <Image
+          fill
+          src={image}
+          alt={title}
+          sizes="(min-width: 1024px) 96px, 64px"
+          className="object-contain bg-muted/50 border border-border p-2 rounded-xl"
+        />
+      </div>
       <div className="md:space-y-2 text-center md:text-left lg:text-center">
         <h3 className="text-2xl lg:text-3xl font-bold">{title}</h3>
         <p className="text-sm lg:text-base lg:leading-relaxed">{desc}</p>

@@ -17,13 +17,12 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
     <>
       <Ribbon name="User Profile" showFontSize={false} />
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 my-4 md:my-24 lg:my-12 px-4 md:px-24 lg:px-0">
-        {/* Brand & Informational Content */}
         <div className="hidden lg:flex flex-col justify-between gap-6 shadow-xl rounded-bl-2xl rounded-tl-2xl p-12 lg:p-16 border border-border">
           <div className="flex items-center gap-4">
             <AppLogo className="hidden" />
             <div className="font-bold">
-              <p className="text-xl tracking-wide text-muted-foreground">BIGRIYO</p>
-              <h3 className="text-2xl">Professional Repairing Services</h3>
+              <p className="text-2xl tracking-wide">BIGRIYO</p>
+              <h3 className="text-xl text-muted-foreground">Professional Repairing Services</h3>
             </div>
           </div>
 
@@ -55,8 +54,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
           </div>
         </div>
 
-        {/* Auth Form Container */}
-        <div className="flex flex-col items-center justify-between gap-8 border border-border shadow-xl rounded-2xl lg:rounded-bl-none lg:rounded-tl-none p-8 md:p-16">
+        <div className="flex flex-col items-center justify-between gap-8 border border-border shadow-xl rounded-xl lg:rounded-2xl lg:rounded-bl-none lg:rounded-tl-none p-4 md:p-16">
           {children}
           <footer className="text-xs text-muted-foreground">
             BIGRIYO Repairing Services 2018 - {new Date().getFullYear()}

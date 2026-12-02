@@ -10,4 +10,5 @@ export * from "@/constants/team";
 export * from "@/constants/home";
 export * from "@/constants/vmgo";
 export * from "@/constants/env";
+export * from "@/constants/why";
 export * from "@/constants/qr";

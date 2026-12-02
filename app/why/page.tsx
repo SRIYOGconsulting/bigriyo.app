@@ -1,7 +1,9 @@
 import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
+import { whyUsHighlights, whyUsSections, workingProcess } from "@/constants";
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Why Us | BIGRIYO",
@@ -12,93 +14,97 @@ const WhyUs = () => {
   return (
     <>
       <Ribbon name="Why Us" showFontSize={false} />
-      <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
+      <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
         <Heading
           heading="Why Choose BIGRIYO?"
           subHeading="Get to know the reasons to choose BIGRIYO and how we proceed with the services we provide."
         />
-
-        <div className="space-y-12 md:space-y-16">
-          {/* SECTION 1 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <Image
-              height={800}
-              width={800}
-              src="/why/1.webp"
-              alt="Skilled Repair Professionals"
-              className="w-full h-auto object-cover rounded-xl aspect-square md:order-2"
-            />
-            <div className="leading-relaxed space-y-4 md:order-1">
-              <h1 className="text-xl md:text-2xl lg:text-3xl font-semibold">
-                We Make Finding Reliable Repair Professionals Simple
-              </h1>
-              <p>
-                At BIGRIYO, we’ve built a modern repair aggregator platform that connects customers in Kamalpokhari,
-                Kathmandu, and beyond with skilled, verified service professionals. No more searching through unverified
-                listings; get the right expert for home, office, or commercial repair needs seamlessly.
-              </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {whyUsHighlights.map((item) => (
+            <div
+              key={item.label}
+              className="rounded-md border border-border bg-card/70 px-5 py-4 text-center shadow-xs transition-colors hover:border-secondary/40">
+              <div className="hidden md:block">
+                <p className="text-lg font-bold tracking-tight md:text-xl">{item.value}</p>
+                <p className="mt-0.5 text-xs font-medium text-muted-foreground md:text-sm">{item.label}</p>
+              </div>
+              <div className="md:hidden font-medium">
+                {item.value} {item.label}
+              </div>
             </div>
+          ))}
+        </div>
+        <div className="mt-4 lg:mt-12 space-y-4 lg:space-y-12">
+          {whyUsSections.map((section) => (
+            <section
+              key={section.step}
+              className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12 items-center rounded-xl border border-border bg-card p-4 md:p-8">
+              <div className={`space-y-4 leading-relaxed ${section.reverse ? "lg:order-1" : "lg:order-2"}`}>
+                <div className="flex flex-col items-start gap-4">
+                  <p className="text-5xl font-black text-secondary opacity-50">{section.step}</p>
+                  <p className="rounded-full border border-secondary/20 bg-secondary/10 px-3 py-1 text-xs font-semibold tracking-wide text-secondary uppercase">
+                    {section.tag}
+                  </p>
+                </div>
+                <h2 className="text-xl font-bold tracking-wide md:text-2xl lg:text-3xl">{section.title}</h2>
+                <p className="text-sm md:text-base">{section.description}</p>
+                <ul className="space-y-2 list-disc list-inside text-muted-foreground">
+                  {section.bullets.map((bullet) => (
+                    <li key={bullet} className="text-sm font-medium text-foreground">
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div
+                className={`${section.reverse ? "lg:order-2" : "lg:order-1"} relative h-60 lg:h-full w-full border border-border rounded-md overflow-hidden`}>
+                <Image
+                  fill
+                  src={section.image}
+                  alt={section.alt}
+                  sizes="(max-width:1024px) 100vw, 50vw"
+                  className="aspect-square object-cover"
+                />
+              </div>
+            </section>
+          ))}
+        </div>
+        <section className="mt-12 md:mt-24">
+          <div className="flex items-center gap-2">
+            <div className="h-2 w-12 rounded-full bg-secondary/80"></div>
+            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Simple Process</h3>
           </div>
-
-          {/* SECTION 2 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <Image
-              height={800}
-              width={800}
-              src="/why/2.webp"
-              alt="Vetted Repair Experts"
-              className="w-full h-auto object-cover rounded-xl aspect-square"
-            />
-            <div className="leading-relaxed space-y-4">
-              <h1 className="text-xl md:text-2xl lg:text-3xl font-semibold">Vetted, Insured & Genuine Experts</h1>
-              <p>
-                Your safety and service quality are our top priorities. Every professional on BIGRIYO is thoroughly
-                vetted, insured, and evaluated for their specific expertise. Whether it's plumbing, electrical work,
-                appliance repair, or specialized maintenance, you receive trustworthy and high-quality service every
-                time.
-              </p>
-            </div>
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold my-4">How BIGRIYO Works</h2>
+          <p className="md:text-lg font-medium mb-4 md:mb-12">
+            From broken to smooth operation in three straightforward steps.
+          </p>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {workingProcess.map((step) => (
+              <div
+                key={step.number}
+                className="relative rounded-md border border-border bg-card p-6 text-card-foreground shadow-xs">
+                <div className="mb-4 flex h-8 w-8 items-center justify-center rounded bg-secondary text-base font-bold text-secondary-foreground">
+                  {step.number}
+                </div>
+                <h3 className="text-lg font-semibold text-card-foreground">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+              </div>
+            ))}
           </div>
-
-          {/* SECTION 3 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <Image
-              height={800}
-              width={800}
-              src="/why/3.webp"
-              alt="Smart Matching Platform"
-              className="w-full h-auto object-cover rounded-xl aspect-square md:order-2"
-            />
-            <div className="leading-relaxed space-y-4 md:order-1">
-              <h1 className="text-xl md:text-2xl lg:text-3xl font-semibold">Smart AI Matching; Effortless Hiring</h1>
-              <p>
-                Our technology-driven platform utilizes Artificial Intelligence (AI) to intelligently match your
-                specific repair requirements with service providers based on location, availability, and domain
-                expertise. Finding and booking the right help has never been quicker or more transparent.
-              </p>
-            </div>
+        </section>
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 mt-8 rounded-lg bg-secondary text-secondary-foreground">
+          <div className="space-y-2 text-center md:text-left">
+            <h3 className="text-xl md:text-2xl font-semibold">Ready to Book Something?</h3>
+            <p className="text-sm md:text-base leading-relaxed">
+              BIGRIYO provides a wide collection of repairing services that you can book from your home with ease. We
+              are also offering fair discounts.
+            </p>
           </div>
-
-          {/* SECTION 4 */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <Image
-              height={800}
-              width={800}
-              src="/why/4.webp"
-              alt="Empowering Service Professionals"
-              className="w-full h-auto object-cover rounded-xl aspect-square"
-            />
-            <div className="leading-relaxed space-y-4">
-              <h1 className="text-xl md:text-2xl lg:text-3xl font-semibold">
-                Empowering Professionals, Serving Communities
-              </h1>
-              <p>
-                BIGRIYO isn't just about fixing things; it's about creating sustainable opportunities for skilled
-                technicians by connecting them directly with genuine customer demand. We continue to innovate and expand
-                across Kathmandu to deliver trusted, efficient, and professional repair experiences.
-              </p>
-            </div>
-          </div>
+          <Link
+            href="/book"
+            className="shrink-0 border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
+            Book a Service
+          </Link>
         </div>
       </div>
     </>
