@@ -46,7 +46,7 @@ const CalendarClient = () => {
           <h2 className="text-2xl font-bold tracking-tight">
             {months[selectedMonth]} {selectedYear}
           </h2>
-          <div className="flex flex-wrap gap-2 items-center justify-between px-4 md:px-0">
+          <div className="flex items-center justify-between gap-2 px-4 md:px-0">
             <button
               onClick={handlePrevMonth}
               aria-label="Previous month"
@@ -111,9 +111,6 @@ const CalendarClient = () => {
                       : "bg-card hover:bg-muted/40"
                 }`}>
                 <div className="self-start">{dayNumber}</div>
-                {hasEvent && (
-                  <div className="absolute bottom-2 right-2 w-1 h-1 ring-1 md:w-2 md:h-2 bg-primary rounded-full md:ring-2 ring-card" />
-                )}
               </div>
             );
           })}
@@ -126,7 +123,6 @@ const CalendarClient = () => {
 
         {/* Event List Section */}
         <div className="mt-8 border-t border-border pt-6">
-          <h3 className="text-lg font-semibold mb-3">Events & Days in {months[selectedMonth]}</h3>
           {eventList.length > 0 ? (
             <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
               {eventList.map(({ day, title }) => (

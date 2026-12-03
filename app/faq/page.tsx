@@ -1,4 +1,3 @@
-import { faqs } from "@/data";
 import Ribbon from "@/components/ui/Ribbon";
 import FaqList from "@/components/faq/FaqList";
 import { Metadata } from "next";
@@ -13,12 +12,12 @@ const Faq = () => {
   return (
     <>
       <Ribbon name="FAQ" showFontSize={true} />
-      <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0 font-semibold text-center">
+      <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
         <Heading
           heading="Frequently Asked Questions"
           subHeading="Browse the frequently asked questions. Your query might have already been answered."
         />
-        <FaqList faqs={faqs} />
+        <FaqList />
       </div>
     </>
   );

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const Payment = () => {
   return (
-    <div>
+    <>
       <Ribbon name="Payment" showFontSize={false} />
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
         <Heading
@@ -119,7 +119,7 @@ const Payment = () => {
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

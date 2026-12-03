@@ -38,7 +38,7 @@ const Contact = () => {
               If you have any questions or need further assistance, please feel free to reach out to us. We are
               committed to providing you with the best service and support. Your satisfaction is our priority.
             </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-1 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-1 gap-3 md:gap-6">
               {contactInformation.map((contactInfo) => (
                 <Link key={contactInfo.id} href={contactInfo.href} className="group flex items-center gap-4">
                   <div className="bg-secondary/80 rounded-full w-12 h-12 p-3">
@@ -51,8 +51,8 @@ const Contact = () => {
                     />
                   </div>
                   <p className="flex flex-col">
-                    <span className="text-lg font-bold">{contactInfo.title}</span>
-                    <span className="text-md text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">
+                    <span className="text-md md:text-lg font-bold">{contactInfo.title}</span>
+                    <span className="text-sm md:text-md text-muted-foreground font-medium transition-colors duration-300 group-hover:text-primary">
                       {contactInfo.info}
                     </span>
                   </p>
@@ -64,7 +64,7 @@ const Contact = () => {
                 href="tel:+9779852024365"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-3 bg-primary text-primary-foreground rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+                className="flex items-center gap-2 p-3 bg-primary text-primary-foreground rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
                 <Image width={24} height={24} src="/icons/phone.svg" alt="Phone" />
                 <span className="text-sm md:text-md font-semibold">Direct Call</span>
               </Link>
@@ -72,9 +72,9 @@ const Contact = () => {
                 href="https://wa.me/9779852024365"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-5 py-3 bg-primary text-primary-foreground rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+                className="flex items-center gap-2 p-3 bg-primary text-primary-foreground rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
                 <Image width={24} height={24} src="/icons/whatsapp.svg" alt="WhatsApp" />
-                <span className="text-sm md:text-md font-semibold">Chat on WhatsApp</span>
+                <span className="text-sm md:text-md font-semibold">WhatsApp Call</span>
               </Link>
             </div>
           </div>

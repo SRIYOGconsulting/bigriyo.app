@@ -2,6 +2,7 @@
 
 import { glossaryList } from "@/data";
 import { useState } from "react";
+import Heading from "../ui/Heading";
 
 const ALPHABET_LIST = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
@@ -12,7 +13,7 @@ const GlossaryClient = () => {
 
   return (
     <>
-      <div className="flex flex-wrap justify-center gap-1 md:gap-2 mb-8">
+      <div className="flex flex-wrap justify-center md:gap-2 mb-4 lg:mb-12">
         {ALPHABET_LIST.map((letter) => {
           const isActive = selectedLetter === letter;
           const hasTerms = Boolean(glossaryList[letter]?.length);
@@ -35,11 +36,8 @@ const GlossaryClient = () => {
         })}
       </div>
 
-      <hr className="my-6 border-border" />
-
-      {/* Content Section */}
       {filteredTerms.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 lg:gap-6">
           {filteredTerms.map((item) => (
             <div
               key={item.title}

@@ -22,7 +22,7 @@ const FormFooter: React.FC<FormFooterProps> = ({ disabled, className = "", handl
         <button
           type="button"
           onClick={handleClearForm}
-          className="inline-flex items-center gap-2 font-medium text-foreground transition-colors hover:text-failure">
+          className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-failure">
           <Image width={32} height={32} src="/icons/sync.svg" alt="clear" className="w-4 h-4" />
           Clear form
         </button>

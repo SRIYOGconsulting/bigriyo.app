@@ -1,7 +1,7 @@
 export const whyUsHighlights = [
-  { label: "Service Coverage", value: "Kathmandu Valley" },
   { label: "Technician Screening", value: "100% Vetted" },
   { label: "Matching Engine", value: "AI-Powered" },
+  { label: "Service Coverage", value: "Kathmandu Valley" },
   { label: "Support & Warranty", value: "Guaranteed" }
 ];
 

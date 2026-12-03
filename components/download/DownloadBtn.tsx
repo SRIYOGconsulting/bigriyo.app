@@ -11,7 +11,7 @@ const DownloadBtn: React.FC<DownloadBtnProps> = ({ item }) => {
   const { showStatus } = useStatus();
 
   const handleDownload = () => {
-    if (item.downloadUrl) window.open(item.downloadUrl, "_blank");
+    if (item.downloadUrl) window.open(item.downloadUrl);
     else showStatus("info", "Coming Soon!");
   };
 
@@ -19,7 +19,7 @@ const DownloadBtn: React.FC<DownloadBtnProps> = ({ item }) => {
     <button
       type="button"
       onClick={handleDownload}
-      className="cursor-pointer rounded border border-seconadary-foreground/20 hover:bg-primary hover:text-primary-foreground px-3 py-1 text-xs transition-all duration-200">
+      className="w-full px-3 py-2 text-sm transition-colors duration-200 cursor-pointer rounded-full border hover:bg-primary hover:border-primary hover:text-primary-foreground">
       Download
     </button>
   );

@@ -19,17 +19,22 @@ const WhyUs = () => {
           heading="Why Choose BIGRIYO?"
           subHeading="Get to know the reasons to choose BIGRIYO and how we proceed with the services we provide."
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-4">
           {whyUsHighlights.map((item) => (
             <div
               key={item.label}
-              className="rounded-md border border-border bg-card/70 px-5 py-4 text-center shadow-xs transition-colors hover:border-secondary/40">
-              <div className="hidden md:block">
-                <p className="text-lg font-bold tracking-tight md:text-xl">{item.value}</p>
-                <p className="mt-0.5 text-xs font-medium text-muted-foreground md:text-sm">{item.label}</p>
+              className="rounded-md border border-border bg-card/70 shadow-xs transition-colors hover:border-secondary/40">
+              <div className="hidden md:block text-center px-5 py-4">
+                <p className="font-bold tracking-tight text-xl">{item.value}</p>
+                <p className="mt-0.5 font-medium text-muted-foreground text-sm">{item.label}</p>
               </div>
-              <div className="md:hidden font-medium">
-                {item.value} {item.label}
+              <div className="flex items-center gap-2 md:hidden text-sm font-medium p-2">
+                <div className="bg-secondary rounded-md p-2">
+                  <Image width={20} height={20} src="/icons/check.svg" alt="check" className="object-cover" />
+                </div>
+                <span>
+                  {item.value} {item.label}
+                </span>
               </div>
             </div>
           ))}

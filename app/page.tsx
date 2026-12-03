@@ -57,12 +57,12 @@ const Home = () => {
           <p className="md:text-lg font-medium text-center text-muted-foreground mb-4 md:mb-12">
             Comprehensive repair, maintenance, and tailored solutions across the sectors we serve.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4 lg:gap-6">
             {services.map((service) => (
               <Link
                 key={service.slug}
                 href={`/bigriyo/${service.slug}`}
-                className="text-xs md:text-base border-2 border-border px-4 py-1.5 md:px-6 md:py-3 rounded-full transition-colors hover:bg-secondary hover:text-secondary-foreground hover:border-secondary duration-300">
+                className="text-xs md:text-base border-2 border-border px-4 py-1.5 lg:px-6 lg:py-3 rounded-full transition-colors hover:bg-secondary hover:text-secondary-foreground hover:border-secondary duration-300">
                 <span className="hidden md:block">{service.name}</span>
                 <span className="md:hidden">{service.name.replace(/\s+\S+$/, "")}</span>
               </Link>
