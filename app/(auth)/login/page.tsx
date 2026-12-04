@@ -1,32 +1,27 @@
 "use client";
 
-import { isEmailInvalid } from "@/utils/validate";
+import { isEmailInvalid, isPhoneNumberInvalid } from "@/utils/validate";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import useStatus from "@/context/Status";
-import { UserRole } from "@/types";
-import { useRouter, useSearchParams } from "next/navigation";
+import { Identity, UserRole } from "@/types";
+import { useRouter } from "next/navigation";
 import useAuth from "@/context/Auth";
 
 const initialFormData = {
-  email: "",
+  identity: "",
   password: ""
 };
 
 const Login = () => {
   const [role, setRole] = useState<UserRole>("consumer");
+  const [identityType, setIdentityType] = useState<Identity>("email");
   const [formData, setFormData] = useState(initialFormData);
+  const [showPassword, setShowPassword] = useState(false);
   const { showStatus } = useStatus();
   const { user, login, loading } = useAuth();
 
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const userRoleParam = searchParams.get("role");
-
-  useEffect(() => {
-    if (!userRoleParam || (userRoleParam !== "consumer" && userRoleParam !== "provider")) return;
-    setRole(userRoleParam);
-  }, [userRoleParam]);
 
   useEffect(() => {
     if (!loading && user) router.push("/logout");
@@ -44,15 +39,24 @@ const Login = () => {
     e.preventDefault();
     if (user) return;
 
-    const errEmail = isEmailInvalid(formData.email);
-    if (errEmail) {
-      showStatus("error", errEmail);
+    const errIdentity =
+      identityType === "email"
+        ? isEmailInvalid(formData.identity)
+        : isPhoneNumberInvalid("Nepal (+977)", formData.identity);
+
+    if (errIdentity) {
+      showStatus("error", errIdentity);
       return;
     }
 
     try {
-      const isLoggedIn = await login(role, formData.email, formData.password);
-      if (isLoggedIn) {
+      const loginSuccess = await login({
+        role,
+        type: identityType,
+        identity: formData.identity,
+        password: formData.password
+      });
+      if (loginSuccess) {
         showStatus("success", "Login Successful!");
         router.push("/bigriyo");
       } else showStatus("error", "Login Failed!");
@@ -84,34 +88,55 @@ const Login = () => {
       </header>
       <form onSubmit={handleSubmit} className="space-y-16 w-full text-sm">
         <div className="space-y-4">
-          <div className="flex flex-col gap-1">
-            <label htmlFor="email" className="font-medium">
-              Email <span className="text-failure">*</span>
-            </label>
-            <input
-              type="email"
-              name="email"
-              required
-              value={formData.email}
-              onChange={handleChange}
-              className={inputStyles}
-              placeholder="madan@sriyog.com"
-            />
+          <div className="space-y-1">
+            <div className="flex flex-col gap-1">
+              <label htmlFor="identity" className="font-medium">
+                {identityType === "email" ? "Email" : "Phone Number"} <span className="text-failure">*</span>
+              </label>
+              <input
+                type={identityType === "email" ? "email" : "text"}
+                name="identity"
+                required
+                value={formData.identity}
+                onChange={handleChange}
+                className={inputStyles}
+                placeholder={identityType === "email" ? "madan@sriyog.com" : "Nepal (+977)"}
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setIdentityType((prev) => (prev === "email" ? "phone" : "email"));
+                setFormData((prev) => ({ ...prev, identity: "" }));
+              }}
+              className="text-xs text-primary">
+              Use {identityType === "email" ? "phone number" : "email address"} instead?
+            </button>
           </div>
 
           <div className="flex flex-col gap-1">
             <label htmlFor="password" className="font-medium">
               Password <span className="text-failure">*</span>
             </label>
-            <input
-              type="password"
-              name="password"
-              required
-              value={formData.password}
-              onChange={handleChange}
-              className={inputStyles}
-              placeholder="- - - - - - - -"
-            />
+            <div className="relative flex items-center">
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                required
+                value={formData.password}
+                onChange={handleChange}
+                className={`${inputStyles} pr-12`}
+                placeholder="- - - - - - - -"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-medium text-muted-foreground hover:text-primary">
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
           </div>
         </div>
         <div className="space-y-4">
@@ -133,7 +158,9 @@ const Login = () => {
               className="w-full py-3 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
               Login
             </button>
-            <Link href={`/register?role=${role}`} className="text-xs text-muted-foreground hover:text-primary">
+            <Link
+              href={`${role === "consumer" ? "/register" : "/application"}`}
+              className="text-xs text-muted-foreground hover:text-primary">
               Don't have an account? Register here.
             </Link>
           </div>

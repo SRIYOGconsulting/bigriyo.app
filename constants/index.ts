@@ -1,5 +1,4 @@
 export * from "@/constants/roadblock";
-export * from "@/constants/download";
 export * from "@/constants/history";
 export * from "@/constants/payment";
 export * from "@/constants/contact";

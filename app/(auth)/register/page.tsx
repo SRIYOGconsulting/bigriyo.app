@@ -4,31 +4,25 @@ import { isEmailInvalid, isNameInvalid, isPasswordInvalid } from "@/utils/valida
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import useStatus from "@/context/Status";
-import { UserRole } from "@/types";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import useAuth from "@/context/Auth";
+import { UserRole } from "@/types";
 
 const initialFormData = {
   fullName: "",
   email: "",
+  phone: "",
   password: "",
   confirmPassword: ""
 };
 
 const Register = () => {
-  const [role, setRole] = useState<UserRole>("consumer");
   const [formData, setFormData] = useState(initialFormData);
+  const [showPassword, setShowPassword] = useState(false);
   const { showStatus } = useStatus();
   const { user, loading, register } = useAuth();
 
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const userRoleParam = searchParams.get("role");
-
-  useEffect(() => {
-    if (!userRoleParam || (userRoleParam !== "consumer" && userRoleParam !== "provider")) return;
-    setRole(userRoleParam);
-  }, [userRoleParam]);
 
   useEffect(() => {
     if (!loading && user) router.push("/logout");
@@ -66,11 +60,15 @@ const Register = () => {
       return;
     }
 
-    const payload = { name: formData.fullName, email: formData.email, password: formData.password, role };
-
     try {
-      const isRegistered = await register(payload);
-      if (isRegistered) {
+      const registerSuccess = await register({
+        name: formData.fullName,
+        email: formData.email,
+        password: formData.password,
+        phone: formData.phone,
+        role: "consumer" as UserRole
+      });
+      if (registerSuccess) {
         showStatus("success", "Registration Successful!");
         router.push("/bigriyo");
       } else showStatus("error", "Registration Failed!");
@@ -85,19 +83,17 @@ const Register = () => {
     <>
       <header className="flex flex-col items-center gap-8 w-full">
         <h3 className="text-xl md:text-3xl font-bold">Getting Started</h3>
-        <div className="flex bg-muted rounded-md w-full">
+        <div className="flex bg-muted rounded-md w-full text-center">
           <button
             type="button"
-            onClick={() => setRole("consumer")}
-            className={`${role === "consumer" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"} flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md`}>
+            className="bg-primary text-primary-foreground flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md">
             Consumer
           </button>
-          <button
-            type="button"
-            onClick={() => setRole("provider")}
-            className={`${role === "provider" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"} flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md`}>
+          <Link
+            href="/application"
+            className="bg-muted text-muted-foreground flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md">
             Provider
-          </button>
+          </Link>
         </div>
       </header>
       <form onSubmit={handleSubmit} className="flex flex-col justify-between gap-4 w-full text-sm">
@@ -132,18 +128,43 @@ const Register = () => {
         </div>
 
         <div className="flex flex-col gap-1">
+          <label htmlFor="phone" className="font-medium">
+            Phone <span className="text-failure">*</span>
+          </label>
+          <input
+            type="tel"
+            name="phone"
+            required
+            value={formData.phone}
+            onChange={handleChange}
+            className={inputStyles}
+            placeholder="Nepal (+977)"
+          />
+        </div>
+
+        <div className="flex flex-col gap-1">
           <label htmlFor="password" className="font-medium">
             Password <span className="text-failure">*</span>
           </label>
-          <input
-            type="password"
-            name="password"
-            required
-            value={formData.password}
-            onChange={handleChange}
-            className={inputStyles}
-            placeholder="- - - - - - - -"
-          />
+          <div className="relative flex items-center">
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              required
+              value={formData.password}
+              onChange={handleChange}
+              className={`${inputStyles} pr-12`}
+              placeholder="- - - - - - - -"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-medium text-muted-foreground hover:text-primary">
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-col gap-1">
@@ -168,7 +189,7 @@ const Register = () => {
             className="w-full py-3 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
             Register
           </button>
-          <Link href={`/login?role=${role}`} className="text-xs text-muted-foreground hover:text-primary">
+          <Link href="/login" className="text-xs text-muted-foreground hover:text-primary">
             Already have an account? Login here.
           </Link>
         </div>

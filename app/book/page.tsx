@@ -12,7 +12,7 @@ const Book = () => {
   return (
     <>
       <Ribbon name="Booking" showFontSize={false} />
-      <div className="max-w-7xl mx-auto my-4 md:my-12 px-4 lg:px-0">
+      <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
         <Heading
           heading="BIGRIYO Service Booking"
           subHeading="Book any specialized repair and maintenance solutions via the booking form below."

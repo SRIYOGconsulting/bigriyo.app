@@ -29,7 +29,7 @@ const Footer = () => {
               Join Partnership
             </Link>
             <Link
-              href="/register?role=provider"
+              href="/application"
               className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary transition-colors">
               Join as Professional
             </Link>

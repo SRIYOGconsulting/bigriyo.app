@@ -28,7 +28,7 @@ const ContactForm = () => {
 
   useEffect(() => {
     if (!user) return;
-    setFormData({ ...formData, fullName: user.name, email: user.email });
+    setFormData((prev) => ({ ...prev, fullName: user.name, email: user.email, phone: user.phone }));
   }, [user]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>

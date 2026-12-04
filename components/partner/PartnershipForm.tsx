@@ -29,7 +29,7 @@ const PartnershipForm = () => {
 
   useEffect(() => {
     if (!user) return;
-    setFormData({ ...formData, organization: user.name, email: user.email });
+    setFormData((prev) => ({ ...prev, organization: user.name, email: user.email, phone: user.phone }));
   }, [user]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>

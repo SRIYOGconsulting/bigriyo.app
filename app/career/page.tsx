@@ -1,5 +1,6 @@
 import Ribbon from "@/components/ui/Ribbon";
-import { coreValues, hiringSteps, impactStats, openPositions, perks } from "@/constants";
+import { coreValues, hiringSteps, perks } from "@/constants";
+import { impactStats, openPositions } from "@/data";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -66,29 +67,41 @@ const Career = () => {
             </span>
           </div>
 
-          <div className="space-y-4">
-            {openPositions.map((job, index) => (
-              <div
-                key={index}
-                className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-lg border border-border">
-                <div className="space-y-1">
-                  <h4 className="text-lg font-semibold">{job.role}</h4>
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                    <span className="font-medium text-foreground">{job.department}</span>
-                    <span>•</span>
-                    <span>{job.location}</span>
-                    <span>•</span>
-                    <span>{job.type}</span>
-                  </div>
-                </div>
-                <Link
-                  href={`mailto:jobs@sriyog.com?subject=Application for ${encodeURIComponent(job.role)}`}
-                  className="text-center px-4 py-2 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors hover:bg-secondary hover:text-secondary-foreground">
-                  Apply Now
+          {openPositions.length === 0 ? (
+            <div className="text-center px-4 py-16 rounded-2xl border border-dashed border-border">
+              <h3 className="text-md lg:text-lg font-medium text-muted-foreground mt-2 mb-4">No Job Openings.</h3>
+              <p className="text-muted-foreground text-sm">
+                Try Again Later or Contact{" "}
+                <Link href="mailto:jobs@sriyog.com" className="text-primary">
+                  jobs@sriyog.com
                 </Link>
-              </div>
-            ))}
-          </div>
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {openPositions.map((job, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-lg border border-border">
+                  <div className="space-y-1">
+                    <h4 className="text-lg font-semibold">{job.role}</h4>
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                      <span className="font-medium text-foreground">{job.department}</span>
+                      <span>•</span>
+                      <span>{job.location}</span>
+                      <span>•</span>
+                      <span>{job.type}</span>
+                    </div>
+                  </div>
+                  <Link
+                    href={`/application?role=${encodeURIComponent(job.role)}`}
+                    className="text-center px-4 py-2 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors hover:bg-secondary hover:text-secondary-foreground">
+                    Apply Now
+                  </Link>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         <section className="my-12">

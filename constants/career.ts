@@ -35,33 +35,6 @@ export const perks = [
   }
 ];
 
-export const openPositions = [
-  {
-    role: "Full Stack Web Developer",
-    department: "Engineering",
-    location: "Kathmandu (Remote)",
-    type: "Full-Time"
-  },
-  {
-    role: "Operations & Dispatch Coordinator",
-    department: "Operations",
-    location: "Kathmandu (On-site)",
-    type: "Full-Time"
-  },
-  {
-    role: "Customer Success Executive",
-    department: "Support",
-    location: "Kathmandu (On-site)",
-    type: "Full-Time"
-  },
-  {
-    role: "Digital Marketing & Growth Specialist",
-    department: "Marketing",
-    location: "Kathmandu (Hybrid)",
-    type: "Full-Time"
-  }
-];
-
 export const hiringSteps = [
   {
     step: "01",
@@ -79,27 +52,4 @@ export const hiringSteps = [
     desc: "A practical task or technical interview tailored to your specific domain."
   },
   { step: "04", title: "Final Offer", desc: "Meet the leadership team, finalize terms, and welcome aboard BIGRIYO!" }
-];
-
-export const impactStats = [
-  {
-    value: "2,500+",
-    label: "Service Providers",
-    detail: "Verified technicians, electricians, plumbers, and appliance specialists across Nepal."
-  },
-  {
-    value: "45+",
-    label: "Service Categories",
-    detail: "Covering home maintenance, commercial repairs, installations, and seasonal care."
-  },
-  {
-    value: "15,000+",
-    label: "Completed Jobs",
-    detail: "Trusted bookings delivered with transparent pricing and dependable turnaround times."
-  },
-  {
-    value: "4.8/5",
-    label: "Customer Rating",
-    detail: "Consistent satisfaction from homeowners, offices, and local businesses."
-  }
 ];

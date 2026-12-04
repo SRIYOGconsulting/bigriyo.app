@@ -13,7 +13,7 @@ const AppLogo: React.FC<AppLogoProps> = ({ className }) => {
           fill
           src="/home/logo.webp"
           alt="BIGRIYO Logo"
-          sizes="(max-width: 768px) 40px, 48px"
+          sizes="(max-width: 768px) 124px, 196px"
           className="object-contain bg-primary/10 rounded"
         />
       </div>

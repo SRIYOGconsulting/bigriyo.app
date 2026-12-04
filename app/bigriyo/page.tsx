@@ -77,7 +77,6 @@ const Services = async ({ searchParams }: ServicesProps) => {
               <Heading
                 heading={`Found ${results.length} Service${results.length !== 1 ? "s" : ""}`}
                 subHeading={`Browse our filtered collection of specialized repair and maintenance solutions. Showing results for "${query}".`}
-                className="mt-4 lg:mt-12"
               />
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {results.map((service) => (
@@ -97,7 +96,6 @@ const Services = async ({ searchParams }: ServicesProps) => {
           <Heading
             heading="Our Service Catalog"
             subHeading="Browse our curated collection of specialized repair and maintenance solutions. Try filtering the services above."
-            className="mt-4 lg:mt-12"
           />
           <div className="space-y-16">
             {serviceCategories.map((category) => (

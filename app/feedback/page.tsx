@@ -12,7 +12,7 @@ const Feedback = () => {
   return (
     <>
       <Ribbon name="Feedback" showFontSize={false} />
-      <div className="max-w-7xl mx-auto min-h-screen my-4 lg:my-12 px-4 lg:px-0">
+      <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
         <Heading
           heading="Your Feedback & Suggestions"
           subHeading="Please share your experience with our services. Your feedback helps us improve and design better solutions."

@@ -11,7 +11,7 @@ const PreviewBtn: React.FC<PreviewBtnProps> = ({ item }) => {
   const { showStatus } = useStatus();
 
   const handlePreview = () => {
-    if (item.downloadUrl) window.open(item.downloadUrl, "_blank");
+    if (item.previewUrl) window.open(item.previewUrl, "_blank");
     else showStatus("info", "Coming Soon!");
   };
 

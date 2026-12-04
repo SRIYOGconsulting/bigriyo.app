@@ -1,4 +1,4 @@
-import { downloadsData } from "@/constants";
+import { downloadsData } from "@/data";
 import DownloadBtn from "@/components/download/DownloadBtn";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";

@@ -4,5 +4,6 @@ export interface DownloadItem {
   size: string;
   type: string;
   publishedDate: string;
+  previewUrl?: string;
   downloadUrl?: string;
 }

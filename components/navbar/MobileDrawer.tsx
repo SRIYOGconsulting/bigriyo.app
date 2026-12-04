@@ -16,8 +16,7 @@ type MobileDrawerProps = {
 
 const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, toggleTheme }) => {
   const closeDrawer = () => setIsOpen(false);
-
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -97,23 +96,12 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
                 className="flex items-center justify-center border-2 border-secondary w-full bg-secondary text-secondary-foreground font-medium px-4 py-2.5 rounded-lg">
                 Book a Service
               </Link>
-              {user ? (
-                <button
-                  onClick={() => {
-                    closeDrawer();
-                    logout();
-                  }}
-                  className="flex items-center justify-center border-2 text-secondary border-secondary py-2.5 w-full px-4 rounded-lg dark:text-foreground">
-                  Logout Profile
-                </button>
-              ) : (
-                <Link
-                  href="/login"
-                  onClick={closeDrawer}
-                  className="flex items-center justify-center border-2 text-secondary border-secondary py-2.5 w-full px-4 rounded-lg dark:text-foreground">
-                  Vendor Login
-                </Link>
-              )}
+              <Link
+                href={`${user ? "/logout" : "/login"}`}
+                onClick={closeDrawer}
+                className="flex items-center justify-center border-2 text-secondary border-secondary py-2.5 w-full px-4 rounded-lg dark:text-foreground">
+                {`${user ? "View Profile" : "Vendor Login"}`}
+              </Link>
             </div>
           </nav>
 

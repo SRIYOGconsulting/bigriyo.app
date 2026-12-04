@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const Home = () => {
-  const services = randomServices(15);
+  const services = randomServices(9);
   const testimonials = randomTestimonials(6);
   const [featuredBlog, ...restBlogs] = randomBlogs(3);
 
@@ -52,22 +52,32 @@ const Home = () => {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 lg:px-0">
-        <section className="my-12 md:my-24">
+        <section className="my-12 md:my-24 overflow-hidden">
           <h2 className="text-xl md:text-4xl text-5xl font-bold text-center mb-4">Explore Our Services</h2>
           <p className="md:text-lg font-medium text-center text-muted-foreground mb-4 md:mb-12">
             Comprehensive repair, maintenance, and tailored solutions across the sectors we serve.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4 lg:gap-6">
-            {services.map((service) => (
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-6">
+            {services.map((service, index) => (
               <Link
                 key={service.slug}
                 href={`/bigriyo/${service.slug}`}
-                className="text-xs md:text-base border-2 border-border px-4 py-1.5 lg:px-6 lg:py-3 rounded-full transition-colors hover:bg-secondary hover:text-secondary-foreground hover:border-secondary duration-300">
-                <span className="hidden md:block">{service.name}</span>
-                <span className="md:hidden">{service.name.replace(/\s+\S+$/, "")}</span>
+                className={`${index >= 4 ? (index >= 6 ? "hidden lg:block" : "hidden md:block") : ""} group relative w-full h-24 md:h-32 shrink-0 overflow-hidden rounded border-2 border-border rounded-md transition-colors hover:border-secondary duration-300`}>
+                <Image
+                  fill
+                  src={service.image}
+                  alt={service.name}
+                  sizes="(max-width: 768px) 144px, 416px"
+                  className="object-cover"
+                />
+                <p className="absolute inset-0 flex items-end p-4 bg-black/40 lg:opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="text-primary-foreground font-medium text-sm md:text-base">{service.name}</span>
+                </p>
               </Link>
             ))}
           </div>
+
           <div className="mt-6 md:mt-12 flex justify-center">
             <Link
               href="/bigriyo"

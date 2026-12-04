@@ -1,16 +1,24 @@
 "use client";
 
 import { users as initialUsers } from "@/data";
-import { User, UserRole } from "@/types";
+import { Identity, User, UserRole } from "@/types";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 const USERS_STORAGE_KEY = "bigriyo_user_list";
 const CURRENT_USER_STORAGE_KEY = "bigriyo_curr_user";
 
+interface LoginInput {
+  role: string;
+  identity: string;
+  type: Identity;
+  password: string;
+}
+
 interface RegisterInput {
   name: string;
   email: string;
   password: string;
+  phone: string;
   role: UserRole;
 }
 
@@ -18,7 +26,7 @@ interface AuthContextType {
   user: User | null;
   usersList: User[];
   loading: boolean;
-  login: (role: string, email: string, password: string) => Promise<boolean>;
+  login: (data: LoginInput) => Promise<boolean>;
   register: (data: RegisterInput) => Promise<boolean>;
   logout: () => void;
 }
@@ -56,12 +64,11 @@ function readStoredCurrentUser(): User | null {
 export function AuthProvider({ children }: AuthProviderProps) {
   const [usersList, setUsersList] = useState<User[]>(initialUsers);
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
     setUsersList(readStoredUsers());
     setUser(readStoredCurrentUser());
-    setLoading(false);
   }, []);
 
   const persistUsers = (nextUsers: User[]) => {
@@ -83,12 +90,15 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   };
 
-  const login = async (role: string, email: string, password: string): Promise<boolean> => {
+  const login = async (data: LoginInput): Promise<boolean> => {
     setLoading(true);
+    const normalizedIdentity = data.identity.trim().toLowerCase();
 
-    const normalizedEmail = email.trim().toLowerCase();
+    const matchesIdentity = (u: User) =>
+      data.type === "email" ? u.email === normalizedIdentity : u.phone === normalizedIdentity;
+
     const matchedUser = usersList.find(
-      (u) => u.email.toLowerCase() === normalizedEmail && u.role === role && u.password === password
+      (u) => matchesIdentity(u) && u.role === data.role && u.password === data.password
     );
 
     if (!matchedUser) {
@@ -101,9 +111,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       lastLoggedAt: new Date().toISOString()
     };
 
-    const nextUsers = usersList.map((u) =>
-      u.email.toLowerCase() === normalizedEmail && u.role === matchedUser.role ? updatedUser : u
-    );
+    const nextUsers = usersList.map((u) => (u === matchedUser ? updatedUser : u));
 
     persistUsers(nextUsers);
     persistCurrentUser(updatedUser);
@@ -114,10 +122,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const register = async (data: RegisterInput): Promise<boolean> => {
     setLoading(true);
 
-    const normalizedEmail = data.email.trim().toLowerCase();
-    const exists = usersList.some((u) => u.email.toLowerCase() === normalizedEmail);
+    const emailExists = usersList.some((u) => u.email.toLowerCase() === data.email.trim().toLowerCase());
+    const phoneExists = usersList.some((u) => u.phone === data.phone.trim());
 
-    if (exists) {
+    if (emailExists || phoneExists) {
       setLoading(false);
       return false;
     }
@@ -128,6 +136,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       email: data.email.trim(),
       password: data.password,
       role: data.role,
+      phone: data.phone,
       createdAt: now,
       lastLoggedAt: now
     };
