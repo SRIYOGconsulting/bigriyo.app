@@ -5,7 +5,7 @@ import useCookie from "@/context/Cookie";
 import Image from "next/image";
 import Link from "next/link";
 
-const Sidekick = () => {
+const SideKick = () => {
   const [showBackToTopBtn, setShowBackToTopBtn] = useState(false);
   const { visible } = useCookie();
 
@@ -53,4 +53,4 @@ const Sidekick = () => {
   );
 };
 
-export default Sidekick;
+export default SideKick;

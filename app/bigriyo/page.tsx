@@ -25,7 +25,7 @@ const ServiceItem: React.FC<ServiceItemProps> = ({ service }) => {
           alt={service.name}
           fill
           loading="lazy"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover"
         />
         <div className="pointer-events-none hidden dark:block absolute inset-0 bg-black/30" />

@@ -114,12 +114,12 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ className }) => {
           </form>
         </>
       ) : (
-        <div className="text-center space-y-6 px-4 py-12 rounded-2xl border border-dashed border-border">
-          <h3 className="text-md lg:text-lg font-medium">Login to leave a review?</h3>
+        <div className="text-center space-y-8 md:space-y-12 px-4 py-12 rounded-2xl border border-dashed border-border">
+          <p className="md:text-lg font-medium">Please login to leave a review.</p>
           <Link
             href="/login"
             className="w-full px-5 py-3 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors hover:bg-secondary hover:text-secondary-foreground">
-            Login Here
+            Login
           </Link>
         </div>
       )}

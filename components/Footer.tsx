@@ -51,12 +51,6 @@ const Footer = () => {
               Kathmandu, Nepal, connecting customers with professional, reliable, genuine, insured, and vetted repair
               service providers for their homes, offices, businesses, or wherever repair solutions are needed.
             </p>
-            <p className="leading-relaxed lg:hidden">
-              We connect customers with service professionals based on their expertise, service area, availability, and
-              the specific nature of the repair or maintenance requirement. By leveraging technology and Artificial
-              Intelligence (AI), we aim to intelligently match customers with suitable service providers who have the
-              right skills and experience to solve their specific problems.
-            </p>
           </div>
           {footerColumns.map((col, idx) => (
             <div key={idx}>

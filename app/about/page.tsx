@@ -105,7 +105,7 @@ const About = () => {
             </div>
           </section>
 
-          <section className="bg-muted rounded-lg p-4 md:p-8 lg:p-12">
+          <section className="bg-secondary text-secondary-foreground rounded-lg p-4 md:p-8 lg:p-12">
             <h3 className="text-3xl lg:text-5xl font-black text-center tracking-wide mb-4 md:mb-12">
               Word From Our Director
             </h3>
@@ -127,7 +127,9 @@ const About = () => {
               <div className="flex flex-col-reverse md:flex-row items-center md:items-end justify-between gap-2">
                 <div className="text-center md:text-left">
                   <p className="font-semibold text-2xl">Prakash Upreti</p>
-                  <p className="font-medium text-sm mb-2 md:mb-4">pracas@sriyog.com</p>
+                  <p className="font-medium text-sm mb-2 md:mb-4">
+                    <Link href="mailto:pracas@sriyog.com">pracas@sriyog.com</Link>
+                  </p>
                   <div className="flex items-center justify-center md:justify-start gap-2">
                     {["x", "linkedin"].map((social) => (
                       <Link

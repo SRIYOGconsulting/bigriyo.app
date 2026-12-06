@@ -1,79 +1,15 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
-import { galleryItems } from "@/data";
+import { useState, useEffect } from "react";
+import { GalleryItem, GalleryTab } from "@/types";
 import Image from "next/image";
-import { GalleryItem } from "@/types";
-
-interface GallerySectionProps {
-  heading: string;
-  className?: string;
-  items: GalleryItem[];
-  onSelectItem: (item: GalleryItem) => void;
-}
-
-const GallerySection: React.FC<GallerySectionProps> = ({ heading, items, className = "", onSelectItem }) => {
-  return (
-    <>
-      <h2 className={`${className} mb-4 font-bold text-2xl`}>{heading}</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {items.map((item) => (
-          <div
-            key={item.id}
-            role="button"
-            tabIndex={0}
-            onClick={() => onSelectItem(item)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                onSelectItem(item);
-              }
-            }}
-            className="group relative w-full h-72 rounded-xl overflow-hidden shadow-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary">
-            <Image
-              src={item.src}
-              alt={item.alt}
-              fill
-              loading="lazy"
-              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-              <span className="text-white font-medium text-sm drop-shadow-md">{item.alt}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </>
-  );
-};
+import { gallerySections, galleryTabs } from "@/constants";
+import { galleryItems } from "@/data";
 
 const GalleryClient = () => {
+  const [activeCategory, setActiveCategory] = useState<GalleryTab>("all");
   const [lightbox, setLightbox] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-
-  const closeLightbox = useCallback(() => {
-    setLightbox(false);
-    setSelectedIndex(null);
-  }, []);
-
-  const goPrev = useCallback(() => {
-    if (selectedIndex === null) return;
-    setSelectedIndex(selectedIndex === 0 ? galleryItems.length - 1 : selectedIndex - 1);
-  }, [selectedIndex]);
-
-  const goNext = useCallback(() => {
-    if (selectedIndex === null) return;
-    setSelectedIndex((selectedIndex + 1) % galleryItems.length);
-  }, [selectedIndex]);
-
-  const handleSelectItem = useCallback((item: GalleryItem) => {
-    const globalIdx = galleryItems.findIndex((gItem) => (gItem.id ? gItem.id === item.id : gItem.src === item.src));
-    if (globalIdx !== -1) {
-      setSelectedIndex(globalIdx);
-      setLightbox(true);
-    }
-  }, []);
 
   useEffect(() => {
     if (!lightbox) return;
@@ -90,25 +26,100 @@ const GalleryClient = () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [lightbox, closeLightbox, goPrev, goNext]);
+  }, [lightbox]);
+
+  const visibleSections =
+    activeCategory === "all" ? gallerySections : gallerySections.filter((section) => section.id === activeCategory);
+
+  const galleryLength = galleryItems.length;
+
+  const closeLightbox = () => {
+    setLightbox(false);
+    setSelectedIndex(null);
+  };
+
+  const goPrev = () => {
+    setSelectedIndex((prev) => {
+      if (prev === null) return null;
+      return prev === 0 ? galleryLength - 1 : prev - 1;
+    });
+  };
+
+  const goNext = () => {
+    setSelectedIndex((prev) => {
+      if (prev === null) return null;
+      return (prev + 1) % galleryLength;
+    });
+  };
+
+  const handleSelectItem = (item: GalleryItem) => {
+    const globalIdx = galleryItems.findIndex((gItem) => (gItem.id ? gItem.id === item.id : gItem.src === item.src));
+    if (globalIdx !== -1) {
+      setSelectedIndex(globalIdx);
+      setLightbox(true);
+    }
+  };
 
   return (
     <>
+      {/* Filter Navbar */}
+      <nav aria-label="Gallery service categories" className="mb-8">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {galleryTabs.map((tab) => {
+            const isActive = activeCategory === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveCategory(tab.id)}
+                aria-pressed={isActive}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition cursor-pointer ${
+                  isActive
+                    ? "bg-secondary text-primary-foreground shadow-sm"
+                    : "bg-muted text-muted-foreground hover:bg-muted/50"
+                }`}>
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
       {/* Grid Section */}
-      <section className="space-y-8">
-        <GallerySection heading="Featured Services" items={galleryItems.slice(0, 6)} onSelectItem={handleSelectItem} />
-        <GallerySection
-          heading="Popular Services"
-          items={galleryItems.slice(6, 12)}
-          className="mt-12"
-          onSelectItem={handleSelectItem}
-        />
-        <GallerySection
-          heading="General Services"
-          items={galleryItems.slice(12)}
-          className="mt-12"
-          onSelectItem={handleSelectItem}
-        />
+      <section className="space-y-12">
+        {visibleSections.map((section) => (
+          <div key={section.id}>
+            <h2 className="mb-4 font-bold text-2xl">{section.heading}</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {section.items.map((item) => (
+                <div
+                  key={item.id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleSelectItem(item)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleSelectItem(item);
+                    }
+                  }}
+                  className="group relative w-full h-72 rounded-xl overflow-hidden shadow-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <span className="text-white font-medium text-sm drop-shadow-md">{item.alt}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
       {/* Lightbox Overlay */}

@@ -1,23 +1,12 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { bannerDays } from "@/constants";
 import Image from "next/image";
+import { getCookie, setCookie } from "@/utils";
 
 const DEFAULT_IMAGE = "/roadblock/1.webp";
 const SEEN_KEY = "roadblock_seen";
-
-const getCookie = (name: string): string | null => {
-  if (typeof document === "undefined") return null;
-  const value = `; ${document.cookie}`;
-  const parts = value.split(`; ${name}=`);
-  if (parts.length === 2) return parts.pop()?.split(";").shift() ?? null;
-  return null;
-};
-
-const setCookie = (name: string, value: string, maxAgeSeconds: number) => {
-  document.cookie = `${name}=${value}; path=/; max-age=${maxAgeSeconds}; SameSite=Lax`;
-};
 
 const RoadBlock = () => {
   const [showRoadBlock, setShowRoadBlock] = useState(false);
@@ -26,19 +15,27 @@ const RoadBlock = () => {
   const [isAdDay, setIsAdDay] = useState(false);
   const usedFallback = useRef(false);
 
-  const onClose = useCallback(() => {
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = ""; // REQUIRED
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, []);
+
+  const onClose = () => {
     setCookie(SEEN_KEY, "true", 86400);
     setShowRoadBlock(false);
-  }, []);
+  };
 
   const handleError = () => {
     if (!usedFallback.current && imgSrc !== DEFAULT_IMAGE) {
       usedFallback.current = true;
       setImgSrc(DEFAULT_IMAGE);
       setIsAdDay(false);
-    } else {
-      setShowRoadBlock(false);
-    }
+    } else setShowRoadBlock(false);
   };
 
   useEffect(() => {

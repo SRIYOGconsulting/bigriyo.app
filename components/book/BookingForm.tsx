@@ -1,6 +1,6 @@
 "use client";
 
-import { isNameInvalid, isPhoneNumberInvalid } from "@/utils/validate";
+import { isNameInvalid, isPhoneNumberInvalid } from "@/utils";
 import useStatus from "@/context/Status";
 import { serviceCategories } from "@/data";
 import Image from "next/image";

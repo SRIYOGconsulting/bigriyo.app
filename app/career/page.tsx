@@ -24,7 +24,7 @@ const Career = () => {
             impact-driven solutions, we would love to have you on our team.
           </p>
 
-          <div className="relative h-80 mt-6 rounded-lg overflow-hidden shadow-md">
+          <div className="relative h-80 md:h-104 mt-6 rounded-lg overflow-hidden shadow-md">
             <Image fill src="/career/1.webp" alt="BIGRIYO Beginning" sizes="100vw" className="object-cover" priority />
           </div>
         </section>
@@ -151,8 +151,8 @@ const Career = () => {
             {hiringSteps.map((item, index) => (
               <div
                 key={index}
-                className="p-4 rounded-lg bg-card text-card-foreground border-border shadow-sm space-y-2">
-                <p className="text-3xl font-extrabold text-primary/20">{item.step}</p>
+                className="bg-card text-card-foreground p-4 rounded-lg border border-border shadow-sm space-y-2">
+                <p className="text-3xl font-extrabold text-primary/50">{item.step}</p>
                 <h4 className="font-semibold text-lg">{item.title}</h4>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
               </div>

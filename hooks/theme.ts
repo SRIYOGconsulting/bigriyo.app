@@ -3,7 +3,7 @@
 import { Theme } from "@/types";
 import { useEffect, useState } from "react";
 
-const useTheme = () => {
+export const useTheme = () => {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
@@ -35,5 +35,3 @@ const useTheme = () => {
 
   return { theme, toggleTheme };
 };
-
-export default useTheme;

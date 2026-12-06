@@ -11,7 +11,7 @@ export const navLinks = [
 export const socialLinks = [
   { href: "https://facebook.com", label: "Facebook", path: "/icons/facebook.svg" },
   { href: "https://messenger.com", label: "Messenger", path: "/icons/messenger.svg" },
-  { href: "https://youtube.com", label: "YouTube", path: "/icons/youtube.svg" },
   { href: "https://x.com", label: "X (Twitter)", path: "/icons/x.svg" },
-  { href: "https://linkedin.com", label: "LinkedIn", path: "/icons/linkedin.svg" }
+  { href: "https://linkedin.com", label: "LinkedIn", path: "/icons/linkedin.svg" },
+  { href: "https://youtube.com", label: "YouTube", path: "/icons/youtube.svg" }
 ];

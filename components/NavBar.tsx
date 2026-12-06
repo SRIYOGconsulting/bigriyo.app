@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import AppLogo from "@/components/ui/AppLogo";
 import Image from "next/image";
 import Link from "next/link";
-import useTheme from "@/hooks/theme";
+import { useTheme } from "@/hooks";
 import useAuth from "@/context/Auth";
 
 const NavBar = () => {

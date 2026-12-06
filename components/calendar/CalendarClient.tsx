@@ -1,6 +1,6 @@
 "use client";
 
-import { calendarEvents, months, shortDays } from "@/constants/calendar";
+import { calendarEvents, months, shortDays } from "@/constants";
 import { useState } from "react";
 
 const CalendarClient = () => {

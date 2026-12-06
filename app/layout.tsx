@@ -5,9 +5,8 @@ import { AuthProvider } from "@/context/Auth";
 import { Inter } from "next/font/google";
 import CookieConsent from "@/components/CookieConsent";
 import StatusToast from "@/components/StatusToast";
-import RoadBlock from "@/components/Roadblock";
-import ExitPopup from "@/components/ExitPopup";
-import Sidekick from "@/components/Sidekick";
+import RoadBlock from "@/components/RoadBlock";
+import SideKick from "@/components/SideKick";
 import Footer from "@/components/Footer";
 import NavBar from "@/components/NavBar";
 import "@/app/globals.css";
@@ -25,8 +24,8 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="relative font-sans bg-background text-foreground transition-colors duration-250 ease-in-out">
+    <html lang="en" className={`${inter.variable} antialiased`}>
+      <body className="font-sans bg-background text-foreground transition-colors duration-250">
         <AuthProvider>
           <StatusProvider>
             <CookieProvider>
@@ -35,8 +34,7 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
               <Footer />
               <CookieConsent />
               <RoadBlock />
-              <Sidekick />
-              <ExitPopup />
+              <SideKick />
               <StatusToast />
             </CookieProvider>
           </StatusProvider>

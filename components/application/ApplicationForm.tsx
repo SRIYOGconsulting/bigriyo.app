@@ -1,6 +1,6 @@
 "use client";
 
-import { isNameInvalid, isPhoneNumberInvalid } from "@/utils/validate";
+import { getLocalDateOffset, isNameInvalid, isPhoneNumberInvalid } from "@/utils";
 import useStatus from "@/context/Status";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -8,7 +8,6 @@ import { useEffect, useState } from "react";
 import FormFooter from "@/components/ui/FormFooter";
 import useAuth from "@/context/Auth";
 import { openPositions } from "@/data";
-import { getLocalDateOffset } from "@/utils/date";
 
 const initialFormData = {
   fullName: "",

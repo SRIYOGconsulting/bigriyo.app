@@ -1,6 +1,6 @@
 "use client";
 
-import { isEmailInvalid, isNameInvalid, isPhoneNumberInvalid } from "@/utils/validate";
+import { isEmailInvalid, isNameInvalid, isPhoneNumberInvalid } from "@/utils";
 import { useEffect, useState } from "react";
 import useStatus from "@/context/Status";
 import { countries } from "@/constants";

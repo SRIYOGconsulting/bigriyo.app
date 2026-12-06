@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const Home = () => {
-  const services = randomServices(9);
+  const services = randomServices(12);
   const testimonials = randomTestimonials(6);
   const [featuredBlog, ...restBlogs] = randomBlogs(3);
 
@@ -53,8 +53,8 @@ const Home = () => {
 
       <div className="max-w-7xl mx-auto px-4 lg:px-0">
         <section className="my-12 md:my-24 overflow-hidden">
-          <h2 className="text-xl md:text-4xl text-5xl font-bold text-center mb-4">Explore Our Services</h2>
-          <p className="md:text-lg font-medium text-center text-muted-foreground mb-4 md:mb-12">
+          <h2 className="text-3xl lg:text-5xl font-bold text-center mb-4">Explore Our Services</h2>
+          <p className="text-sm md:text-base lg:text-lg font-bold text-center mb-4 md:mb-12 text-muted-foreground">
             Comprehensive repair, maintenance, and tailored solutions across the sectors we serve.
           </p>
 
@@ -63,7 +63,7 @@ const Home = () => {
               <Link
                 key={service.slug}
                 href={`/bigriyo/${service.slug}`}
-                className={`${index >= 4 ? (index >= 6 ? "hidden lg:block" : "hidden md:block") : ""} group relative w-full h-24 md:h-32 shrink-0 overflow-hidden rounded border-2 border-border rounded-md transition-colors hover:border-secondary duration-300`}>
+                className={`${index >= 4 ? (index >= 8 ? "hidden lg:block" : "hidden md:block") : ""} group relative w-full h-24 md:h-32 shrink-0 overflow-hidden rounded border-2 border-border rounded-md transition-colors hover:border-secondary duration-300`}>
                 <Image
                   fill
                   src={service.image}
@@ -110,7 +110,7 @@ const Home = () => {
                 <div className="absolute left-4 right-4 bottom-4 text-primary-foreground">
                   <p className="text-xl lg:text-3xl font-bold mb-4 lg:mb-0">{featuredBlog.title}</p>
                   <p className="hidden lg:line-clamp-3 my-4 opacity-90">{featuredBlog.summary}</p>
-                  <div className="flex flex-wrap items-center justify-between opacity-80">
+                  <div className="flex flex-wrap items-center justify-between gap-2 opacity-80">
                     <div className="flex items-center gap-1 md:gap-3">
                       <Image
                         width={32}
@@ -174,11 +174,11 @@ const Home = () => {
 
         <section className="my-12 md:my-24">
           <h2 className="text-3xl lg:text-5xl font-bold text-center mb-4">Why Choose Us?</h2>
-          <p className="hidden md:block text-lg lg:text-lg font-bold text-center mb-12 text-muted-foreground w-4/5 mx-auto">
+          <p className="text-sm md:text-base lg:text-lg font-bold text-center mb-4 md:mb-12 text-muted-foreground">
             Your safety and service quality are our top priorities. Every professional on BIGRIYO is thoroughly vetted,
             insured, and evaluated for their specific expertise.
           </p>
-          <div className="max-w-7xl mx-auto px-4 lg:px-0 grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
             {features.map((feature) => (
               <Link
                 key={feature.id}

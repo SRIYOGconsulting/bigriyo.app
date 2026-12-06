@@ -2,7 +2,6 @@
 
 import { glossaryList } from "@/data";
 import { useState } from "react";
-import Heading from "../ui/Heading";
 
 const ALPHABET_LIST = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 

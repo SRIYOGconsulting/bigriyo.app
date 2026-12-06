@@ -43,16 +43,3 @@
 .animate-phone-ring {
   animation: phone-ring 1.5s infinite ease-in-out;
 }
-
-@keyframes linear-slide {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-linear-slide {
-  animation: linear-slide 10s infinite linear;
-}
