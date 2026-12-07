@@ -91,6 +91,7 @@ const Register = () => {
           </button>
           <Link
             href="/application"
+            onClick={() => showStatus("info", "Providers can register by completing the application form.")}
             className="bg-muted text-muted-foreground flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md">
             Provider
           </Link>

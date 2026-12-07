@@ -1,6 +1,7 @@
 import ClapButton from "@/components/ui/ClapButton";
 import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
+import { workingProcess } from "@/constants";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -84,7 +85,7 @@ const About = () => {
             </div>
           </section>
 
-          <section className="my-12 space-y-6 md:space-y-12 lg:my-32">
+          <section className="space-y-6 md:space-y-12 my-12 lg:my-32">
             <h3 className="text-3xl lg:text-5xl font-black text-center tracking-wide">We Are Here For You</h3>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-8">
               <AboutCard
@@ -102,6 +103,30 @@ const About = () => {
                 image="/about/4.webp"
                 desc="We are committed to creating better opportunities for skilled service professionals by connecting them with customers."
               />
+            </div>
+          </section>
+
+          <section className="my-12 lg:my-32">
+            <div className="flex items-center gap-2">
+              <div className="h-2 w-12 rounded-full bg-secondary/80"></div>
+              <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Simple Process</h3>
+            </div>
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold my-2 md:my-4">How BIGRIYO Works</h2>
+            <p className="md:text-lg font-medium text-muted-foreground mb-8 md:mb-12">
+              From broken to smooth operation in three straightforward steps.
+            </p>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {workingProcess.map((step) => (
+                <div
+                  key={step.number}
+                  className="relative rounded-md border border-border bg-card p-6 text-card-foreground shadow-xs">
+                  <div className="mb-4 flex h-8 w-8 items-center justify-center rounded bg-secondary text-base font-bold text-secondary-foreground">
+                    {step.number}
+                  </div>
+                  <h3 className="text-lg font-semibold text-card-foreground">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+                </div>
+              ))}
             </div>
           </section>
 
@@ -162,7 +187,7 @@ const About = () => {
           </section>
         </div>
 
-        <div className="flex items-center justify-between gap-4 md:gap-8 p-6 mt-4 lg:mt-12 rounded-lg bg-secondary text-secondary-foreground shadow-md">
+        <div className="flex items-center justify-between gap-4 md:gap-8 p-6 mt-8 rounded-lg bg-secondary text-secondary-foreground shadow-md">
           <div className="space-y-2">
             <h3 className="text-xl md:text-2xl font-semibold">Appreciate our work?</h3>
             <p className="text-sm md:text-base leading-relaxed">

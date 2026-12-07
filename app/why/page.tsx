@@ -1,6 +1,6 @@
 import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
-import { whyUsHighlights, whyUsSections, workingProcess } from "@/constants";
+import { whyUsHighlights, whyUsSections } from "@/constants";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -74,29 +74,7 @@ const WhyUs = () => {
             </section>
           ))}
         </div>
-        <section className="mt-12 md:mt-24">
-          <div className="flex items-center gap-2">
-            <div className="h-2 w-12 rounded-full bg-secondary/80"></div>
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Simple Process</h3>
-          </div>
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold my-4">How BIGRIYO Works</h2>
-          <p className="md:text-lg font-medium mb-4 md:mb-12">
-            From broken to smooth operation in three straightforward steps.
-          </p>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {workingProcess.map((step) => (
-              <div
-                key={step.number}
-                className="relative rounded-md border border-border bg-card p-6 text-card-foreground shadow-xs">
-                <div className="mb-4 flex h-8 w-8 items-center justify-center rounded bg-secondary text-base font-bold text-secondary-foreground">
-                  {step.number}
-                </div>
-                <h3 className="text-lg font-semibold text-card-foreground">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 mt-8 rounded-lg bg-secondary text-secondary-foreground">
           <div className="space-y-2 text-center md:text-left">
             <h3 className="text-xl md:text-2xl font-semibold">Ready to Book Something?</h3>

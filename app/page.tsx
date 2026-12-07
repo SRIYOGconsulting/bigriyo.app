@@ -53,8 +53,8 @@ const Home = () => {
 
       <div className="max-w-7xl mx-auto px-4 lg:px-0">
         <section className="my-12 md:my-24 overflow-hidden">
-          <h2 className="text-3xl lg:text-5xl font-bold text-center mb-4">Explore Our Services</h2>
-          <p className="text-sm md:text-base lg:text-lg font-bold text-center mb-4 md:mb-12 text-muted-foreground">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl text-center font-bold mb-2 lg:mb-4">Explore Our Services</h2>
+          <p className="md:text-lg font-medium text-center text-muted-foreground mb-8 md:mb-12">
             Comprehensive repair, maintenance, and tailored solutions across the sectors we serve.
           </p>
 
@@ -92,8 +92,8 @@ const Home = () => {
             <div className="h-2 w-12 rounded-full bg-secondary/80"></div>
             <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Blog Posts</h3>
           </div>
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold my-4">Latest Updates</h2>
-          <p className="md:text-lg font-medium mb-4 md:mb-12">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold my-2 md:my-4">Latest Updates</h2>
+          <p className="md:text-lg font-medium text-muted-foreground mb-8 md:mb-12">
             Ideas and perspectives on repair, maintenance and the sectors we work with.
           </p>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:grid-rows-2">
@@ -173,8 +173,8 @@ const Home = () => {
         </section>
 
         <section className="my-12 md:my-24">
-          <h2 className="text-3xl lg:text-5xl font-bold text-center mb-4">Why Choose Us?</h2>
-          <p className="text-sm md:text-base lg:text-lg font-bold text-center mb-4 md:mb-12 text-muted-foreground">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl text-center font-bold mb-2 md:mb-4">Why Choose Us?</h2>
+          <p className="md:text-lg font-medium text-center text-muted-foreground mb-8 lg:mb-12">
             Your safety and service quality are our top priorities. Every professional on BIGRIYO is thoroughly vetted,
             insured, and evaluated for their specific expertise.
           </p>
@@ -212,8 +212,8 @@ const Home = () => {
             <div className="h-2 w-12 rounded-full bg-secondary/80"></div>
             <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">Happy Stories</h3>
           </div>
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold my-4">Latest Testimonials</h2>
-          <p className="md:text-lg font-medium mb-4 md:mb-12">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold my-2 md:my-4">Latest Testimonials</h2>
+          <p className="md:text-lg font-medium text-muted-foreground mb-8 md:mb-12">
             What our clients and the community says about BIGRIYO & our services.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4">
@@ -251,8 +251,8 @@ const Home = () => {
         </section>
 
         <section className="my-12 md:my-24">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl text-center font-bold mb-4">Trusted Collaborators</h2>
-          <p className="md:text-lg font-medium text-center text-muted-foreground mb-4 md:mb-12">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl text-center font-bold mb-2 md:mb-4">Trusted Collaborators</h2>
+          <p className="md:text-lg font-medium text-center text-muted-foreground mb-8 lg:mb-12">
             Leading manufacturers, suppliers, and organizations we work with to deliver reliable service.
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 md:[&>*:last-child]:hidden lg:[&>*:last-child]:flex lg:grid-cols-4 gap-2 md:gap-4">
@@ -286,23 +286,21 @@ const Home = () => {
               Join Partnership
             </Link>
           </div>
-          <div className="mt-12 md:mt-24">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 rounded-lg bg-secondary text-secondary-foreground">
-              <div className="space-y-2 text-center md:text-left">
-                <h3 className="text-xl md:text-2xl font-semibold">BIGRIYO Mobile App</h3>
-                <p className="text-sm md:text-base leading-relaxed">
-                  BIGRIYO is now available on the Google Play Store, providing the same services with even more ease as
-                  a mobile application.
-                </p>
-              </div>
-              <Link
-                href="https://play.google.com/store/apps"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
-                Download Now
-              </Link>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 mt-12 md:mt-24 rounded-lg bg-secondary text-secondary-foreground">
+            <div className="space-y-2 text-center md:text-left">
+              <h3 className="text-xl md:text-2xl font-semibold">BIGRIYO Mobile App</h3>
+              <p className="text-sm md:text-base leading-relaxed">
+                BIGRIYO is now available on the Google Play Store, providing the same services with even more ease as a
+                mobile application.
+              </p>
             </div>
+            <Link
+              href="https://play.google.com/store/apps"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
+              Download Now
+            </Link>
           </div>
         </section>
       </div>

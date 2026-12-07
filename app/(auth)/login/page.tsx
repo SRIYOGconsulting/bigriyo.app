@@ -70,7 +70,7 @@ const Login = () => {
   return (
     <>
       <header className="flex flex-col items-center gap-8 w-full">
-        <h3 className="text-xl md:text-3xl font-bold">Getting Started</h3>
+        <h3 className="text-xl md:text-3xl font-bold">Welcome Back</h3>
         <div className="flex bg-muted rounded-md w-full">
           <button
             type="button"

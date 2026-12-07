@@ -16,13 +16,12 @@ const StatusToast = () => {
   };
 
   return (
-    <div
-      onClick={clearStatus}
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-out cursor-pointer hover:opacity-90">
-      <div
-        className={`${styles[status.type]} flex items-center gap-2 px-4 py-3 rounded-lg shadow-md backdrop-blur-md border text-xs font-medium tracking-wide max-w-md`}>
-        <span className="truncate">{status.message}</span>
-      </div>
+    <div className="fixed bottom-4 right-0 left-0 z-50 pointer-events-none flex items-center justify-center px-4">
+      <span
+        onClick={clearStatus}
+        className={`${styles[status.type]} pointer-events-auto cursor-pointer text-center px-4 py-3 rounded-lg shadow-md backdrop-blur-md border text-xs font-medium tracking-wide`}>
+        {status.message}
+      </span>
     </div>
   );
 };
