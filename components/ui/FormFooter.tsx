@@ -22,20 +22,20 @@ const FormFooter: React.FC<FormFooterProps> = ({ disabled, className = "", handl
         <button
           type="button"
           onClick={handleClearForm}
-          className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-failure">
+          className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-failure cursor-pointer">
           <Image width={32} height={32} src="/icons/sync.svg" alt="clear" className="w-4 h-4" />
           Clear form
         </button>
         <button
           type="submit"
           disabled={disabled}
-          className="px-6 py-2 bg-primary text-primary-foreground font-semibold rounded-lg transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+          className="px-6 py-2 bg-primary text-primary-foreground font-semibold rounded-lg cursor-pointer transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
           Submit
         </button>
       </div>
 
       <footer className="text-xs text-muted-foreground text-center mt-4 lg:mt-12">
-        Please do not submit passwords or sensitive information through this form.
+        Please do <strong>not</strong> submit passwords or sensitive information through this form.
       </footer>
     </div>
   );

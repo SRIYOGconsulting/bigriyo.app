@@ -1,6 +1,6 @@
 "use client";
 
-import { isNameInvalid, isPhoneNumberInvalid } from "@/utils";
+import { getLocalDateOffset, isNameInvalid, isPhoneNumberInvalid } from "@/utils";
 import useStatus from "@/context/Status";
 import { serviceCategories } from "@/data";
 import Image from "next/image";
@@ -92,6 +92,11 @@ const BookForm = () => {
       const errPhoneNumber = isPhoneNumberInvalid("Nepal (+977)", formData.phone);
       if (errPhoneNumber) {
         showStatus("error", errPhoneNumber);
+        return;
+      }
+
+      if (formData.nearestLandmark.trim().length < 5) {
+        showStatus("info", "Please enter a longer description of landmark.");
         return;
       }
 
@@ -221,11 +226,12 @@ const BookForm = () => {
       {/* Nearest Landmark */}
       <div className="flex flex-col gap-1">
         <label htmlFor="nearestLandmark" className="font-medium">
-          Nearest Landmark
+          Nearest Landmark <span className="text-failure">*</span>
         </label>
         <input
           type="text"
           name="nearestLandmark"
+          required
           value={formData.nearestLandmark}
           onChange={handleChange}
           className={inputStyles}
@@ -246,6 +252,37 @@ const BookForm = () => {
           onChange={handleChange}
           className={inputStyles}
           placeholder="Nepal (+977)"
+        />
+      </div>
+
+      {/* Select Date */}
+      <div className="flex flex-col gap-1">
+        <label htmlFor="selectDate" className="font-medium">
+          Select Date <span className="text-failure">*</span>
+        </label>
+        <input
+          type="date"
+          name="selectDate"
+          required
+          value={formData.selectDate}
+          min={getLocalDateOffset(1)}
+          onChange={handleChange}
+          className={inputStyles}
+        />
+      </div>
+
+      {/* Referral Phone */}
+      <div className="flex flex-col gap-1">
+        <label htmlFor="referralPhone" className="font-medium">
+          Referral Phone number
+        </label>
+        <input
+          type="text"
+          name="referralPhone"
+          value={formData.referralPhone}
+          onChange={handleChange}
+          className={inputStyles}
+          placeholder="Optional"
         />
       </div>
 
@@ -286,21 +323,6 @@ const BookForm = () => {
         </div>
       </div>
 
-      {/* Select Date */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="selectDate" className="font-medium">
-          Select Date <span className="text-failure">*</span>
-        </label>
-        <input
-          type="date"
-          name="selectDate"
-          required
-          value={formData.selectDate}
-          onChange={handleChange}
-          className={inputStyles}
-        />
-      </div>
-
       {/* Referral Source */}
       <div className="flex flex-col gap-1">
         <label htmlFor="referralSource" className="font-medium">
@@ -322,21 +344,6 @@ const BookForm = () => {
             <Image width={24} height={24} src="/icons/dropdown.svg" alt="dropdown" />
           </span>
         </div>
-      </div>
-
-      {/* Referral Phone */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="referralPhone" className="font-medium">
-          Referral Phone number
-        </label>
-        <input
-          type="text"
-          name="referralPhone"
-          value={formData.referralPhone}
-          onChange={handleChange}
-          className={inputStyles}
-          placeholder="Optional"
-        />
       </div>
 
       {/* Message */}

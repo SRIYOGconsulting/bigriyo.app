@@ -97,14 +97,14 @@ const ReviewForm: React.FC<ReviewFormProps> = ({ className }) => {
               <button
                 type="button"
                 onClick={handleClearForm}
-                className="inline-flex items-center gap-2 font-medium text-foreground transition-colors hover:text-failure">
+                className="inline-flex items-center gap-2 font-medium text-foreground transition-colors cursor-pointer hover:text-failure">
                 <Image width={32} height={32} src="/icons/sync.svg" alt="clear" className="w-4 h-4" />
                 Clear
               </button>
               <button
                 type="submit"
                 disabled={loading || !formData.comment.trim()}
-                className="px-6 py-2 bg-primary text-primary-foreground font-semibold rounded-lg transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+                className="px-6 py-2 bg-primary text-primary-foreground font-semibold rounded-lg cursor-pointer transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
                 Post Review
               </button>
             </div>

@@ -1,12 +1,12 @@
 import { CountryOption, ValidationRule } from "@/types";
 
-const minLength = 2;
+const minLength = 4;
 const maxLength = 50;
 const digit = /\d/;
 const upperCase = /[A-Z]/;
 const lowerCase = /[a-z]/;
 const codeRegex = /^\d{6}$/;
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
 const specialChars = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/;
 const nameRegex = /^[a-zA-Z\u00C0-\u024F\u1E00-\u1EFF\s'\-]+$/;
 
@@ -32,12 +32,12 @@ export const countryCodes: Record<string, ValidationRule> = {
 };
 
 export const isEmailInvalid = (email: string): string | null => {
-  if (!emailRegex.test(email.trim())) return "Invalid Email!";
+  if (!emailRegex.test(email.trim())) return "Please enter a valid email address.";
   return null;
 };
 
 export const isCodeInvalid = (code: string): string | null => {
-  if (!codeRegex.test(code.trim())) return "Invalid Code!";
+  if (!codeRegex.test(code.trim())) return "Please enter a 6-digit code.";
   return null;
 };
 

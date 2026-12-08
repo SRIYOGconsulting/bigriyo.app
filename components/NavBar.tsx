@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { navLinks } from "@/constants";
-import MobileDrawer from "@/components/navbar/MobileDrawer";
-import PromoBar from "@/components/navbar/PromoBar";
+import MobileDrawer from "@/components/ui/MobileDrawer";
+import PromoBar from "@/components/ui/PromoBar";
 import { usePathname } from "next/navigation";
 import AppLogo from "@/components/ui/AppLogo";
 import Image from "next/image";
@@ -39,7 +39,7 @@ const NavBar = () => {
           </Link>
           {user ? (
             <Link
-              href="/logout"
+              href="/profile"
               className={`border ${pathname === "/logout" ? "border-border" : "border-secondary"} rounded-full p-1`}>
               <Image width={24} height={24} src="/auth/1.webp" alt={user.name} className="object-cover aspect-square" />
             </Link>

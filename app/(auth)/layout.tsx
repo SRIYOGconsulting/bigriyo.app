@@ -9,18 +9,18 @@ interface AuthLayoutProps {
 }
 
 export const metadata: Metadata = {
-  title: "User Profile | BIGRIYO",
-  description: "Manage your user profile at BIGRIYO."
+  title: "User Account | BIGRIYO",
+  description: "Manage your user account at BIGRIYO."
 };
 
 const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
   return (
     <>
-      <Ribbon name="User Profile" showFontSize={false} />
+      <Ribbon name="User Account" showFontSize={false} />
       <div className="max-w-7xl mx-auto my-4 md:my-24 lg:my-12 px-4 md:px-24 lg:px-0">
         <Heading
           heading="Join Us At BIGRIYO"
-          subHeading="Create your free account in seconds. Start exploring everything we have to offer today."
+          subHeading="Create your free account or update account details. Start exploring everything we have to offer today."
         />
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="hidden lg:flex flex-col justify-between gap-6 shadow-xl rounded-bl-2xl rounded-tl-2xl p-12 lg:p-16 border border-border">

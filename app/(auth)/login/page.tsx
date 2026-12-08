@@ -24,7 +24,7 @@ const Login = () => {
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && user) router.push("/logout");
+    if (!loading && user) router.push("/profile");
   }, [user, loading, router]);
 
   if (user) return null;
@@ -70,18 +70,18 @@ const Login = () => {
   return (
     <>
       <header className="flex flex-col items-center gap-8 w-full">
-        <h3 className="text-xl md:text-3xl font-bold">Welcome Back</h3>
+        <h3 className="text-2xl md:text-3xl font-bold">Welcome Back</h3>
         <div className="flex bg-muted rounded-md w-full">
           <button
             type="button"
             onClick={() => setRole("consumer")}
-            className={`${role === "consumer" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"} flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md`}>
+            className={`${role === "consumer" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-primary-foreground"} flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md`}>
             Consumer
           </button>
           <button
             type="button"
             onClick={() => setRole("provider")}
-            className={`${role === "provider" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"} flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md`}>
+            className={`${role === "provider" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-primary-foreground"} flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md`}>
             Provider
           </button>
         </div>
@@ -161,7 +161,7 @@ const Login = () => {
             <Link
               href={`${role === "consumer" ? "/register" : "/application"}`}
               className="text-xs text-muted-foreground hover:text-primary">
-              Don't have an account? Register here.
+              Don't have an account? <strong>Register here.</strong>
             </Link>
           </div>
         </div>

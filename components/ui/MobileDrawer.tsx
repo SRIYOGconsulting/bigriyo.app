@@ -80,7 +80,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
                 Book a Service
               </Link>
               <Link
-                href={`${user ? "/logout" : "/login"}`}
+                href={`${user ? "/profile" : "/login"}`}
                 onClick={closeDrawer}
                 className="text-center font-medium border-2 border-secondary w-full px-4 py-2.5 rounded-lg text-secondary dark:text-foreground">
                 {`${user ? "View Profile" : "Vendor Login"}`}

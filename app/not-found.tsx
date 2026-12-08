@@ -8,19 +8,17 @@ export const metadata: Metadata = {
 
 const NotFound = () => {
   return (
-    <main className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12 min-h-screen flex flex-col items-center justify-center">
-      <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">404 Error</span>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Page not found</h1>
-      <p className="mt-3 max-w-md text-muted-foreground text-sm">
+    <main className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12 min-h-[80vh] flex flex-col items-center justify-center">
+      <span className="text-xs font-semibold uppercase tracking-widest text-failure">404 Error</span>
+      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Page not found!</h1>
+      <p className="text-center mt-2 mb-6 text-muted-foreground text-sm">
         Sorry, we couldn’t find the page you were looking for.
       </p>
-      <div className="mt-6 flex items-center gap-4">
-        <Link
-          href="/"
-          className="rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity">
-          Back to Home
-        </Link>
-      </div>
+      <Link
+        href="/"
+        className="px-6 py-2 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+        Back to Home
+      </Link>
     </main>
   );
 };

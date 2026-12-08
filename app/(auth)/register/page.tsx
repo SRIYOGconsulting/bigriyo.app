@@ -25,7 +25,7 @@ const Register = () => {
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading && user) router.push("/logout");
+    if (!loading && user) router.push("/profile");
   }, [user, loading, router]);
 
   if (user) return null;
@@ -82,7 +82,7 @@ const Register = () => {
   return (
     <>
       <header className="flex flex-col items-center gap-8 w-full">
-        <h3 className="text-xl md:text-3xl font-bold">Getting Started</h3>
+        <h3 className="text-2xl md:text-3xl font-bold">Getting Started</h3>
         <div className="flex bg-muted rounded-md w-full text-center">
           <button
             type="button"
@@ -92,7 +92,7 @@ const Register = () => {
           <Link
             href="/application"
             onClick={() => showStatus("info", "Providers can register by completing the application form.")}
-            className="bg-muted text-muted-foreground flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md">
+            className="bg-muted text-muted-foreground flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md hover:text-primary-foreground">
             Provider
           </Link>
         </div>
@@ -191,7 +191,7 @@ const Register = () => {
             Register
           </button>
           <Link href="/login" className="text-xs text-muted-foreground hover:text-primary">
-            Already have an account? Login here.
+            Already have an account? <strong>Login here.</strong>
           </Link>
         </div>
       </form>
