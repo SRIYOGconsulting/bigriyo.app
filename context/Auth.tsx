@@ -14,6 +14,12 @@ interface LoginInput {
   password: string;
 }
 
+interface UpdateUserInput {
+  name: string;
+  email: string;
+  phone: string;
+}
+
 interface RegisterInput {
   name: string;
   email: string;
@@ -26,6 +32,8 @@ interface AuthContextType {
   user: User | null;
   usersList: User[];
   loading: boolean;
+  updateUser: (data: UpdateUserInput) => Promise<boolean>;
+  changePassword: (password: string) => Promise<boolean>;
   login: (data: LoginInput) => Promise<boolean>;
   register: (data: RegisterInput) => Promise<boolean>;
   logout: () => void;
@@ -92,68 +100,133 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const login = async (data: LoginInput): Promise<boolean> => {
     setLoading(true);
-    const normalizedIdentity = data.identity.trim().toLowerCase();
 
-    const matchesIdentity = (u: User) =>
-      data.type === "email" ? u.email === normalizedIdentity : u.phone === normalizedIdentity;
+    try {
+      const normIdentity = data.identity.trim().toLowerCase();
+      const matchedUser = usersList.find(
+        (u) =>
+          (data.type === "email" ? u.email === normIdentity : u.phone === normIdentity) &&
+          u.role === data.role &&
+          u.password === data.password
+      );
+      if (!matchedUser) return false;
 
-    const matchedUser = usersList.find(
-      (u) => matchesIdentity(u) && u.role === data.role && u.password === data.password
-    );
+      const updatedUser: User = {
+        ...matchedUser,
+        lastLoggedAt: new Date().toISOString()
+      };
 
-    if (!matchedUser) {
-      setLoading(false);
+      const nextUsers = usersList.map((u) => (u === matchedUser ? updatedUser : u));
+
+      persistUsers(nextUsers);
+      persistCurrentUser(updatedUser);
+      return true;
+    } catch {
       return false;
+    } finally {
+      setLoading(false);
     }
-
-    const updatedUser: User = {
-      ...matchedUser,
-      lastLoggedAt: new Date().toISOString()
-    };
-
-    const nextUsers = usersList.map((u) => (u === matchedUser ? updatedUser : u));
-
-    persistUsers(nextUsers);
-    persistCurrentUser(updatedUser);
-    setLoading(false);
-    return true;
   };
 
   const register = async (data: RegisterInput): Promise<boolean> => {
     setLoading(true);
+    try {
+      const emailExists = usersList.some((u) => u.email.toLowerCase() === data.email.trim().toLowerCase());
+      const phoneExists = usersList.some((u) => u.phone === data.phone.trim());
 
-    const emailExists = usersList.some((u) => u.email.toLowerCase() === data.email.trim().toLowerCase());
-    const phoneExists = usersList.some((u) => u.phone === data.phone.trim());
+      if (emailExists || phoneExists) return false;
 
-    if (emailExists || phoneExists) {
-      setLoading(false);
+      const now = new Date().toISOString();
+      const newUser: User = {
+        id: crypto.randomUUID(),
+        name: data.name.trim(),
+        email: data.email.trim(),
+        password: data.password,
+        role: data.role,
+        phone: data.phone,
+        createdAt: now,
+        lastLoggedAt: now
+      };
+
+      const nextUsers = [...usersList, newUser];
+      persistUsers(nextUsers);
+      persistCurrentUser(newUser);
+      return true;
+    } catch {
       return false;
+    } finally {
+      setLoading(false);
     }
-
-    const now = new Date().toISOString();
-    const newUser: User = {
-      name: data.name.trim(),
-      email: data.email.trim(),
-      password: data.password,
-      role: data.role,
-      phone: data.phone,
-      createdAt: now,
-      lastLoggedAt: now
-    };
-
-    const nextUsers = [...usersList, newUser];
-    persistUsers(nextUsers);
-    persistCurrentUser(newUser);
-    setLoading(false);
-    return true;
   };
 
-  const logout = () => {
-    persistCurrentUser(null);
+  const updateUser = async (data: UpdateUserInput): Promise<boolean> => {
+    if (!user) return false;
+    setLoading(true);
+
+    try {
+      const nextName = data.name.trim();
+      const nextPhone = data.phone.trim();
+      const nextEmail = data.email.trim().toLowerCase();
+
+      const nameChanged = nextName !== user.name;
+      const emailChanged = nextEmail !== user.email;
+      const phoneChanged = nextPhone !== user.phone;
+
+      if (!nameChanged && !emailChanged && !phoneChanged) return false;
+
+      const emailTaken = usersList.some((u) => u.id !== user.id && u.email === nextEmail);
+      if (emailChanged && emailTaken) return false;
+
+      const phoneTaken = usersList.some((u) => u.id !== user.id && u.phone === nextPhone);
+      if (phoneChanged && phoneTaken) return false;
+
+      const updatedUser: User = {
+        ...user,
+        name: nextName,
+        email: nextEmail,
+        phone: nextPhone
+      };
+
+      const nextUsers = usersList.map((u) => (u.id === user.id ? updatedUser : u));
+
+      persistUsers(nextUsers);
+      persistCurrentUser(updatedUser);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      setLoading(false);
+    }
   };
+
+  const changePassword = async (password: string) => {
+    if (!user) return false;
+    setLoading(true);
+
+    try {
+      if (password === user.password) return false;
+
+      const updatedUser: User = {
+        ...user,
+        password
+      };
+
+      const nextUsers = usersList.map((u) => (u.id === user.id ? updatedUser : u));
+
+      persistUsers(nextUsers);
+      persistCurrentUser(updatedUser);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const logout = () => persistCurrentUser(null);
 
   return (
-    <AuthContext.Provider value={{ user, usersList, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, usersList, loading, updateUser, changePassword, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

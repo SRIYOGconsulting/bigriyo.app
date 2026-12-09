@@ -58,6 +58,7 @@ const Login = () => {
       });
       if (loginSuccess) {
         showStatus("success", "Login Successful!");
+        setFormData(initialFormData);
         router.push("/bigriyo");
       } else showStatus("error", "Login Failed!");
     } catch (err) {

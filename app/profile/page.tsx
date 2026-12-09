@@ -16,9 +16,9 @@ const Profile = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-0 my-4 lg:my-12">
         <Heading
           heading="Current Session"
-          subHeading="Manage your account details and contact information. You can also change your preferences and settings here."
+          subHeading="Manage your account details and contact information. You can also find the option to change password here."
         />
-        <div className="space-y-4 lg:space-y-12">
+        <div className="border-2 border-border rounded-lg px-4 py-8 md:px-8">
           <ProfileDetails />
           <ProfileForm />
         </div>

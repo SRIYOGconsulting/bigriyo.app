@@ -23,6 +23,7 @@ const Forgot = () => {
 
     setLoading(true);
     try {
+      setEmail("");
       router.push("/verify");
     } catch (err) {
       showStatus("error", "Something went wrong!");

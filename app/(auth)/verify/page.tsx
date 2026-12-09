@@ -23,6 +23,7 @@ const Verify = () => {
 
     setLoading(true);
     try {
+      setCode("");
       router.push("/reset");
     } catch (err) {
       showStatus("error", "Something went wrong!");

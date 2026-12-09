@@ -1,5 +1,6 @@
 "use client";
 
+import useAuth from "@/context/Auth";
 import useStatus from "@/context/Status";
 import { isPasswordInvalid } from "@/utils/validate";
 import { useRouter } from "next/navigation";
@@ -7,11 +8,12 @@ import { useState } from "react";
 
 const Reset = () => {
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [loading, setLoading] = useState(false);
 
   const router = useRouter();
   const { showStatus } = useStatus();
+  const { user, loading, changePassword } = useAuth();
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -27,14 +29,16 @@ const Reset = () => {
       return;
     }
 
-    setLoading(true);
     try {
-      router.push("/login");
-      showStatus("success", "Your password was changed.");
+      const passwordSuccess = await changePassword(password);
+      if (passwordSuccess) {
+        setPassword("");
+        setConfirmPassword("");
+        showStatus("success", "Your password was changed.");
+        router.push(user ? "/profile" : "/login");
+      } else showStatus("error", "Failed to change password!");
     } catch (err) {
       showStatus("error", "Something went wrong!");
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -52,17 +56,27 @@ const Reset = () => {
       <form onSubmit={handleSubmit} className="space-y-6 w-full">
         <div className="flex flex-col gap-1">
           <label htmlFor="password" className="font-medium">
-            New Password <span className="text-failure">*</span>
+            Password <span className="text-failure">*</span>
           </label>
-          <input
-            type="password"
-            name="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={inputStyles}
-            placeholder="- - - - - - - -"
-          />
+          <div className="relative flex items-center">
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={`${inputStyles} pr-12`}
+              placeholder="- - - - - - - -"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-medium text-muted-foreground hover:text-primary">
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-col gap-1">

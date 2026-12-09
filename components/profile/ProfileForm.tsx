@@ -7,6 +7,7 @@ import useStatus from "@/context/Status";
 import Image from "next/image";
 import useAuth from "@/context/Auth";
 import { CountryOption } from "@/types";
+import Link from "next/link";
 
 const initialFormData = {
   fullName: "",
@@ -16,11 +17,10 @@ const initialFormData = {
 };
 
 const ProfileForm = () => {
-  const [loading, setLoading] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState(initialFormData);
-
   const { showStatus } = useStatus();
-  const { user } = useAuth();
+  const { user, loading, updateUser } = useAuth();
 
   useEffect(() => {
     if (!user) return;
@@ -32,74 +32,82 @@ const ProfileForm = () => {
 
   const handleClearForm = () => setFormData(initialFormData);
 
-  const handleSubmit = (e: React.SubmitEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
-    setLoading(true);
+
+    if (isNameInvalid(formData.fullName)) {
+      showStatus("error", "Invalid Name!");
+      return;
+    }
+
+    const errEmail = isEmailInvalid(formData.email);
+    if (errEmail) {
+      showStatus("error", errEmail);
+      return;
+    }
+
+    const errPhoneNumber = isPhoneNumberInvalid(formData.countryCode, formData.phone);
+    if (errPhoneNumber) {
+      showStatus("error", errPhoneNumber);
+      return;
+    }
 
     try {
-      if (isNameInvalid(formData.fullName)) {
-        showStatus("error", "Invalid Name!");
-        return;
-      }
-
-      const errEmail = isEmailInvalid(formData.email);
-      if (errEmail) {
-        showStatus("error", errEmail);
-        return;
-      }
-
-      const errPhoneNumber = isPhoneNumberInvalid(formData.countryCode, formData.phone);
-      if (errPhoneNumber) {
-        showStatus("error", errPhoneNumber);
-        return;
-      }
-
-      showStatus("success", "Profile Updated Successfully!");
-      handleClearForm();
+      const updateSuccess = await updateUser({
+        name: formData.fullName,
+        email: formData.email,
+        phone: formData.phone
+      });
+      if (updateSuccess) {
+        showStatus("success", "Profile Updated Successfully!");
+        setIsOpen(false);
+      } else showStatus("error", "Failed to update profile!");
     } catch (err) {
       showStatus("error", "Something went wrong!");
-    } finally {
-      setLoading(false);
     }
   };
 
   const inputStyles = "w-full px-4 py-2 border border-border rounded outline-none focus:ring-1 focus:ring-secondary";
 
   return (
-    <div className="flex flex-col items-center gap-4 lg:gap-12 rounded-lg p-8 border-2 border-border shadow-md">
-      <h3 className="text-xl md:text-2xl font-semibold">Update Your Profile</h3>
-      <form onSubmit={handleSubmit} className="space-y-4 text-sm w-full">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="fullName" className="font-medium">
-            Full Name <span className="text-failure">*</span>
-          </label>
-          <input
-            type="text"
-            name="fullName"
-            required
-            placeholder="Madan Tamang"
-            value={formData.fullName}
-            onChange={handleChange}
-            className={inputStyles}
-          />
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <label htmlFor="email" className="font-medium">
-            Email <span className="text-failure">*</span>
-          </label>
-          <input
-            type="email"
-            name="email"
-            required
-            placeholder="madan@sriyog.com"
-            value={formData.email}
-            onChange={handleChange}
-            className={inputStyles}
-          />
-        </div>
-
+    <>
+      <h3
+        onClick={() => setIsOpen((prev) => !prev)}
+        className={`${isOpen ? "border-t border-border py-8 md:py-12 pointer-events-none" : "cursor-pointer border border-dashed rounded-full px-6 py-3 hover:border-border hover:bg-primary hover:border-solid hover:text-primary-foreground"} w-full text-center text-xl md:text-2xl font-semibold`}>
+        Update Your Profile
+      </h3>
+      <form onSubmit={handleSubmit} className={isOpen ? "text-sm w-full" : "hidden"}>
         <div className="grid md:grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="fullName" className="font-medium">
+              Full Name <span className="text-failure">*</span>
+            </label>
+            <input
+              type="text"
+              name="fullName"
+              required
+              placeholder="Madan Tamang"
+              value={formData.fullName}
+              onChange={handleChange}
+              className={inputStyles}
+            />
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor="email" className="font-medium">
+              Email <span className="text-failure">*</span>
+            </label>
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="madan@sriyog.com"
+              value={formData.email}
+              onChange={handleChange}
+              className={inputStyles}
+            />
+          </div>
+
           <div className="flex flex-col gap-1">
             <label htmlFor="countryCode" className="font-medium">
               Country Code <span className="text-failure">*</span>
@@ -137,13 +145,15 @@ const ProfileForm = () => {
             />
           </div>
         </div>
-        <div className="flex items-center justify-between gap-4 mt-4 lg:mt-12">
+        <div className="flex items-center justify-between gap-4 mb-4 mt-8">
           <button
             type="button"
-            onClick={handleClearForm}
-            className="inline-flex items-center gap-2 font-medium text-foreground cursor-pointer transition-colors hover:text-failure">
-            <Image width={32} height={32} src="/icons/sync.svg" alt="clear" className="w-4 h-4" />
-            Clear
+            onClick={() => {
+              handleClearForm();
+              setIsOpen(false);
+            }}
+            className="px-6 py-2 bg-failure/50 text-failure-foreground font-semibold rounded-lg cursor-pointer transition-colors hover:bg-failure">
+            Close
           </button>
           <button
             type="submit"
@@ -152,11 +162,13 @@ const ProfileForm = () => {
             Update
           </button>
         </div>
-        <footer className="text-xs text-muted-foreground text-center mt-4">
-          Please do not submit passwords or sensitive information through this form.
-        </footer>
+        <div className="flex justify-center">
+          <Link href="/verify" className="text-primary text-sm">
+            Change Password
+          </Link>
+        </div>
       </form>
-    </div>
+    </>
   );
 };
 

@@ -70,6 +70,7 @@ const Register = () => {
       });
       if (registerSuccess) {
         showStatus("success", "Registration Successful!");
+        setFormData(initialFormData);
         router.push("/bigriyo");
       } else showStatus("error", "Registration Failed!");
     } catch (err) {
