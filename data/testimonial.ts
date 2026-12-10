@@ -120,5 +120,29 @@ export const testimonials: Testimonial[] = [
     testimonial:
       "Finding a reliable repair professional used to be difficult. BIGRIYO made the process simple, from booking the service to getting the repair completed.",
     image: "/testimonials/15.webp"
+  },
+  {
+    id: 16,
+    name: "Subash Lama",
+    location: "Kathmandu",
+    testimonial:
+      "Our geyser stopped heating water right before winter, and BIGRIYO arranged a technician the same day. The heating element was replaced neatly and safely.",
+    image: "/testimonials/16.webp"
+  },
+  {
+    id: 17,
+    name: "Sabina Neupane",
+    location: "Lalitpur",
+    testimonial:
+      "I booked a kitchen chimney cleaning and repair service through BIGRIYO. The technician arrived on schedule, fixed the suction issue, and left the kitchen clean.",
+    image: "/testimonials/17.webp"
+  },
+  {
+    id: 18,
+    name: "Binod Joshi",
+    location: "Bhaktapur",
+    testimonial:
+      "Our solar water heater had a leakage and pressure issue. BIGRIYO connected us with an experienced technician who fixed everything promptly.",
+    image: "/testimonials/18.webp"
   }
 ];

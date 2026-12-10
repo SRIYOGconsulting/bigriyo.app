@@ -14,7 +14,7 @@ const PromoBar = () => {
       <div className="max-w-7xl mx-auto py-2 px-4 lg:px-0 flex items-center justify-between md:justify-center gap-2 md:gap-8 text-sm font-semibold">
         <div className="md:hidden flex items-center gap-2">
           <p>Festive Season Offer!</p>
-          <span className="inline-block rounded bg-primary px-1 py-0.25 text-[10px] text-primary-foreground">-10%</span>
+          <span className="inline-block rounded bg-primary px-1 py-0.25 text-xs text-primary-foreground">-10%</span>
         </div>
         <p className="hidden md:block">BIGRIYO is currently offering 10% discounts for Christmas & New Year.</p>
         <div className="flex items-center gap-2 shrink-0 text-xs text-secondary-foreground">

@@ -1,3 +1,4 @@
+import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
 import { coreValues, hiringSteps, perks } from "@/constants";
 import { impactStats, openPositions } from "@/data";
@@ -15,27 +16,28 @@ const Career = () => {
     <>
       <Ribbon name="Career" showFontSize={false} />
       <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
-        <section className="my-4">
-          <h2 className="text-3xl font-bold mt-8 mb-4">BIGRIYO is hiring!</h2>
+        <Heading
+          heading="Job Opportunities at BIGRIYO"
+          subHeading="Join our growing team of skilled technicians and professionals. Explore open roles and build a rewarding career."
+        />
+        <h3 className="text-3xl md:text-4xl font-black">Get Hired Today</h3>
+        <div className="flex flex-col md:flex-col-reverse gap-4 my-4">
+          <div className="relative h-80 md:h-104 rounded-lg overflow-hidden shadow-md">
+            <Image fill src="/career/1.webp" alt="BIGRIYO Beginning" sizes="100vw" className="object-cover" priority />
+          </div>
           <p className="leading-relaxed">
             Join Nepal's leading repair service aggregator and help us transform how home and business maintenance
             services are delivered. At BIGRIYO, we leverage technology and AI to connect skilled professionals with
             customers across Kathmandu and beyond. If you are passionate about building smart, transparent, and
             impact-driven solutions, we would love to have you on our team.
           </p>
-
-          <div className="relative h-80 md:h-104 mt-6 rounded-lg overflow-hidden shadow-md">
-            <Image fill src="/career/1.webp" alt="BIGRIYO Beginning" sizes="100vw" className="object-cover" priority />
-          </div>
-        </section>
-        <section className="my-8 space-y-4">
-          <p className="leading-relaxed">
-            We are constantly looking for creative, energetic, and goal-oriented individuals who want to make a real
-            impact in Nepal's service ecosystem. Whether your background is in technology, operations, customer support,
-            or marketing, BIGRIYO offers an inclusive environment where your ideas can drive positive change and
-            redefine service reliability.
-          </p>
-        </section>
+        </div>
+        <p className="leading-relaxed">
+          We are constantly looking for creative, energetic, and goal-oriented individuals who want to make a real
+          impact in Nepal's service ecosystem. Whether your background is in technology, operations, customer support,
+          or marketing, BIGRIYO offers an inclusive environment where your ideas can drive positive change and redefine
+          service reliability.
+        </p>
 
         <section className="my-12">
           <h3 className="text-2xl font-bold mb-2">Why Join BIGRIYO?</h3>
@@ -83,14 +85,14 @@ const Career = () => {
                 <div
                   key={index}
                   className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-lg border border-border">
-                  <div className="space-y-1">
+                  <div className="space-y-2 md:space-y-1">
                     <h4 className="text-lg font-semibold">{job.role}</h4>
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-1 md:gap-3 text-xs text-muted-foreground">
                       <span className="font-medium text-foreground">{job.department}</span>
                       <span>•</span>
                       <span>{job.location}</span>
-                      <span>•</span>
-                      <span>{job.type}</span>
+                      <span className="hidden md:block">•</span>
+                      <span className="hidden md:block">{job.type}</span>
                     </div>
                   </div>
                   <Link

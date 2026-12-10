@@ -29,21 +29,24 @@ export const contactInformation = [
 export const quickContacts = [
   {
     name: "Pracas",
-    designation: "CTO",
+    designation: "Chief Technology Officer",
     image: "/contact/2.webp",
-    email: "pracas@sriyog.com"
+    email: "pracas@sriyog.com",
+    phone: "+9779852024365"
   },
   {
     name: "Prekshya",
-    designation: "Field Supervisor",
+    designation: "Field Operations Manager",
     image: "/contact/3.webp",
-    email: "prekshya@sriyog.com"
+    email: "prekshya@sriyog.com",
+    phone: "+9779852024365"
   },
   {
     name: "Bijay",
-    designation: " Business Manager",
+    designation: "Senior Business Manager",
     image: "/contact/4.webp",
-    email: "bijay@sriyog.com"
+    email: "bijay@sriyog.com",
+    phone: "+9779852024365"
   }
 ];
 

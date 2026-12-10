@@ -1,11 +1,13 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import useAuth from "@/context/Auth";
+import Image from "next/image";
+import { formatDateTime } from "@/utils/date";
 import { isEmailInvalid, isNameInvalid, isPhoneNumberInvalid } from "@/utils";
 import { countries } from "@/constants";
 import { useEffect, useState } from "react";
 import useStatus from "@/context/Status";
-import Image from "next/image";
-import useAuth from "@/context/Auth";
 import { CountryOption } from "@/types";
 import Link from "next/link";
 
@@ -16,11 +18,16 @@ const initialFormData = {
   phone: ""
 };
 
-const ProfileForm = () => {
+const ProfileClient = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState(initialFormData);
   const { showStatus } = useStatus();
-  const { user, loading, updateUser } = useAuth();
+  const { user, loading, logout, updateUser } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) router.push("/login");
+  }, [user, loading, router]);
 
   useEffect(() => {
     if (!user) return;
@@ -67,10 +74,44 @@ const ProfileForm = () => {
     }
   };
 
+  if (!user) return null;
+
   const inputStyles = "w-full px-4 py-2 border border-border rounded outline-none focus:ring-1 focus:ring-secondary";
 
   return (
     <>
+      <div className="flex flex-col md:flex-row items-center justify-between gap-8 w-full">
+        <div className="flex flex-col md:flex-row items-center gap-2 md:gap-8">
+          <div className="relative h-32 w-32 border border-border rounded-full shrink-0">
+            <Image
+              fill
+              src="/auth/1.webp"
+              alt={user.name}
+              sizes="144px"
+              className="w-full h-full object-cover aspect-square"
+            />
+          </div>
+          <div className="flex flex-col items-center md:items-start">
+            <p className="flex items-center gap-1 text-xl lg:text-2xl font-semibold">
+              {user.name} {user.role === "provider" ? "★" : ""}
+            </p>
+            <span className="text-sm md:text-base font-medium text-muted-foreground">{user.email}</span>
+          </div>
+        </div>
+        <div className="flex flex-col gap-2 md:gap-4">
+          <span className="text-xs text-muted-foreground">Last Login: {formatDateTime(user.lastLoggedAt)}</span>
+          <button
+            onClick={logout}
+            disabled={loading}
+            className="w-full py-2 bg-failure/75 text-failure-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-failure">
+            Log Out
+          </button>
+        </div>
+      </div>
+      <p className="text-center text-xs text-muted-foreground mt-8 mb-2 md:mb-12">
+        Member Since {formatDateTime(user.createdAt)}
+      </p>
+
       <h3
         onClick={() => setIsOpen((prev) => !prev)}
         className={`${isOpen ? "border-t border-border py-8 md:py-12 pointer-events-none" : "cursor-pointer border border-dashed rounded-full px-6 py-3 hover:border-border hover:bg-primary hover:border-solid hover:text-primary-foreground"} w-full text-center text-xl md:text-2xl font-semibold`}>
@@ -152,7 +193,7 @@ const ProfileForm = () => {
               handleClearForm();
               setIsOpen(false);
             }}
-            className="px-6 py-2 bg-failure/50 text-failure-foreground font-semibold rounded-lg cursor-pointer transition-colors hover:bg-failure">
+            className="px-6 py-2 bg-failure/75 text-failure-foreground font-semibold rounded-lg cursor-pointer transition-colors hover:bg-failure">
             Close
           </button>
           <button
@@ -172,4 +213,4 @@ const ProfileForm = () => {
   );
 };
 
-export default ProfileForm;
+export default ProfileClient;

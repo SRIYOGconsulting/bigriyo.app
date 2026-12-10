@@ -134,36 +134,45 @@ const Contact = () => {
           </div>
         </section>
 
-        <section className="mt-8 mb-4 lg:mt-24 lg:mb-12">
+        <section className="mt-8 lg:mt-24">
           <h2 className="text-3xl md:text-4xl font-extrabold mb-4 lg:mb-12 text-center">Quick Contact</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-4 lg:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-2 lg:gap-12">
             {quickContacts.map((contact, index) => (
               <div
                 key={index}
-                className="flex md:flex-col items-center justify-between gap-2 rounded-lg p-3 md:p-6 border-2 border-border shadow-md">
-                <div className="flex md:flex-col items-center gap-2">
+                className="flex flex-col items-center justify-between gap-4 md:gap-8 rounded-lg p-4 md:p-6 border-2 border-secondary shadow-lg">
+                <div className="flex flex-col items-center gap-2">
                   <Image
                     width={144}
                     height={144}
                     src={contact.image}
                     alt={contact.name}
-                    className="w-16 md:w-32 lg:w-56 h-16 md:h-32 lg:h-56 md:mx-auto rounded-full object-cover"
+                    className="w-32 lg:w-48 h-32 lg:h-48 md:mx-auto rounded-full object-cover border border-secondary"
                   />
-                  <div className="md:text-center">
-                    <h3 className="text-lg lg:text-2xl font-medium">{contact.name}</h3>
-                    <p className="text-sm lg:text-base text-muted-foreground">{contact.designation}</p>
+                  <div className="text-center space-y-1">
+                    <h3 className="md:text-xl font-medium">{contact.name}</h3>
+                    <p className="text-xs md:text-md bg-muted text-muted-foreground px-2 py-1 rounded-full">
+                      {contact.designation}
+                    </p>
                   </div>
                 </div>
-                <Link
-                  href={`mailto:${contact.email}`}
-                  className="rounded-lg bg-secondary border-2 border-border px-5 py-3 text-sm font-semibold text-secondary-foreground shadow-md transition-colors hover:bg-secondary/90">
-                  Email
-                </Link>
+                <div className="flex items-center gap-4 w-full text-center">
+                  <Link
+                    href={`mailto:${contact.email}`}
+                    className="w-full px-5 py-3 bg-secondary text-secondary-foreground text-sm font-medium rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+                    Email
+                  </Link>
+                  <Link
+                    href={`tel:${contact.phone}`}
+                    className="w-full px-5 py-3 bg-secondary text-secondary-foreground text-sm font-medium rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+                    Phone
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
         </section>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 rounded-lg bg-secondary text-secondary-foreground shadow-md">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mt-8 p-6 rounded-lg bg-secondary text-secondary-foreground shadow-md">
           <div className="space-y-2 text-center md:text-left">
             <h3 className="text-xl md:text-2xl font-semibold">Check the FAQ Page?</h3>
             <p className="text-sm md:text-base leading-relaxed">

@@ -43,10 +43,10 @@ const Footer = () => {
               <AppLogo className="hidden" />
               <div className="font-bold">
                 <p className="text-sm md:text-2xl lg:text-md tracking-wide">BIGRIYO</p>
-                <h3 className="text-md md:text-xl lg:text-sm text-muted-foreground">Professional Repairing Services</h3>
+                <h3 className="text-md md:text-lg lg:text-sm text-muted-foreground">Professional Repairing Services</h3>
               </div>
             </div>
-            <p className="leading-relaxed">
+            <p className="text-justify leading-relaxed">
               <strong>BIGRIYO</strong> is a repairing service aggregator digital platform based in Kamalpokhari,
               Kathmandu, Nepal, connecting customers with professional, reliable, genuine, insured, and vetted repair
               service providers for their homes, offices, businesses, or wherever repair solutions are needed.

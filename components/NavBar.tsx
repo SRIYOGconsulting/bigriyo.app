@@ -23,57 +23,68 @@ const NavBar = () => {
       <PromoBar />
       <div className="max-w-7xl mx-auto px-4 lg:px-0 flex items-center justify-between py-2 lg:py-4">
         <AppLogo className="text-lg lg:text-xl" />
-        <div className="hidden lg:flex items-center space-x-6">
+        <div className="flex items-center gap-2 md:gap-4 lg:gap-6">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`${pathname === link.href ? "text-secondary font-semibold border-b-2 border-secondary hover:border-primary" : "font-medium text-foreground"} hover:text-primary transition-colors`}>
+              className={`${pathname === link.href ? "text-secondary font-semibold border-b-2 border-secondary hover:border-primary" : "font-medium text-foreground"} hidden lg:block hover:text-primary transition-colors`}>
               {link.title}
             </Link>
           ))}
+
           <Link
             href="/book"
-            className={`border-2 px-4 py-2 rounded-md font-medium transition-colors ${pathname === "/book" ? "border-border" : "border-secondary"} text-secondary-foreground bg-secondary hover:bg-transparent dark:hover:text-foreground hover:text-secondary`}>
+            className={`border-2 px-4 py-2 rounded-md font-medium transition-colors ${pathname === "/book" ? "border-border" : "border-secondary"} hidden lg:block text-secondary-foreground bg-secondary hover:bg-transparent dark:hover:text-foreground hover:text-secondary`}>
             Book a Service
           </Link>
-          {user ? (
-            <Link
-              href="/profile"
-              className={`border ${pathname === "/logout" ? "border-border" : "border-secondary"} rounded-full p-1`}>
-              <Image width={24} height={24} src="/auth/1.webp" alt={user.name} className="object-cover aspect-square" />
-            </Link>
-          ) : (
-            <Link
-              href="/login"
-              className={`border-2 px-4 py-2 rounded-md font-medium transition-colors ${pathname === "/login" ? "border-border" : "border-secondary"} text-secondary hover:text-secondary-foreground dark:text-foreground hover:bg-secondary`}>
-              Vendor Login
-            </Link>
-          )}
+
+          <div className={`flex ${user ? "" : "flex-row-reverse lg:gap-6"} items-center gap-2 md:gap-4`}>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="p-2 rounded-full bg-secondary cursor-pointer shrink-0">
+              {isDark ? (
+                <Image width={16} height={16} src="/icons/sun.svg" alt="sun" />
+              ) : (
+                <Image width={16} height={16} src="/icons/moon.svg" alt="moon" />
+              )}
+            </button>
+
+            {user ? (
+              <Link
+                href="/profile"
+                className={`border ${pathname === "/profile" ? "border-border" : "border-secondary"} rounded-full p-1`}>
+                <Image
+                  width={20}
+                  height={20}
+                  src="/auth/1.webp"
+                  alt={user.name}
+                  className="object-cover aspect-square"
+                />
+              </Link>
+            ) : (
+              <Link
+                href="/login"
+                className={`border-2 px-4 py-2 rounded-md font-medium transition-colors ${pathname === "/login" ? "border-border" : "border-secondary"} hidden lg:block text-secondary hover:text-secondary-foreground dark:text-foreground hover:bg-secondary`}>
+                Vendor Login
+              </Link>
+            )}
+          </div>
+
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            className="hidden lg:flex p-2 rounded-full bg-secondary border border-border bg-card text-foreground hover:border-primary transition-all items-center justify-center w-9 h-9 cursor-pointer shrink-0">
-            {isDark ? (
-              <Image width={24} height={24} src="/icons/sun.svg" alt="sun" />
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            className="p-1 rounded bg-secondary block lg:hidden shrink-0 cursor-pointer">
+            {isOpen ? (
+              <Image width={24} height={24} src="/icons/cross.svg" alt="cross" />
             ) : (
-              <Image width={24} height={24} src="/icons/moon.svg" alt="moon" />
+              <Image width={24} height={24} src="/icons/hamburger.svg" alt="menu" />
             )}
           </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          className="p-1 rounded bg-secondary flex lg:hidden items-center justify-center w-8 h-8 shrink-0 cursor-pointer">
-          {isOpen ? (
-            <Image width={24} height={24} src="/icons/cross.svg" alt="cross" />
-          ) : (
-            <Image width={24} height={24} src="/icons/hamburger.svg" alt="menu" />
-          )}
-        </button>
       </div>
 
       <MobileDrawer isOpen={isOpen} setIsOpen={setIsOpen} isDark={isDark} toggleTheme={toggleTheme} />

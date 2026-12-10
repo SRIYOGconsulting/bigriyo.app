@@ -152,7 +152,10 @@ const About = () => {
               <div className="flex flex-col-reverse md:flex-row items-center md:items-end justify-between gap-2">
                 <div className="text-center md:text-left">
                   <p className="font-semibold text-2xl">Prakash Upreti</p>
-                  <p className="font-medium text-sm mb-2 md:mb-4">
+                  <p className="text-sm text-secondary-foreground font-medium opacity-80">
+                    Chief Technology Officer (CTO)
+                  </p>
+                  <p className="font-medium text-sm my-2 md:my-4">
                     <Link href="mailto:pracas@sriyog.com">pracas@sriyog.com</Link>
                   </p>
                   <div className="flex items-center justify-center md:justify-start gap-2">
@@ -162,7 +165,7 @@ const About = () => {
                         href={`https://${social}.com`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative flex items-center justify-center rounded-full bg-card hover:bg-accent transition-colors shrink-0">
+                        className="relative flex items-center justify-center rounded-full border border-border bg-card hover:bg-accent transition-colors shrink-0">
                         <Image
                           width={32}
                           height={32}
