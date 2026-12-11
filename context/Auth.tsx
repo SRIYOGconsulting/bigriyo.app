@@ -36,7 +36,7 @@ interface AuthContextType {
   changePassword: (password: string) => Promise<boolean>;
   login: (data: LoginInput) => Promise<boolean>;
   register: (data: RegisterInput) => Promise<boolean>;
-  logout: () => void;
+  logout: () => Promise<boolean>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -223,7 +223,19 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   };
 
-  const logout = () => persistCurrentUser(null);
+  const logout = async () => {
+    if (!user) return false;
+    setLoading(true);
+
+    try {
+      persistCurrentUser(null);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <AuthContext.Provider value={{ user, usersList, loading, updateUser, changePassword, login, register, logout }}>

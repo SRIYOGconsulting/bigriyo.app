@@ -147,7 +147,7 @@ const BookForm = () => {
               onClick={() => setActiveCategory(category.slug)}
               className={`text-xs md:text-sm font-medium px-2 py-1 rounded-sm transition-colors ${
                 activeCategory === category.slug
-                  ? "bg-primary text-primary-foreground font-semibold"
+                  ? "bg-secondary text-secondary-foreground font-semibold"
                   : "bg-muted text-muted-foreground hover:bg-primary/50"
               }`}>
               <span className="hidden md:block">{category.name}</span>

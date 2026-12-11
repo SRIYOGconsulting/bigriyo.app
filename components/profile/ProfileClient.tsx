@@ -34,10 +34,22 @@ const ProfileClient = () => {
     setFormData((prev) => ({ ...prev, fullName: user.name, email: user.email, phone: user.phone }));
   }, [user]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
   const handleClearForm = () => setFormData(initialFormData);
+
+  const handleLogout = async () => {
+    try {
+      const logoutSuccess = await logout();
+      if (logoutSuccess) {
+        showStatus("success", "Profile Logged Out Successfully!");
+        setIsOpen(false);
+      } else showStatus("error", "Failed to log out profile!");
+    } catch (err) {
+      showStatus("error", "Something went wrong!");
+    }
+  };
 
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
@@ -101,7 +113,7 @@ const ProfileClient = () => {
         <div className="flex flex-col gap-2 md:gap-4">
           <span className="text-xs text-muted-foreground">Last Login: {formatDateTime(user.lastLoggedAt)}</span>
           <button
-            onClick={logout}
+            onClick={handleLogout}
             disabled={loading}
             className="w-full py-2 bg-failure/75 text-failure-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-failure">
             Log Out

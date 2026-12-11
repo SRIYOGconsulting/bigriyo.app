@@ -20,7 +20,7 @@ const Career = () => {
           heading="Job Opportunities at BIGRIYO"
           subHeading="Join our growing team of skilled technicians and professionals. Explore open roles and build a rewarding career."
         />
-        <h3 className="text-3xl md:text-4xl font-black">Get Hired Today</h3>
+        <h3 className="text-3xl md:text-4xl font-bold">Get Hired Today</h3>
         <div className="flex flex-col md:flex-col-reverse gap-4 my-4">
           <div className="relative h-80 md:h-104 rounded-lg overflow-hidden shadow-md">
             <Image fill src="/career/1.webp" alt="BIGRIYO Beginning" sizes="100vw" className="object-cover" priority />
@@ -96,7 +96,7 @@ const Career = () => {
                     </div>
                   </div>
                   <Link
-                    href={`/application?role=${encodeURIComponent(job.role)}`}
+                    href={`/join?role=${encodeURIComponent(job.role)}`}
                     className="text-center px-4 py-2 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors hover:bg-secondary hover:text-secondary-foreground">
                     Apply Now
                   </Link>

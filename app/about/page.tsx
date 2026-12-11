@@ -59,9 +59,7 @@ const About = () => {
               <div className="pointer-events-none hidden dark:block absolute inset-0 bg-black/50" />
             </div>
             <div className="space-y-8 lg:space-y-12 lg:order-1">
-              <h3 className="text-3xl lg:text-4xl font-extrabold">
-                Professional Repairing Services in Kathmandu & Beyond
-              </h3>
+              <h3 className="text-3xl lg:text-4xl font-bold">Professional Repairing Services in Kathmandu & Beyond</h3>
               <p className="leading-relaxed lg:leading-loose">
                 <strong>BIGRIYO</strong> is a professional repairing service aggregator based in Kamalpokhari,
                 Kathmandu, Nepal, connecting customers with reliable, skilled, and verified service professionals for a

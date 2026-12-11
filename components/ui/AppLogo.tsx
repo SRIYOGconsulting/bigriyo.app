@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 
 interface AppLogoProps {
-  className: string;
+  fullName: boolean;
 }
 
-const AppLogo: React.FC<AppLogoProps> = ({ className }) => {
+const AppLogo: React.FC<AppLogoProps> = ({ fullName }) => {
   return (
-    <Link href="/" className="flex items-center gap-2 hover:opacity-90 transition-opacity">
+    <Link href="/" className="flex items-center gap-2">
       <div className="relative w-10 h-10 md:w-12 md:h-12">
         <Image
           fill
@@ -17,7 +17,11 @@ const AppLogo: React.FC<AppLogoProps> = ({ className }) => {
           className="object-contain bg-primary/10 rounded"
         />
       </div>
-      <h5 className={`${className} font-bold tracking-wide`}>BIGRIYO</h5>
+
+      <div className="flex flex-col justify-between">
+        <h5 className="text-lg md:text-xl font-bold">BIGRIYO</h5>
+        {fullName && <h3 className="md:text-lg font-medium text-muted-foreground">Professional Repairing Services</h3>}
+      </div>
     </Link>
   );
 };

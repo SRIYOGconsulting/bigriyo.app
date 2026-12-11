@@ -3,7 +3,6 @@ import { StatusProvider } from "@/context/Status";
 import { CookieProvider } from "@/context/Cookie";
 import { AuthProvider } from "@/context/Auth";
 import { Inter } from "next/font/google";
-import CookieConsent from "@/components/CookieConsent";
 import StatusToast from "@/components/StatusToast";
 import RoadBlock from "@/components/RoadBlock";
 import SideKick from "@/components/SideKick";
@@ -32,7 +31,6 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
               <NavBar />
               <main>{children}</main>
               <Footer />
-              <CookieConsent />
               <RoadBlock />
               <SideKick />
               <StatusToast />
