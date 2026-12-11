@@ -33,7 +33,7 @@ const Contact = () => {
             <div className="pointer-events-none hidden dark:block absolute inset-0 bg-black/50" />
           </div>
           <div className="space-y-6 lg:order-1">
-            <h3 className="text-3xl md:text-4xl font-black">Contact Information</h3>
+            <h3 className="text-3xl md:text-4xl font-bold">Contact Information</h3>
             <p className="leading-relaxed font-medium text-lg">
               If you have any questions or need further assistance, please feel free to reach out to us. We are
               committed to providing you with the best service and support. Your satisfaction is our priority.

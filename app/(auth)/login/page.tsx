@@ -160,7 +160,7 @@ const Login = () => {
               Login
             </button>
             <Link
-              href={`${role === "consumer" ? "/register" : "/application"}`}
+              href={`${role === "consumer" ? "/register" : "/join"}`}
               className="text-xs text-muted-foreground hover:text-primary">
               Don't have an account? <strong>Register here.</strong>
             </Link>

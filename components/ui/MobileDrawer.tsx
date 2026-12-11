@@ -38,7 +38,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
       <aside
         className={`${isOpen ? "translate-x-0" : "-translate-x-full"} absolute top-0 left-0 bottom-0 h-dvh w-72 max-w-[85vw] flex flex-col justify-between p-6 bg-background border-r border-border z-50 transition-transform duration-300 ease-in-out lg:hidden`}>
         <div className="flex justify-between items-center shrink-0 mb-12">
-          <AppLogo className="text-lg md:text-xl" />
+          <AppLogo fullName={false} />
           <button onClick={closeDrawer} className="p-1 bg-secondary rounded-full" aria-label="Close menu">
             <Image width={16} height={16} src="/icons/cross.svg" alt="cross" />
           </button>
