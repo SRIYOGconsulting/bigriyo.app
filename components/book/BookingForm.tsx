@@ -31,13 +31,12 @@ const BookForm = () => {
   const { showStatus } = useStatus();
   const { user } = useAuth();
   const searchParams = useSearchParams();
+  const repairParam = searchParams.get("repair");
 
   useEffect(() => {
     if (!user) return;
     setFormData((prev) => ({ ...prev, fullName: user.name, email: user.email, phone: user.phone }));
   }, [user]);
-
-  const repairParam = searchParams.get("repair");
 
   useEffect(() => {
     if (!repairParam) return;
@@ -60,13 +59,19 @@ const BookForm = () => {
     }
   }, [repairParam]);
 
-  const handleServiceToggle = (serviceName: string) =>
+  const handleServiceToggle = (serviceName: string) => {
+    const isAlreadySelected = formData.services.includes(serviceName);
+
+    if (!isAlreadySelected && formData.services.length >= 5) {
+      showStatus("info", "You can select up to 5 services per booking.");
+      return;
+    }
+
     setFormData((prev) => ({
       ...prev,
-      services: prev.services.includes(serviceName)
-        ? prev.services.filter((s) => s !== serviceName)
-        : [...prev.services, serviceName]
+      services: isAlreadySelected ? prev.services.filter((s) => s !== serviceName) : [...prev.services, serviceName]
     }));
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -170,10 +175,9 @@ const BookForm = () => {
                 type="button"
                 onClick={() => handleServiceToggle(service.name)}
                 className={`flex gap-1 items-center text-xs font-medium px-2 py-1 rounded-full transition-colors ${
-                  isSelected ? "bg-primary text-primary-foreground" : "bg-muted text-foreground hover:bg-primary/50"
+                  isSelected ? "hidden" : "bg-muted text-foreground hover:bg-primary/50"
                 }`}>
-                {isSelected ? "✓" : "+"}
-                <span className="hidden md:block">{service.name}</span>
+                +<span className="hidden md:block">{service.name}</span>
                 <span className="md:hidden">{service.name.replace(/\s+\S+$/, "")}</span>
               </button>
             );

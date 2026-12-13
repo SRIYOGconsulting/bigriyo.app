@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { ENV } from "@/constants";
 import Heading from "@/components/ui/Heading";
+import Suggestion from "@/components/ui/Suggestion";
 
 export const metadata: Metadata = {
   title: "Quick Contact | BIGRIYO",
@@ -151,7 +152,7 @@ const Contact = () => {
                   />
                   <div className="text-center space-y-1">
                     <h3 className="md:text-xl font-medium">{contact.name}</h3>
-                    <p className="text-xs md:text-md bg-muted text-muted-foreground px-2 py-1 rounded-full">
+                    <p className="text-xs md:text-md font-medium bg-secondary text-secondary-foreground px-2 py-1 rounded-full">
                       {contact.designation}
                     </p>
                   </div>
@@ -159,12 +160,12 @@ const Contact = () => {
                 <div className="flex items-center gap-4 w-full text-center">
                   <Link
                     href={`mailto:${contact.email}`}
-                    className="w-full px-5 py-3 bg-secondary text-secondary-foreground text-sm font-medium rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+                    className="w-full px-5 py-3 bg-secondary text-secondary-foreground text-sm font-medium border border-border rounded-md transition-colors hover:bg-primary hover:text-primary-foreground">
                     Email
                   </Link>
                   <Link
                     href={`tel:${contact.phone}`}
-                    className="w-full px-5 py-3 bg-secondary text-secondary-foreground text-sm font-medium rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground">
+                    className="w-full px-5 py-3 bg-secondary text-secondary-foreground text-sm font-medium border border-border rounded-md transition-colors hover:bg-primary hover:text-primary-foreground">
                     Phone
                   </Link>
                 </div>
@@ -172,19 +173,13 @@ const Contact = () => {
             ))}
           </div>
         </section>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mt-8 p-6 rounded-lg bg-secondary text-secondary-foreground shadow-md">
-          <div className="space-y-2 text-center md:text-left">
-            <h3 className="text-xl md:text-2xl font-semibold">Check the FAQ Page?</h3>
-            <p className="text-sm md:text-base leading-relaxed">
-              The FAQ page has a list of commonly asked questions. Maybe your query has already been answered.
-            </p>
-          </div>
-          <Link
-            href="/faq"
-            className="shrink-0 border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
-            View FAQ
-          </Link>
-        </div>
+
+        <Suggestion
+          heading="Check the FAQ Page?"
+          desc="The FAQ page has a list of commonly asked questions. Maybe your query has already been answered."
+          href="/faq"
+          action="View FAQ"
+        />
       </div>
     </>
   );

@@ -19,7 +19,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
       <Ribbon name="User Account" showFontSize={false} />
       <div className="max-w-7xl mx-auto my-4 md:my-24 lg:my-12 px-4 md:px-24 lg:px-0">
         <Heading
-          heading="Account At BIGRIYO"
+          heading="BIGRIYO Account"
           subHeading="Manage your free account or update account details. Explore everything we have to offer."
         />
         <div className="grid grid-cols-1 lg:grid-cols-2">

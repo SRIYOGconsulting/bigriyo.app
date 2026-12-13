@@ -1,3 +1,4 @@
+import ClapButton from "@/components/ui/ClapButton";
 import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
 import { Metadata } from "next";
@@ -91,27 +92,32 @@ const Message = () => {
           <div className="text-center md:text-left">
             <p className="font-semibold text-2xl">Prakash Upreti</p>
             <p className="text-sm text-muted-foreground font-medium">Chief Technology Officer (CTO)</p>
-            <p className="font-medium text-sm my-2 md:my-4">
-              <Link href="mailto:pracas@sriyog.com">pracas@sriyog.com</Link>
-            </p>
-            <div className="flex items-center justify-center md:justify-start gap-2">
-              {["x", "linkedin"].map((social) => (
-                <Link
-                  key={social}
-                  href={`https://${social}.com`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative flex items-center justify-center rounded-full border border-border bg-card hover:bg-accent transition-colors shrink-0">
-                  <Image
-                    width={32}
-                    height={32}
-                    src={`/icons/${social}.svg`}
-                    alt={social}
-                    className="object-contain p-2 dark:invert"
-                    aria-hidden="true"
-                  />
-                </Link>
-              ))}
+            <div className="flex flex-col items-center md:flex-row md:items-end gap-4">
+              <div>
+                <p className="font-medium text-sm my-2 md:my-4">
+                  <Link href="mailto:pracas@sriyog.com">pracas@sriyog.com</Link>
+                </p>
+                <div className="flex items-center justify-center md:justify-start gap-2">
+                  {["x", "linkedin"].map((social) => (
+                    <Link
+                      key={social}
+                      href={`https://${social}.com`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="relative flex items-center justify-center rounded-full border border-border bg-card hover:bg-accent transition-colors shrink-0">
+                      <Image
+                        width={32}
+                        height={32}
+                        src={`/icons/${social}.svg`}
+                        alt={social}
+                        className="object-contain p-2 dark:invert"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              <ClapButton />
             </div>
           </div>
           <Image

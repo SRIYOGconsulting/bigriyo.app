@@ -54,7 +54,7 @@ const FeaturedBlog: React.FC<FeaturedBlogProps> = ({ blog, head }) => {
       <p className="flex">
         <Link
           href={`/blogs/${blog.slug}`}
-          className={`${head ? "" : "w-full"} px-5 py-3 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground`}>
+          className={`${head ? "" : "w-full"} px-3 py-2 md:px-5 md:py-3 bg-primary text-primary-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-secondary hover:text-secondary-foreground`}>
           Read More -&gt;
         </Link>
       </p>

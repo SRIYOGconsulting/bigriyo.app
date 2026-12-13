@@ -2,40 +2,40 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import useStatus from "@/context/Status";
 
-const MAX_CLAPS = 50;
+const MAX_CLAPS = 10;
 
 const ClapButton = () => {
+  const [clicked, setClicked] = useState(false);
   const [clapCount, setClapCount] = useState(0);
-  const [totalClaps, setTotalClaps] = useState(250);
-  const [isClicked, setIsClicked] = useState(false);
+  const [totalClaps, setTotalClaps] = useState(93);
+
+  const { showStatus } = useStatus();
+  const limitExceeded = clapCount >= MAX_CLAPS;
 
   const handleClap = () => {
-    if (clapCount >= MAX_CLAPS) return;
+    if (limitExceeded) {
+      showStatus("info", "Clap Limit Exceeded! Try Again Later!");
+      return;
+    }
 
     setClapCount(clapCount + 1);
     setTotalClaps(totalClaps + 1);
-    setIsClicked(true);
-    setTimeout(() => setIsClicked(false), 300);
+    setClicked(true);
+    setTimeout(() => setClicked(false), 150);
   };
 
   return (
-    <div className="flex flex-col items-center shrink-0">
+    <div className="relative">
       <button
         onClick={handleClap}
-        disabled={clapCount === MAX_CLAPS}
-        className={`rounded-full cursor-pointer p-2 transition-transform shrink-0 bg-primary-foreground shadow-md disabled:cursor-not-allowed disabled:opacity-50 ${
-          isClicked ? "scale-[1.15]" : "scale-100"
-        }`}>
-        <Image
-          width={24}
-          height={24}
-          src="/icons/clap.svg"
-          alt="clap button"
-          className="w-8 h-8 object-contain shrink-0"
-        />
+        className={`relative w-10 h-10 md:w-12 md:h-12 border-2 ${limitExceeded ? "border-border bg-muted/80" : clicked ? "border-primary bg-primary/80" : "border-secondary bg-secondary-foreground"} rounded-full cursor-pointer p-2 shrink-0 shadow-md`}>
+        <Image fill src="/icons/clap.svg" alt="clap button" className="p-1 md:p-2" />
       </button>
-      <div className="text-lg font-semibold">{totalClaps}</div>
+      <p className="absolute -top-1 -right-2 px-1 text-xs font-medium bg-failure text-failure-foreground rounded-full">
+        {totalClaps > 99 ? "99+" : totalClaps}
+      </p>
     </div>
   );
 };

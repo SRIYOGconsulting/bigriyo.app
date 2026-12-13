@@ -19,18 +19,18 @@ const Footer = () => {
           </div>
           <div className="flex flex-col md:flex-row items-center gap-2">
             <Link
-              href="/career"
-              className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary transition-colors">
-              We are Hiring
-            </Link>
-            <Link
               href="/partner"
-              className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary transition-colors">
+              className="border-2 md:font-semibold px-4 py-2 rounded-full text-sm hover:bg-primary hover:border-primary transition-colors">
               Join Partnership
             </Link>
             <Link
+              href="/career"
+              className="border-2 md:font-semibold px-4 py-2 rounded-full text-sm hover:bg-primary hover:border-primary transition-colors">
+              We are Hiring
+            </Link>
+            <Link
               href="/join"
-              className="border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary transition-colors">
+              className="border-2 md:font-semibold px-4 py-2 rounded-full text-sm hover:bg-primary hover:border-primary transition-colors">
               Join as Professional
             </Link>
           </div>

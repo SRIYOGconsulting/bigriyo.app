@@ -188,7 +188,7 @@ const About = () => {
           </section>
         </div>
 
-        <div className="flex items-center justify-between gap-4 md:gap-8 p-6 mt-8 rounded-lg bg-secondary text-secondary-foreground shadow-md">
+        <div className="flex items-center justify-between gap-4 md:gap-8 p-6 mt-4 lg:mt-8 rounded-lg bg-secondary text-secondary-foreground shadow-md">
           <div className="space-y-2">
             <h3 className="text-xl md:text-2xl font-semibold">Appreciate our work?</h3>
             <p className="text-sm md:text-base leading-relaxed">

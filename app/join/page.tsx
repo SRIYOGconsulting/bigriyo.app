@@ -15,7 +15,7 @@ const Join = () => {
       <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
         <Heading
           heading="Join As Professional"
-          subHeading="Share your experience and qualifications to join our team and register as a professional."
+          subHeading="Share your experience and qualifications to register as a professional and join our team."
         />
         <ApplicationForm />
       </div>

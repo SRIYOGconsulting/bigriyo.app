@@ -96,7 +96,7 @@ const ServiceDetails = async ({ params }: ServiceDetailProps) => {
             <p className="text-base md:text-lg mt-4 mb-8">{service.shortDesc}</p>
             <Link
               href={`/book?repair=${service.slug}`}
-              className="px-5 py-3 bg-primary text-primary-foreground font-semibold rounded-md transition-colors duration-250 hover:bg-secondary hover:text-secondary-foreground">
+              className="px-3 py-2 md:px-5 md:py-3 bg-primary text-primary-foreground font-semibold rounded-md transition-colors duration-250 hover:bg-secondary hover:text-secondary-foreground">
               Book Appointment
             </Link>
           </div>

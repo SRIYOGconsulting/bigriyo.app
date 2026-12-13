@@ -1,5 +1,6 @@
 import Heading from "@/components/ui/Heading";
 import Ribbon from "@/components/ui/Ribbon";
+import Suggestion from "@/components/ui/Suggestion";
 import { coreValues, hiringSteps, perks } from "@/constants";
 import { impactStats, openPositions } from "@/data";
 import { Metadata } from "next";
@@ -144,7 +145,7 @@ const Career = () => {
           </div>
         </section>
 
-        <section className="my-12">
+        <section className="mt-12">
           <h3 className="text-2xl font-bold mb-2">Our Hiring Process</h3>
           <p className="text-muted-foreground text-sm mb-6">
             Transparent, fast, and designed to let your skills shine.
@@ -162,20 +163,12 @@ const Career = () => {
           </div>
         </section>
 
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 mt-8 rounded-lg bg-secondary text-secondary-foreground">
-          <div className="space-y-2 text-center md:text-left">
-            <h3 className="text-xl md:text-2xl font-semibold">Seeking an Internship?</h3>
-            <p className="text-sm md:text-base leading-relaxed">
-              SRIYOG Consulting also provides internship opportunities on various fields. Check it out and see what
-              fits.
-            </p>
-          </div>
-          <Link
-            href="/internship"
-            className="shrink-0 border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
-            View Internship
-          </Link>
-        </div>
+        <Suggestion
+          heading="Seeking an Internship?"
+          desc="SRIYOG Consulting also provides internship opportunities on various fields. Check it out and see what fits."
+          href="/internship"
+          action="View Internship"
+        />
       </div>
     </>
   );

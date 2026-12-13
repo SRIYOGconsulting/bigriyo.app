@@ -69,11 +69,14 @@ const BlogDetails = async ({ params }: BlogDetailProps) => {
                 </time>
               </div>
             </div>
-            <Link
-              href={`/book?repair=${blog.repair}`}
-              className="px-5 py-3 bg-primary text-primary-foreground font-semibold rounded-md transition-colors duration-250 hover:bg-secondary hover:text-secondary-foreground">
-              Book Appointment
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link
+                href={`/book?repair=${blog.repair}`}
+                className="px-3 py-2 md:px-5 md:py-3 bg-primary text-primary-foreground font-semibold rounded-md transition-colors duration-250 hover:bg-secondary hover:text-secondary-foreground">
+                Book Appointment
+              </Link>
+              <ClapButton />
+            </div>
           </div>
         </div>
       </div>
@@ -102,7 +105,7 @@ const BlogDetails = async ({ params }: BlogDetailProps) => {
 
       <section>
         <h3 className="text-xl font-bold tracking-tight text-foreground">Related Topics</h3>
-        <ul className="mt-4 flex flex-wrap gap-2.5">
+        <ul className="my-4 flex flex-wrap gap-2.5">
           {blog.tags.map((tag, idx) => (
             <li
               key={idx}
@@ -113,12 +116,9 @@ const BlogDetails = async ({ params }: BlogDetailProps) => {
         </ul>
       </section>
 
-      <div className="flex items-center justify-between gap-4 w-full mt-12">
-        <Link href="/blogs" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
-          &lt;- Back to all blogs
-        </Link>
-        <ClapButton />
-      </div>
+      <Link href="/blogs" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+        &lt;- Back to all blogs
+      </Link>
     </div>
   );
 };

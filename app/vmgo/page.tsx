@@ -59,7 +59,7 @@ const Vmgo = () => {
       <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
         <Heading
           heading="Our Mission & Vision"
-          subHeading="Get to know the mission, vision, goals and objectives of BIGRIYO."
+          subHeading="Learn what drives BIGRIYO forward every day. Explore the core values, goals, and long-term vision shaping our journey."
         />
 
         <div className="space-y-6 lg:space-y-12">

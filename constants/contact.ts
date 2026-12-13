@@ -28,7 +28,7 @@ export const contactInformation = [
 
 export const quickContacts = [
   {
-    name: "Pracas",
+    name: "Prakash",
     designation: "Chief Technology Officer",
     image: "/contact/2.webp",
     email: "pracas@sriyog.com",
@@ -42,10 +42,10 @@ export const quickContacts = [
     phone: "+9779852024365"
   },
   {
-    name: "Bijay",
+    name: "Binayak",
     designation: "Senior Business Manager",
     image: "/contact/4.webp",
-    email: "bijay@sriyog.com",
+    email: "binayak@sriyog.com",
     phone: "+9779852024365"
   }
 ];
