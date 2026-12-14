@@ -6,14 +6,13 @@ import ReCAPTCHA from "react-google-recaptcha";
 
 interface FormFooterProps {
   disabled: boolean;
-  className?: string;
   handleClearForm: () => void;
   setCaptchaToken: (token: string | null) => void;
 }
 
-const FormFooter: React.FC<FormFooterProps> = ({ disabled, className = "", handleClearForm, setCaptchaToken }) => {
+const FormFooter: React.FC<FormFooterProps> = ({ disabled, handleClearForm, setCaptchaToken }) => {
   return (
-    <div className={className}>
+    <>
       <div className="flex items-center justify-center scale-75 dark:invert">
         <ReCAPTCHA sitekey={ENV.captcha.key} onChange={setCaptchaToken} />
       </div>
@@ -37,7 +36,7 @@ const FormFooter: React.FC<FormFooterProps> = ({ disabled, className = "", handl
       <footer className="text-xs text-muted-foreground text-center mt-4 lg:mt-12">
         Please do <strong>not</strong> submit passwords or sensitive information through this form.
       </footer>
-    </div>
+    </>
   );
 };
 

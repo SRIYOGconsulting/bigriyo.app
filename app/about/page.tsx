@@ -83,24 +83,33 @@ const About = () => {
             </div>
           </section>
 
-          <section className="space-y-6 md:space-y-12 my-12 lg:my-32">
-            <h3 className="text-3xl lg:text-5xl font-black text-center tracking-wide">We Are Here For You</h3>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-8">
-              <AboutCard
-                title="Vision"
-                image="/about/2.webp"
-                desc="Our platform provides professional, reliable and vetted repair services through a smart and technology-driven approach."
-              />
-              <AboutCard
-                title="Mission"
-                image="/about/3.webp"
-                desc="At BIGRIYO, our mission is to make finding and hiring the right repair professional simple, convenient, transparent, and efficient."
-              />
-              <AboutCard
-                title="Motive"
-                image="/about/4.webp"
-                desc="We are committed to creating better opportunities for skilled service professionals by connecting them with customers."
-              />
+          <section className="my-12 lg:my-32">
+            <div className="space-y-6 md:space-y-12">
+              <h3 className="text-3xl lg:text-5xl font-black text-center tracking-wide">We Are Here For You</h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-8">
+                <AboutCard
+                  title="Vision"
+                  image="/about/2.webp"
+                  desc="Our platform provides professional, reliable and vetted repair services through a smart and technology-driven approach."
+                />
+                <AboutCard
+                  title="Mission"
+                  image="/about/3.webp"
+                  desc="At BIGRIYO, our mission is to make finding and hiring the right repair professional simple, convenient, transparent, and efficient."
+                />
+                <AboutCard
+                  title="Motive"
+                  image="/about/4.webp"
+                  desc="We are committed to creating better opportunities for skilled service professionals by connecting them with customers."
+                />
+              </div>
+            </div>
+            <div className="mt-6 md:mt-12 flex justify-center">
+              <Link
+                href="/vmgo"
+                className="rounded-lg bg-secondary border-2 border-border px-6 py-3 text-sm font-semibold text-secondary-foreground shadow-md transition-colors hover:bg-secondary/90">
+                Our Goals
+              </Link>
             </div>
           </section>
 
@@ -133,14 +142,14 @@ const About = () => {
               Word From Our Director
             </h3>
             <div className="flex flex-col-reverse md:flex-col gap-4">
-              <div className="space-y-2 md:text-justify">
+              <div className="space-y-2 text-center md:text-justify">
                 <p className="leading-relaxed">
                   <strong>BIGRIYO</strong> bridges the gap between customers looking for dependable repair solutions and
                   professionals looking for genuine opportunities to serve customers efficiently and professionally.
                   From home repairs and office maintenance to specialized repair services, BIGRIYO is building a trusted
                   digital platform for finding professional repair services in Kathmandu and beyond.
                 </p>
-                <p className="leading-relaxed">
+                <p className="hidden md:block leading-relaxed">
                   We connect customers with service professionals based on their expertise, service area, availability,
                   and the specific nature of the repair or maintenance requirement. By leveraging technology and
                   Artificial Intelligence (AI), we aim to intelligently match customers with suitable service providers
@@ -188,7 +197,7 @@ const About = () => {
           </section>
         </div>
 
-        <div className="flex items-center justify-between gap-4 md:gap-8 p-6 mt-4 lg:mt-8 rounded-lg bg-secondary text-secondary-foreground shadow-md">
+        <div className="flex items-center justify-between gap-4 md:gap-8 p-4 md:p-6 mt-4 rounded-lg bg-secondary text-secondary-foreground shadow-md">
           <div className="space-y-2">
             <h3 className="text-xl md:text-2xl font-semibold">Appreciate our work?</h3>
             <p className="text-sm md:text-base leading-relaxed">

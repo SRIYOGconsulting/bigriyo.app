@@ -37,7 +37,13 @@ const ProfileClient = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
-  const handleClearForm = () => setFormData(initialFormData);
+  const handleClearForm = () =>
+    setFormData({
+      ...initialFormData,
+      fullName: user?.name || "",
+      email: user?.email || "",
+      phone: user?.phone || ""
+    });
 
   const handleLogout = async () => {
     try {
@@ -105,7 +111,8 @@ const ProfileClient = () => {
           </div>
           <div className="flex flex-col items-center md:items-start">
             <p className="flex items-center gap-1 text-xl lg:text-2xl font-semibold">
-              {user.name} {user.role === "provider" ? "★" : ""}
+              {user.name}
+              <span className="text-amber-500 text-base lg:text-lg"> {user.role === "provider" ? "★" : ""}</span>
             </p>
             <span className="text-sm md:text-base font-medium text-muted-foreground">{user.email}</span>
           </div>
@@ -115,7 +122,7 @@ const ProfileClient = () => {
           <button
             onClick={handleLogout}
             disabled={loading}
-            className="w-full py-2 bg-failure/75 text-failure-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-failure">
+            className="w-full cursor-pointer py-2 bg-failure/75 text-failure-foreground text-md font-semibold rounded-md transition-colors disabled:bg-muted disabled:cursor-not-allowed hover:bg-failure">
             Log Out
           </button>
         </div>
@@ -126,7 +133,7 @@ const ProfileClient = () => {
 
       <h3
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`${isOpen ? "border-t border-border py-8 md:py-12 pointer-events-none" : "cursor-pointer border border-dashed rounded-full px-6 py-3 hover:border-border hover:bg-primary hover:border-solid hover:text-primary-foreground"} w-full text-center text-xl md:text-2xl font-semibold`}>
+        className={`${isOpen ? "border-t border-border py-8 md:py-12 pointer-events-none" : "cursor-pointer border bg-muted/50 rounded-full px-6 py-3 border-border hover:bg-primary hover:border-solid hover:text-primary-foreground"} w-full text-center text-xl md:text-2xl font-semibold`}>
         Update Your Profile
       </h3>
       <form onSubmit={handleSubmit} className={isOpen ? "text-sm w-full" : "hidden"}>

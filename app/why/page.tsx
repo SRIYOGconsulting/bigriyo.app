@@ -17,7 +17,7 @@ const WhyUs = () => {
       <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
         <Heading
           heading="Why Choose BIGRIYO?"
-          subHeading="Get to know the reasons to choose BIGRIYO and how we proceed with the services we provide."
+          subHeading="Discover what sets our repair services apart. See how we handle every job from start to finish."
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-4">
           {whyUsHighlights.map((item) => (
@@ -77,7 +77,7 @@ const WhyUs = () => {
 
         <Suggestion
           heading="Ready to Book Something?"
-          desc="BIGRIYO provides a wide collection of repairing services that you can book from your home with ease. We are also offering fair discounts."
+          desc="BIGRIYO provides a wide collection of repairing services that you can book from your home with ease."
           href="/book"
           action="Book a Service"
         />

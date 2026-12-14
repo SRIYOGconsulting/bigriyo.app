@@ -19,8 +19,8 @@ const Message = () => {
           heading="Message From CTO"
           subHeading="Meet the mind architecting BIGRIYO and connect with our tech leadership at SRIYOG Consulting."
         />
-        <blockquote className="border-l-4 border-secondary pl-4 md:pl-6 py-2 mb-8 italic text-lg md:text-xl text-muted-foreground">
-          "Smart digital transformation doesn't just solve today's problems; it prepares organizations for the future."
+        <blockquote className="border-l-4 border-secondary pl-4 md:pl-6 py-2 mb-8 italic md:text-lg lg:text-xl text-muted-foreground">
+          "Smart digital transformation doesn't just solve today's problems-it prepares organizations for the future."
         </blockquote>
 
         <div className="space-y-6">

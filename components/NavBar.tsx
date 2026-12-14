@@ -31,6 +31,7 @@ const NavBar = () => {
             <div className="flex items-center gap-2 shrink-0 text-xs text-secondary-foreground">
               <Link
                 href="/bigriyo"
+                onClick={() => setVisible(false)}
                 className="rounded-full border border-secondary-foreground cursor-pointer transition-colors px-2 py-0.5 md:px-3 md:py-1 hover:bg-primary hover:border-primary">
                 Check it out
               </Link>

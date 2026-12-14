@@ -45,7 +45,7 @@ const Career = () => {
           <p className="text-muted-foreground mb-6">
             Our culture is built on trust, speed, and solving real problems for Nepali households and businesses.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {coreValues.map((value, index) => (
               <div
                 key={index}
@@ -117,7 +117,7 @@ const Career = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {impactStats.map((stat, index) => (
               <div
                 key={index}
@@ -135,7 +135,7 @@ const Career = () => {
           <p className="text-muted-foreground text-sm mb-6">
             We take care of our team so they can focus on doing their best work.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {perks.map((perk, index) => (
               <div key={index} className="space-y-1">
                 <h4 className="font-semibold text-base flex items-center gap-2">{perk.title}</h4>
@@ -150,7 +150,7 @@ const Career = () => {
           <p className="text-muted-foreground text-sm mb-6">
             Transparent, fast, and designed to let your skills shine.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {hiringSteps.map((item, index) => (
               <div
                 key={index}

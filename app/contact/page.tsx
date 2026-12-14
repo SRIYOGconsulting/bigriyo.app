@@ -160,12 +160,12 @@ const Contact = () => {
                 <div className="flex items-center gap-4 w-full text-center">
                   <Link
                     href={`mailto:${contact.email}`}
-                    className="w-full px-5 py-3 bg-secondary text-secondary-foreground text-sm font-medium border border-border rounded-md transition-colors hover:bg-primary hover:text-primary-foreground">
+                    className="w-full border-2 px-4 py-2 rounded-md font-medium transition-colors border-secondary text-secondary-foreground bg-secondary hover:bg-transparent dark:hover:text-foreground hover:text-secondary">
                     Email
                   </Link>
                   <Link
                     href={`tel:${contact.phone}`}
-                    className="w-full px-5 py-3 bg-secondary text-secondary-foreground text-sm font-medium border border-border rounded-md transition-colors hover:bg-primary hover:text-primary-foreground">
+                    className="w-full border-2 px-4 py-2 rounded-md font-medium transition-colors border-secondary text-secondary hover:text-secondary-foreground dark:text-foreground hover:bg-secondary">
                     Phone
                   </Link>
                 </div>

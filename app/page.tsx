@@ -1,5 +1,5 @@
 import { randomBlogs, randomServices, randomTestimonials } from "@/lib";
-import { features, partners } from "@/constants";
+import { ENV, features, partners } from "@/constants";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -286,7 +286,7 @@ const Home = () => {
               Join Partnership
             </Link>
           </div>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-6 mt-12 md:mt-24 rounded-lg bg-secondary text-secondary-foreground">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-8 p-4 md:p-6 mt-12 md:mt-24 rounded-lg bg-secondary text-secondary-foreground">
             <div className="space-y-2 text-center md:text-left">
               <h3 className="text-xl md:text-2xl font-semibold">BIGRIYO Mobile App</h3>
               <p className="text-sm md:text-base leading-relaxed">
@@ -295,10 +295,10 @@ const Home = () => {
               </p>
             </div>
             <Link
-              href="https://play.google.com/store/apps"
+              href={ENV.site.application.playStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 border md:border-2 md:font-semibold px-4 py-2 rounded-3xl text-sm hover:bg-primary hover:border-primary">
+              className="shrink-0 bg-muted/50 border md:border-2 font-semibold px-4 py-2 rounded-full text-sm hover:bg-primary hover:border-primary">
               Download Now
             </Link>
           </div>
