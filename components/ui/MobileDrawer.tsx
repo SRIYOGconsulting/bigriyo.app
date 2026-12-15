@@ -36,57 +36,49 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
       />
 
       <aside
-        className={`${isOpen ? "translate-x-0" : "-translate-x-full"} absolute top-0 left-0 bottom-0 h-dvh w-72 max-w-[85vw] flex flex-col justify-between p-6 bg-background border-r border-border z-50 transition-transform duration-300 ease-in-out lg:hidden`}>
-        <div className="flex justify-between items-center shrink-0 mb-12">
+        className={`${isOpen ? "translate-x-0" : "-translate-x-full"} fixed top-0 left-0 bottom-0 h-dvh w-64 md:w-72 flex flex-col justify-between p-6 bg-background border-r border-border z-50 transition-transform duration-300 ease-in-out lg:hidden`}>
+        <div className="flex items-center justify-between gap-2 shrink-0 mb-12">
           <AppLogo fullName={false} />
-          <button onClick={closeDrawer} className="p-1 bg-secondary rounded-full" aria-label="Close menu">
-            <Image width={16} height={16} src="/icons/cross.svg" alt="cross" />
+          <button type="button" onClick={toggleTheme} className="cursor-pointer shrink-0">
+            <div className="relative w-8 h-8 bg-secondary rounded-full">
+              {isDark ? (
+                <Image fill src="/icons/sun.svg" alt="sun" sizes="24px" className="p-2" />
+              ) : (
+                <Image fill src="/icons/moon.svg" alt="moon" sizes="24px" className="p-2" />
+              )}
+            </div>
           </button>
         </div>
 
-        <div className="flex flex-col gap-6 overflow-y-auto">
+        <div className="flex flex-col flex-1 min-h-0 gap-6 overflow-y-auto pr-2">
           {navLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={closeDrawer}
-              className="pb-2 border-b border-border font-medium">
+              className="pb-2 border-b border-border font-medium shrink-0">
               {item.title}
             </Link>
           ))}
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="flex items-center justify-between gap-2 w-full cursor-pointer">
-            <span className="font-medium">{isDark ? "Light Mode" : "Dark Mode"}</span>
-            <div className="bg-secondary p-2 rounded-full">
-              {isDark ? (
-                <Image width={16} height={16} src="/icons/sun.svg" alt="sun" />
-              ) : (
-                <Image width={16} height={16} src="/icons/moon.svg" alt="moon" />
-              )}
-            </div>
-          </button>
-
-          <div className="flex flex-col gap-2">
-            <Link
-              href="/book"
-              onClick={closeDrawer}
-              className="text-center font-medium border-2 border-secondary w-full px-4 py-2.5 rounded-lg bg-secondary text-secondary-foreground">
-              Book a Service
-            </Link>
-            <Link
-              href={`${user ? "/profile" : "/login"}`}
-              onClick={closeDrawer}
-              className="text-center font-medium border-2 border-secondary w-full px-4 py-2.5 rounded-lg text-secondary dark:text-foreground">
-              {`${user ? "View Profile" : "Vendor Login"}`}
-            </Link>
-          </div>
         </div>
 
-        <div className="border-t border-border mt-4 shrink-0">
-          <p className="text-xs font-medium text-muted-foreground my-4 text-center">Connect with us</p>
+        <div className="flex flex-col gap-2 shrink-0">
+          <Link
+            href="/book"
+            onClick={closeDrawer}
+            className="text-center font-medium border-2 border-secondary w-full p-2 rounded-lg bg-secondary text-secondary-foreground">
+            Book a Service
+          </Link>
+          <Link
+            href={`${user ? "/profile" : "/login"}`}
+            onClick={closeDrawer}
+            className="text-center font-medium border-2 border-secondary w-full p-2 rounded-lg text-secondary dark:text-foreground">
+            {`${user ? "View Profile" : "Vendor Login"}`}
+          </Link>
+        </div>
+
+        <div className="space-y-4 border-t border-border pt-4 mt-4 shrink-0">
+          <p className="text-xs font-medium text-muted-foreground text-center">Connect with us</p>
           <div className="flex items-center justify-center gap-2">
             {socialLinks.map((social) => (
               <Link
@@ -94,7 +86,7 @@ const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, setIsOpen, isDark, 
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative w-8 h-8 p-4 rounded-full bg-muted shrink-0"
+                className="relative w-8 h-8 p-4 rounded-full bg-muted"
                 aria-label={social.label}>
                 <Image
                   fill

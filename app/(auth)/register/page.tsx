@@ -87,13 +87,13 @@ const Register = () => {
         <div className="flex bg-muted rounded-md w-full text-center">
           <button
             type="button"
-            className="bg-primary text-primary-foreground flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md">
+            className="bg-primary text-primary-foreground flex-1 py-3 text-xs font-black tracking-widest rounded-md">
             Consumer
           </button>
           <Link
             href="/join"
             onClick={() => showStatus("info", "Providers can register by completing the application form.")}
-            className="bg-muted text-muted-foreground flex-1 py-3 text-xs font-black uppercase tracking-widest rounded-md hover:text-primary-foreground">
+            className="bg-muted text-muted-foreground flex-1 py-3 text-xs font-black tracking-widest rounded-md hover:text-primary-foreground">
             Provider
           </Link>
         </div>

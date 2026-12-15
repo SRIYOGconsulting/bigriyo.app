@@ -38,7 +38,7 @@ const Home = () => {
             <div className="flex flex-wrap gap-4 font-semibold mt-6">
               <Link
                 href="/about"
-                className="cursor-pointer border-2 py-2 px-4 md:px-6 text-sm md:text-base rounded-md text-secondary-foreground border-secondary bg-secondary hover:bg-transparent hover:border-secondary-foreground transition-colors duration-250">
+                className="cursor-pointer border-2 py-2 px-4 md:px-6 text-sm md:text-base rounded-md text-secondary-foreground border-secondary bg-secondary hover:bg-transparent hover:border-secondary transition-colors duration-250">
                 About Us
               </Link>
               <Link
