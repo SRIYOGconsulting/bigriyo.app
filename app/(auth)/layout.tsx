@@ -24,25 +24,31 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
         />
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="hidden lg:flex flex-col justify-between gap-6 shadow-xl rounded-bl-2xl rounded-tl-2xl p-12 lg:p-16 border border-border">
-            <AppLogo fullName={true} />
-            <p className="text-lg font-semibold leading-relaxed">
-              Connecting you with reliable, vetted, and skilled repair professionals across Nepal.
-            </p>
+            <div className="space-y-4">
+              <AppLogo fullName={true} />
+              <p className="text-lg font-semibold leading-relaxed">
+                Connecting you with reliable, vetted, and skilled repair professionals across Nepal.
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                We are building Nepal’s premier, technology-driven repair service platform; setting national standards
+                for safety, transparency, quality, and convenience in every home and business interaction.
+              </p>
+            </div>
 
-            <div className="relative h-72 w-full my-6">
+            <div className="relative h-64 w-full my-2">
               <Image
                 fill
                 src="/auth/banner/1.webp"
                 alt="BIGRIYO Repair Services"
-                sizes="480px"
+                sizes="50vw"
                 className="object-cover rounded-xl"
               />
             </div>
 
-            <div className="space-y-6 text-sm leading-relaxed">
+            <div className="space-y-5 text-sm leading-relaxed">
               <p className="font-medium">
-                Based in Kamalpokhari, Kathmandu, BIGRIYO is a smart, tech-driven platform designed to make hiring
-                repair services transparent, efficient, and hassle-free.
+                Headquartered in Kamalpokhari, Kathmandu, BIGRIYO bridges the gap between customers and skilled local
+                technicians; expanding from the Kathmandu Valley into major urban centers across Nepal.
               </p>
 
               <ul className="space-y-3 text-muted-foreground list-disc list-inside text-xs">
@@ -51,6 +57,10 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
                 <li>Verified and insured service professionals.</li>
               </ul>
             </div>
+            <p className="text-xs text-muted-foreground border-t border-border pt-4">
+              Backed by continuous quality assurance, strict onboarding standards, and verified customer reviews to
+              ensure prompt, reliable service every single time.
+            </p>
           </div>
 
           <div className="flex flex-col items-center justify-between gap-8 border border-border shadow-xl rounded-xl lg:rounded-2xl lg:rounded-bl-none lg:rounded-tl-none p-4 md:p-16">

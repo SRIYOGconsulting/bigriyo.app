@@ -14,7 +14,7 @@ const Join = () => {
       <Ribbon name="Job Application" showFontSize={false} />
       <div className="max-w-7xl mx-auto my-4 lg:my-12 px-4 lg:px-0">
         <Heading
-          heading="Join As Professional"
+          heading="Join As a Professional"
           subHeading="Share your experience and qualifications to register as a professional and join our team."
         />
         <ApplicationForm />

@@ -1,17 +1,20 @@
 "use client";
 
-import { isEmailInvalid, isNameInvalid, isPasswordInvalid } from "@/utils/validate";
+import { isEmailInvalid, isNameInvalid, isPasswordInvalid, isPhoneNumberInvalid } from "@/utils/validate";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import useStatus from "@/context/Status";
 import { useRouter } from "next/navigation";
 import useAuth from "@/context/Auth";
-import { UserRole } from "@/types";
+import { CountryOption, UserRole } from "@/types";
+import { countries } from "@/constants";
+import Image from "next/image";
 
 const initialFormData = {
   fullName: "",
   email: "",
   phone: "",
+  countryCode: "Nepal (+977)" as CountryOption,
   password: "",
   confirmPassword: ""
 };
@@ -46,6 +49,12 @@ const Register = () => {
     const errEmail = isEmailInvalid(formData.email);
     if (errEmail) {
       showStatus("error", errEmail);
+      return;
+    }
+
+    const errPhone = isPhoneNumberInvalid(formData.countryCode, formData.phone);
+    if (errPhone) {
+      showStatus("error", errPhone);
       return;
     }
 
@@ -130,6 +139,29 @@ const Register = () => {
         </div>
 
         <div className="flex flex-col gap-1">
+          <label htmlFor="countryCode" className="font-medium">
+            Country <span className="text-failure">*</span>
+          </label>
+          <div className="relative">
+            <select
+              name="countryCode"
+              required
+              value={formData.countryCode}
+              onChange={handleChange}
+              className={`${inputStyles} appearance-none pr-8`}>
+              {countries.map((country, index) => (
+                <option key={index} value={country}>
+                  {country}
+                </option>
+              ))}
+            </select>
+            <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">
+              <Image width={24} height={24} src="/icons/dropdown.svg" alt="dropdown" />
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-1">
           <label htmlFor="phone" className="font-medium">
             Phone <span className="text-failure">*</span>
           </label>
@@ -140,7 +172,7 @@ const Register = () => {
             value={formData.phone}
             onChange={handleChange}
             className={inputStyles}
-            placeholder="Nepal (+977)"
+            placeholder={formData.countryCode}
           />
         </div>
 
